@@ -45,10 +45,10 @@ export function OurStoryClient() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <Reveal className="relative aspect-[4/3] bg-gray-50">
             <Image
-              src="/images/etihad/etihad-a380-4.jpeg"
+              src="/images/etihad/etihad-a380-4.png"
               alt="Etihad A380 die-cast model in a wooden shadow-box frame"
               fill
-              className="object-cover"
+              className="object-contain p-8"
             />
           </Reveal>
           <Reveal delay={0.1}>

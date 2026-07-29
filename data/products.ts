@@ -26,10 +26,10 @@ export const PRODUCTS: Product[] = [
     airframeClass: "wide-body",
     accent: "#D71921",
     images: [
-      "/images/emirates/emirates-a380-1.jpeg",
-      "/images/emirates/emirates-a380-2.jpeg",
-      "/images/emirates/emirates-a380-3.jpeg",
-      "/images/emirates/emirates-a380-4.jpeg",
+      "/images/emirates/emirates-a380-1.png",
+      "/images/emirates/emirates-a380-2.png",
+      "/images/emirates/emirates-a380-3.png",
+      "/images/emirates/emirates-a380-4.png",
     ],
     blurb:
       "A 20cm die-cast Emirates A380, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",
@@ -42,10 +42,9 @@ export const PRODUCTS: Product[] = [
     airframeClass: "wide-body",
     accent: "#BD8B13",
     images: [
-      "/images/etihad/etihad-a380-1.jpeg",
-      "/images/etihad/etihad-a380-2.jpeg",
-      "/images/etihad/etihad-a380-3.jpeg",
-      "/images/etihad/etihad-a380-4.jpeg",
+      "/images/etihad/etihad-a380-1.png",
+      "/images/etihad/etihad-a380-2.png",
+      "/images/etihad/etihad-a380-4.png",
     ],
     blurb:
       "A 20cm die-cast Etihad A380, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",
@@ -58,10 +57,10 @@ export const PRODUCTS: Product[] = [
     airframeClass: "narrow-body",
     accent: "#E30613",
     images: [
-      "/images/air-arabia/air-arabia-a320-1.jpeg",
-      "/images/air-arabia/air-arabia-a320-2.jpeg",
-      "/images/air-arabia/air-arabia-a320-3.jpeg",
-      "/images/air-arabia/air-arabia-a320-4.jpeg",
+      "/images/air-arabia/air-arabia-a320-1.png",
+      "/images/air-arabia/air-arabia-a320-2.png",
+      "/images/air-arabia/air-arabia-a320-3.png",
+      "/images/air-arabia/air-arabia-a320-4.png",
     ],
     blurb:
       "A 20cm die-cast Air Arabia A320, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",
@@ -74,10 +73,10 @@ export const PRODUCTS: Product[] = [
     airframeClass: "narrow-body",
     accent: "#0072BC",
     images: [
-      "/images/flydubai/flydubai-737max-1.jpeg",
-      "/images/flydubai/flydubai-737max-2.jpeg",
-      "/images/flydubai/flydubai-737max-3.jpeg",
-      "/images/flydubai/flydubai-737max-4.jpeg",
+      "/images/flydubai/flydubai-737max-1.png",
+      "/images/flydubai/flydubai-737max-2.png",
+      "/images/flydubai/flydubai-737max-3.png",
+      "/images/flydubai/flydubai-737max-4.png",
     ],
     blurb:
       "A 20cm die-cast flydubai 737 MAX, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",
@@ -90,10 +89,10 @@ export const PRODUCTS: Product[] = [
     airframeClass: "wide-body",
     accent: "#00693C",
     images: [
-      "/images/saudia/saudia-787-1.jpeg",
-      "/images/saudia/saudia-787-2.jpeg",
-      "/images/saudia/saudia-787-3.jpeg",
-      "/images/saudia/saudia-787-4.jpeg",
+      "/images/saudia/saudia-787-1.png",
+      "/images/saudia/saudia-787-2.png",
+      "/images/saudia/saudia-787-3.png",
+      "/images/saudia/saudia-787-4.png",
     ],
     blurb:
       "A 20cm die-cast Saudia 787, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",
@@ -106,10 +105,10 @@ export const PRODUCTS: Product[] = [
     airframeClass: "heritage",
     accent: "#1A2744",
     images: [
-      "/images/concorde/concorde-1.jpeg",
-      "/images/concorde/concorde-2.jpeg",
-      "/images/concorde/concorde-3.jpeg",
-      "/images/concorde/concorde-4.jpeg",
+      "/images/concorde/concorde-1.png",
+      "/images/concorde/concorde-2.png",
+      "/images/concorde/concorde-3.png",
+      "/images/concorde/concorde-4.png",
     ],
     blurb:
       "A 20cm die-cast Concorde, British Airways heritage livery, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",

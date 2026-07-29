@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/lib/cart-context";
@@ -24,8 +25,15 @@ export function Header() {
   return (
     <header className="fixed top-0 w-full z-50 bg-white border-b border-gray-200">
       <div className="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-[1280px] mx-auto">
-        <Link href="/" className="font-headline text-xl font-bold text-black">
-          TAK
+        <Link href="/" className="flex items-center shrink-0" aria-label="The Aviator's Keep — home">
+          <Image
+            src="/logo/tak-mark-black.png"
+            alt="TAK"
+            width={927}
+            height={383}
+            priority
+            className="h-8 w-auto"
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">

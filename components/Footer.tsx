@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { SITE, WA_MESSAGES, waLink } from "@/data/site";
 
 export function Footer() {
@@ -8,7 +9,13 @@ export function Footer() {
     <footer className="bg-black border-t-2 border-primary">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-14 max-w-[1280px] mx-auto">
         <div>
-          <div className="font-headline text-xl text-white mb-4 font-bold">TAK</div>
+          <Image
+            src="/logo/tak-mark-white.png"
+            alt="TAK"
+            width={927}
+            height={383}
+            className="h-6 w-auto mb-4"
+          />
           <p className="text-gray-400 font-body max-w-xs text-sm">
             Crafting frames worthy of the aircraft they carry.
           </p>
