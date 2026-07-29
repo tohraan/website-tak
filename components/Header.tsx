@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { label: "Collections", href: "/catalog" },
   { label: "How It Works", href: "/our-story#process" },
   { label: "About", href: "/our-story" },
-  { label: "Corporate", href: "/cart#corporate" },
+  { label: "Corporate", href: "/corporate" },
 ];
 
 function isActive(pathname: string, href: string) {

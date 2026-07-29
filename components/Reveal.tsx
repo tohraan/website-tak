@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
+import { useInViewOnce } from "@/lib/motion/useInViewOnce";
 
 // ANIMATION_INTERACTION.md Section 3: fade 0->1 + translateY 20-40px as
 // elements cross ~75% up the viewport (amount: 0.25 below), finite (no idle
@@ -33,12 +34,13 @@ export function Reveal({
   scale?: boolean;
   delay?: number;
 }) {
+  const { ref, inView } = useInViewOnce<HTMLDivElement>(0.25);
   return (
     <motion.div
+      ref={ref}
       className={className}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.25 }}
+      animate={inView ? "show" : "hidden"}
       variants={scale ? itemVariantsScale : itemVariants}
       transition={{ delay }}
     >
@@ -56,12 +58,13 @@ export function RevealGroup({
   className?: string;
   staggerMs?: number;
 }) {
+  const { ref, inView } = useInViewOnce<HTMLDivElement>(0.15);
   return (
     <motion.div
+      ref={ref}
       className={className}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
+      animate={inView ? "show" : "hidden"}
       variants={{
         hidden: {},
         show: { transition: { staggerChildren: staggerMs / 1000 } },

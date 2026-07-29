@@ -3,6 +3,7 @@ import { Barlow_Condensed, Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart-context";
 import { PreloaderProvider } from "@/lib/preloader-context";
+import { LenisProvider } from "@/lib/motion/LenisProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Preloader } from "@/components/Preloader";
@@ -10,7 +11,7 @@ import { Preloader } from "@/components/Preloader";
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow-condensed",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 const inter = Inter({
@@ -48,14 +49,16 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-on-surface">
-        <PreloaderProvider>
-          <CartProvider>
-            <Preloader />
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </CartProvider>
-        </PreloaderProvider>
+        <LenisProvider>
+          <PreloaderProvider>
+            <CartProvider>
+              <Preloader />
+              <Header />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </CartProvider>
+          </PreloaderProvider>
+        </LenisProvider>
       </body>
     </html>
   );

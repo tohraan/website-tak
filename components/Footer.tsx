@@ -67,7 +67,7 @@ export function Footer() {
             Instagram — @{SITE.instagramHandle}
           </a>
           <Link
-            href="/cart#corporate"
+            href="/corporate"
             className="text-secondary-fixed-dim hover:text-white transition-colors hover:translate-x-1 duration-200 inline-block w-fit"
           >
             Corporate &amp; Bulk Orders
