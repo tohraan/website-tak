@@ -5,56 +5,35 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-inverse-surface border-t-4 border-primary-container">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-16 max-w-[1280px] mx-auto">
-        <div className="col-span-1 md:col-span-1">
-          <div className="font-headline text-2xl text-primary-fixed mb-4 font-bold">
-            TAK
-          </div>
-          <p className="text-secondary-fixed-dim font-body max-w-xs">
+    <footer className="bg-black border-t-2 border-primary">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-14 max-w-[1280px] mx-auto">
+        <div>
+          <div className="font-headline text-xl text-white mb-4 font-bold">TAK</div>
+          <p className="text-gray-400 font-body max-w-xs text-sm">
             Crafting frames worthy of the aircraft they carry.
           </p>
         </div>
 
         <div className="flex flex-col gap-3">
-          <h5 className="font-headline text-sm text-white uppercase mb-2 tracking-widest font-bold">
-            Navigation
-          </h5>
-          <Link
-            href="/catalog"
-            className="text-secondary-fixed-dim hover:text-white transition-colors hover:translate-x-1 duration-200 inline-block w-fit"
-          >
+          <h5 className="font-headline text-sm text-white mb-1 font-semibold">Navigation</h5>
+          <Link href="/catalog" className="text-gray-400 hover:text-white transition-colors text-sm">
             Shop the Collection
           </Link>
-          <Link
-            href="/our-story"
-            className="text-secondary-fixed-dim hover:text-white transition-colors hover:translate-x-1 duration-200 inline-block w-fit"
-          >
+          <Link href="/our-story" className="text-gray-400 hover:text-white transition-colors text-sm">
             Our Story
           </Link>
-          <Link
-            href="/our-story#process"
-            className="text-secondary-fixed-dim hover:text-white transition-colors hover:translate-x-1 duration-200 inline-block w-fit"
-          >
-            How It's Made
-          </Link>
-          <Link
-            href="/cart"
-            className="text-secondary-fixed-dim hover:text-white transition-colors hover:translate-x-1 duration-200 inline-block w-fit"
-          >
-            Your Flight Bag
+          <Link href="/cart" className="text-gray-400 hover:text-white transition-colors text-sm">
+            Cart
           </Link>
         </div>
 
         <div className="flex flex-col gap-3">
-          <h5 className="font-headline text-sm text-white uppercase mb-2 tracking-widest font-bold">
-            Connect
-          </h5>
+          <h5 className="font-headline text-sm text-white mb-1 font-semibold">Connect</h5>
           <a
             href={waLink(WA_MESSAGES.footer)}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-secondary-fixed-dim hover:text-white transition-colors hover:translate-x-1 duration-200 inline-block w-fit"
+            className="text-gray-400 hover:text-white transition-colors text-sm"
           >
             WhatsApp
           </a>
@@ -62,35 +41,30 @@ export function Footer() {
             href={SITE.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-secondary-fixed-dim hover:text-white transition-colors hover:translate-x-1 duration-200 inline-block w-fit"
+            className="text-gray-400 hover:text-white transition-colors text-sm"
           >
             Instagram — @{SITE.instagramHandle}
           </a>
-          <Link
-            href="/corporate"
-            className="text-secondary-fixed-dim hover:text-white transition-colors hover:translate-x-1 duration-200 inline-block w-fit"
-          >
+          <Link href="/corporate" className="text-gray-400 hover:text-white transition-colors text-sm">
             Corporate &amp; Bulk Orders
           </Link>
         </div>
 
         <div className="space-y-4">
-          <h5 className="font-headline text-sm text-white uppercase tracking-widest font-bold">
-            Based In
-          </h5>
-          <p className="text-secondary-fixed-dim font-body">{SITE.location}</p>
+          <h5 className="font-headline text-sm text-white font-semibold">Based In</h5>
+          <p className="text-gray-400 font-body text-sm">{SITE.location}</p>
           <a
             href={waLink(WA_MESSAGES.generic)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block yellow-gradient text-on-primary-fixed font-headline text-sm uppercase tracking-widest px-6 py-3 font-bold hover:brightness-110 transition-all"
+            className="inline-block bg-primary text-on-primary font-headline text-sm font-semibold px-6 py-3 hover:bg-primary-deep transition-colors"
           >
             Order on WhatsApp
           </a>
         </div>
       </div>
-      <div className="px-margin-mobile md:px-margin-desktop py-8 border-t border-white/10 max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-        <span className="text-surface-variant/70 font-data-mono text-xs uppercase tracking-widest text-center">
+      <div className="px-margin-mobile md:px-margin-desktop py-6 border-t border-gray-800 max-w-[1280px] mx-auto">
+        <span className="text-gray-500 font-data-mono text-xs">
           © {year} The Aviator's Keep. Hand-assembled in Dubai.
         </span>
       </div>

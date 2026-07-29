@@ -1,54 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  /* Aero-Dynamic High Performance — DESIGN.md tokens */
-  --color-surface: #f9f9f9;
-  --color-surface-dim: #dadada;
-  --color-surface-bright: #f9f9f9;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f3f3f3;
-  --color-surface-container: #eeeeee;
-  --color-surface-container-high: #e8e8e8;
-  --color-surface-container-highest: #e2e2e2;
-  --color-on-surface: #1a1c1c;
-  --color-on-surface-variant: #4e4633;
-  --color-inverse-surface: #2f3131;
-  --color-inverse-on-surface: #f1f1f1;
-  --color-outline: #807660;
-  --color-outline-variant: #d1c5ac;
-  --color-surface-tint: #745b00;
-  --color-primary: #745b00;
-  --color-on-primary: #ffffff;
-  --color-primary-container: #f5c518;
-  --color-on-primary-container: #695200;
-  --color-inverse-primary: #f0c110;
-  --color-secondary: #5e5e5e;
-  --color-on-secondary: #ffffff;
-  --color-secondary-container: #e2e2e2;
-  --color-on-secondary-container: #646464;
-  --color-tertiary: #00687c;
-  --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #49dbff;
-  --color-on-tertiary-container: #005e70;
-  --color-error: #ba1a1a;
-  --color-on-error: #ffffff;
-  --color-error-container: #ffdad6;
-  --color-on-error-container: #93000a;
-  --color-primary-fixed: #ffe08b;
-  --color-primary-fixed-dim: #f0c110;
-  --color-on-primary-fixed: #241a00;
-  --color-on-primary-fixed-variant: #584400;
-  --color-secondary-fixed: #e2e2e2;
-  --color-secondary-fixed-dim: #c6c6c6;
-  --color-on-secondary-fixed: #1b1b1b;
-  --color-on-secondary-fixed-variant: #474747;
-  --color-tertiary-fixed: #b0ecff;
-  --color-tertiary-fixed-dim: #42d7fb;
-  --color-on-tertiary-fixed: #001f27;
-  --color-on-tertiary-fixed-variant: #004e5e;
-  --color-background: #f9f9f9;
-  --color-on-background: #1a1c1c;
-  --color-surface-variant: #e2e2e2;
+  /* Minimal system: white / black / yellow only, plus grayscale utility
+     shades (tints of black/white, not "other colors") for hairlines and
+     secondary text — unavoidable for a working UI. */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-yellow: #f5c518;
+  --color-yellow-deep: #d9ae00;
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f2f2f2;
+  --color-gray-200: #e4e4e4;
+  --color-gray-400: #a8a8a8;
+  --color-gray-600: #6b6b6b;
+  --color-gray-900: #141414;
+
+  /* Semantic aliases — remapped onto the minimal palette above so existing
+     component markup (bg-primary, text-on-surface-variant, etc.) resolves
+     to the new system without a full rewrite of every class name. */
+  --color-surface: var(--color-white);
+  --color-surface-dim: var(--color-gray-100);
+  --color-surface-bright: var(--color-white);
+  --color-surface-container-lowest: var(--color-white);
+  --color-surface-container-low: var(--color-gray-50);
+  --color-surface-container: var(--color-gray-100);
+  --color-surface-container-high: var(--color-gray-100);
+  --color-surface-container-highest: var(--color-gray-200);
+  --color-on-surface: var(--color-black);
+  --color-on-surface-variant: var(--color-gray-600);
+  --color-inverse-surface: var(--color-black);
+  --color-inverse-on-surface: var(--color-white);
+  --color-outline: var(--color-gray-400);
+  --color-outline-variant: var(--color-gray-200);
+  --color-surface-tint: var(--color-black);
+  --color-primary: var(--color-yellow);
+  --color-primary-deep: var(--color-yellow-deep);
+  --color-on-primary: var(--color-black);
+  --color-primary-container: var(--color-yellow);
+  --color-on-primary-container: var(--color-black);
+  --color-inverse-primary: var(--color-yellow-deep);
+  --color-secondary: var(--color-gray-600);
+  --color-on-secondary: var(--color-white);
+  --color-secondary-container: var(--color-gray-100);
+  --color-on-secondary-container: var(--color-gray-600);
+  --color-tertiary: var(--color-black);
+  --color-on-tertiary: var(--color-white);
+  --color-tertiary-container: var(--color-gray-100);
+  --color-on-tertiary-container: var(--color-black);
+  --color-error: var(--color-black);
+  --color-on-error: var(--color-white);
+  --color-error-container: var(--color-gray-100);
+  --color-on-error-container: var(--color-black);
+  --color-primary-fixed: var(--color-yellow);
+  --color-primary-fixed-dim: var(--color-yellow-deep);
+  --color-on-primary-fixed: var(--color-black);
+  --color-on-primary-fixed-variant: var(--color-black);
+  --color-secondary-fixed: var(--color-gray-100);
+  --color-secondary-fixed-dim: var(--color-gray-200);
+  --color-on-secondary-fixed: var(--color-black);
+  --color-on-secondary-fixed-variant: var(--color-gray-600);
+  --color-tertiary-fixed: var(--color-gray-100);
+  --color-tertiary-fixed-dim: var(--color-gray-200);
+  --color-on-tertiary-fixed: var(--color-black);
+  --color-on-tertiary-fixed-variant: var(--color-black);
+  --color-background: var(--color-white);
+  --color-on-background: var(--color-black);
+  --color-surface-variant: var(--color-gray-100);
 
   --spacing-unit: 4px;
   --spacing-gutter: 24px;
@@ -56,10 +73,8 @@
   --spacing-margin-desktop: 64px;
   --container-max: 1280px;
 
-  /* Editorial vertical rhythm — sections breathe like a print spread, not
-     a SaaS landing page. */
-  --spacing-section-mobile: 96px;
-  --spacing-section: 160px;
+  --spacing-section-mobile: 72px;
+  --spacing-section: 112px;
 }
 
 @theme inline {
@@ -79,6 +94,7 @@
   --color-outline-variant: var(--color-outline-variant);
   --color-surface-tint: var(--color-surface-tint);
   --color-primary: var(--color-primary);
+  --color-primary-deep: var(--color-primary-deep);
   --color-on-primary: var(--color-on-primary);
   --color-primary-container: var(--color-primary-container);
   --color-on-primary-container: var(--color-on-primary-container);
@@ -111,9 +127,11 @@
   --color-on-background: var(--color-on-background);
   --color-surface-variant: var(--color-surface-variant);
 
-  --font-headline: var(--font-barlow-condensed);
+  /* One font family, full weight range — hierarchy comes from weight,
+     size, letter-spacing, and line-height only. */
+  --font-headline: var(--font-inter);
   --font-body: var(--font-inter);
-  --font-data-mono: var(--font-geist-mono);
+  --font-data-mono: var(--font-inter);
 
   --spacing-unit: var(--spacing-unit);
   --spacing-gutter: var(--spacing-gutter);
@@ -122,13 +140,13 @@
   --spacing-section-mobile: var(--spacing-section-mobile);
   --spacing-section: var(--spacing-section);
 
-  /* Editorial display scale — the biggest sizes are for one or two words
-     at a time (hero, section openers), not paragraphs. */
-  --text-display-2xl: clamp(3.5rem, 9vw, 11rem);
-  --text-display-xl: clamp(2.75rem, 6.5vw, 7.5rem);
-  --text-display-lg: clamp(2.25rem, 4.5vw, 4.5rem);
-  --text-display-md: clamp(1.75rem, 3vw, 2.75rem);
-  --text-eyebrow: 0.8125rem;
+  /* Restrained editorial scale — biggest hero text tops out around 88px,
+     not 176px. Hierarchy still reads clearly through weight/tracking. */
+  --text-display-2xl: clamp(2.5rem, 5.5vw, 5.5rem);
+  --text-display-xl: clamp(2rem, 4vw, 3.75rem);
+  --text-display-lg: clamp(1.75rem, 3vw, 2.5rem);
+  --text-display-md: clamp(1.375rem, 2vw, 1.75rem);
+  --text-eyebrow: 0.75rem;
 
   --radius-sm: 0.125rem;
   --radius: 0.25rem;
@@ -149,6 +167,7 @@ body {
 
 .font-data-mono {
   font-family: var(--font-data-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .material-symbols-outlined {
@@ -168,104 +187,10 @@ body {
   font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
-/* Reusable component treatments, ported 1:1 from the source screens */
-.yellow-gradient {
-  background: linear-gradient(135deg, #f5c518 0%, #745b00 100%);
-}
-.yellow-gradient-soft {
-  background: linear-gradient(135deg, #f5c518 0%, #ffe08b 100%);
-}
-.yellow-glow {
-  box-shadow: 0 0 15px 0 rgba(245, 197, 24, 0.2);
-}
-.yellow-glow-hover:hover {
-  box-shadow: 0 0 20px rgba(245, 197, 24, 0.3);
-}
-.aviation-glass {
-  backdrop-filter: blur(20px);
-  background: rgba(255, 255, 255, 0.8);
-}
-.dark-glass {
-  backdrop-filter: blur(12px);
-  background: rgba(26, 28, 28, 0.85);
-  border: 1px solid rgba(245, 197, 24, 0.2);
-}
-.aviation-border {
-  border-left: 4px solid #f5c518;
-}
-.clip-slant {
-  clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
-}
-.yellow-gradient-text {
-  background: linear-gradient(to right, #f5c518, #745b00);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.step-marker {
-  position: relative;
-}
-.step-marker::before {
-  content: "";
-  position: absolute;
-  left: -12px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(to bottom, #f5c518, transparent);
-}
-
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 40s linear infinite;
-}
-
-.masonry-grid {
-  columns: 2;
-  column-gap: 24px;
-}
-@media (min-width: 1024px) {
-  .masonry-grid {
-    columns: 3;
-  }
-}
-.masonry-item {
-  break-inside: avoid;
-  margin-bottom: 24px;
-  display: block;
-}
-
-.custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #745b00;
-}
-
-/* Subtle film-grain texture — the one "expensive" flourish applied
-   sparingly on large dark sections, never on text-heavy areas. */
-.grain-overlay {
-  position: relative;
-}
-.grain-overlay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Single yellow accent treatment — used sparingly for emphasis, never as
+   a gradient. */
+.accent-border {
+  border-left: 2px solid var(--color-primary);
 }
 
 .link-underline {
@@ -282,11 +207,21 @@ body {
   background: currentColor;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .link-underline:hover::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--color-gray-100);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-black);
 }
 
 @media (prefers-reduced-motion: reduce) {

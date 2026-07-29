@@ -31,26 +31,22 @@ const PROGRAMS = [
 
 export function CorporatePrograms() {
   return (
-    <section className="bg-background px-margin-mobile md:px-margin-desktop py-20 md:py-[var(--spacing-section)]">
+    <section className="bg-white px-margin-mobile md:px-margin-desktop py-16 md:py-[var(--spacing-section)]">
       <div className="max-w-[1280px] mx-auto">
-        <Reveal className="mb-16 max-w-2xl">
-          <h2 className="font-headline font-black text-display-lg uppercase text-on-surface leading-[1.02]">
+        <Reveal className="mb-12 max-w-2xl">
+          <h2 className="font-headline font-semibold text-display-lg text-black">
             What we build for organizations.
           </h2>
         </Reveal>
 
-        <RevealGroup className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
+        <RevealGroup className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
           {PROGRAMS.map((program) => (
-            <RevealItem key={program.number} className="border-t border-outline-variant pt-8">
-              <span className="font-data-mono text-primary text-sm block mb-4">
+            <RevealItem key={program.number} className="border-t border-gray-200 pt-6">
+              <span className="font-data-mono text-primary text-sm block mb-3">
                 {program.number}
               </span>
-              <h3 className="font-headline text-2xl uppercase text-on-surface mb-3">
-                {program.title}
-              </h3>
-              <p className="font-body text-on-surface-variant text-lg max-w-md">
-                {program.body}
-              </p>
+              <h3 className="font-headline text-xl text-black mb-2">{program.title}</h3>
+              <p className="font-body text-gray-600 max-w-md">{program.body}</p>
             </RevealItem>
           ))}
         </RevealGroup>

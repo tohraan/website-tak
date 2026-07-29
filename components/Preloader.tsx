@@ -61,7 +61,7 @@ export function Preloader() {
 
   return (
     <motion.div
-      className="fixed inset-0 z-100 flex items-center justify-center bg-background"
+      className="fixed inset-0 z-100 bg-black"
       initial={{ y: 0 }}
       animate={exiting ? { y: "-100%" } : { y: 0 }}
       transition={{ duration: EXIT_MS / 1000, ease: [0.65, 0, 0.35, 1] }}
@@ -72,7 +72,7 @@ export function Preloader() {
         muted
         playsInline
         preload="auto"
-        className="w-full h-full max-w-[900px] max-h-[70vh] object-contain"
+        className="absolute inset-0 w-full h-full object-cover"
       />
     </motion.div>
   );

@@ -1,23 +1,17 @@
-import { CinematicHero } from "@/components/home/CinematicHero";
-import { BrandStory } from "@/components/home/BrandStory";
-import { ProductShowcase } from "@/components/home/ProductShowcase";
-import { CustomizationExperience } from "@/components/home/CustomizationExperience";
-import { CollectionsTeaser } from "@/components/home/CollectionsTeaser";
-import { CorporateTeaser } from "@/components/home/CorporateTeaser";
-import { ProofSection } from "@/components/home/ProofSection";
-import { FinalCTA } from "@/components/home/FinalCTA";
+import { Hero } from "@/components/home/Hero";
+import { FeaturedCollection } from "@/components/home/FeaturedCollection";
+import { MarketplacePreview } from "@/components/home/MarketplacePreview";
+import { CustomizationPreview } from "@/components/home/CustomizationPreview";
+import { CorporateSection } from "@/components/home/CorporateSection";
 
 export default function HomePage() {
   return (
     <>
-      <CinematicHero />
-      <BrandStory />
-      <ProductShowcase />
-      <CustomizationExperience />
-      <CollectionsTeaser />
-      <CorporateTeaser />
-      <ProofSection />
-      <FinalCTA />
+      <Hero />
+      <FeaturedCollection />
+      <MarketplacePreview />
+      <CustomizationPreview />
+      <CorporateSection />
     </>
   );
 }

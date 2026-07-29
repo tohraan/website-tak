@@ -21,25 +21,23 @@ const STEPS = [
 
 export function CorporateProcess() {
   return (
-    <section className="bg-surface-container-low px-margin-mobile md:px-margin-desktop py-20 md:py-[var(--spacing-section)]">
-      <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <section className="bg-gray-50 px-margin-mobile md:px-margin-desktop py-16 md:py-[var(--spacing-section)]">
+      <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
         <Reveal className="lg:col-span-4">
-          <h2 className="font-headline font-black text-display-md uppercase text-on-surface leading-none">
+          <h2 className="font-headline font-semibold text-display-md text-black">
             How a corporate order moves.
           </h2>
         </Reveal>
 
-        <RevealGroup className="lg:col-span-7 lg:col-start-6 space-y-12" staggerMs={100}>
+        <RevealGroup className="lg:col-span-7 lg:col-start-6 space-y-10" staggerMs={100}>
           {STEPS.map((step, i) => (
             <RevealItem key={step.phase} className="flex gap-6 md:gap-10">
-              <span className="font-data-mono text-outline text-sm shrink-0 pt-1">
+              <span className="font-data-mono text-gray-400 text-sm shrink-0 pt-1">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>
-                <h3 className="font-headline text-xl uppercase text-on-surface mb-2">
-                  {step.phase}
-                </h3>
-                <p className="font-body text-on-surface-variant text-lg max-w-lg">{step.body}</p>
+                <h3 className="font-headline text-lg text-black mb-2">{step.phase}</h3>
+                <p className="font-body text-gray-600 max-w-lg">{step.body}</p>
               </div>
             </RevealItem>
           ))}
