@@ -57,7 +57,7 @@ export function Hero() {
               yoyo
               pauseOnHover={false}
               showBorder={false}
-              className="!m-0 !max-w-2xl !w-full !justify-start !rounded-none !cursor-default !backdrop-blur-none !shadow-none"
+              className="!m-0 !max-w-2xl !w-full !justify-start !rounded-none !cursor-default !backdrop-blur-none !shadow-none !overflow-visible"
             >
               <h1 className="font-headline font-semibold text-display-2xl leading-[1.02] max-w-2xl">
                 The frame that earned its wings.

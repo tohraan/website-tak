@@ -2,15 +2,26 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import dynamic from "next/dynamic";
+import { usePathname, useRouter } from "next/navigation";
+import { useState, useMemo } from "react";
 import { useCart } from "@/lib/cart-context";
 import { WA_MESSAGES, waLink } from "@/data/site";
+
+const OptionWheel = dynamic(() => import("@/components/OptionWheel"), { ssr: false });
 
 const NAV_LINKS = [
   { label: "Shop", href: "/catalog" },
   { label: "About", href: "/our-story" },
   { label: "Corporate", href: "/corporate" },
+];
+
+const SIDEBAR_ITEMS = [
+  { label: "Shop", href: "/catalog", external: false },
+  { label: "About", href: "/our-story", external: false },
+  { label: "Corporate", href: "/corporate", external: false },
+  { label: "Cart", href: "/cart", external: false },
+  { label: "WhatsApp", href: waLink(WA_MESSAGES.generic), external: true },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -19,8 +30,25 @@ function isActive(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const { count } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const defaultSidebarIndex = useMemo(() => {
+    const idx = SIDEBAR_ITEMS.findIndex((item) => !item.external && isActive(pathname, item.href));
+    return idx === -1 ? 0 : idx;
+  }, [pathname]);
+
+  function goToSidebarItem(index: number) {
+    const item = SIDEBAR_ITEMS[index];
+    if (!item) return;
+    setMobileOpen(false);
+    if (item.external) {
+      window.open(item.href, "_blank", "noopener,noreferrer");
+    } else {
+      router.push(item.href);
+    }
+  }
 
   return (
     <header className="fixed top-0 w-full z-50 bg-white border-b border-gray-200">
@@ -86,37 +114,56 @@ export function Header() {
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
-            className="material-symbols-outlined text-black md:hidden"
+            className="material-symbols-outlined text-black md:!hidden"
           >
             {mobileOpen ? "close" : "menu"}
           </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <nav className="md:hidden border-t border-gray-200 bg-white px-margin-mobile py-4 flex flex-col gap-4">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className={`font-headline text-base ${
-                isActive(pathname, link.href) ? "text-black font-semibold" : "text-gray-600"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <a
-            href={waLink(WA_MESSAGES.generic)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-primary text-on-primary font-headline text-sm font-semibold px-5 py-3 text-center mt-2"
+      <div
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 md:hidden ${
+          mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      />
+
+      <div
+        className={`fixed top-0 right-0 z-50 h-full w-full max-w-sm bg-black transition-transform duration-300 ease-out md:hidden ${
+          mobileOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex items-center justify-between px-margin-mobile py-4 border-b border-white/10">
+          <span className="font-headline text-eyebrow uppercase tracking-widest text-white/50">
+            Menu
+          </span>
+          <button
+            aria-label="Close menu"
+            onClick={() => setMobileOpen(false)}
+            className="material-symbols-outlined text-white"
           >
-            Order Now
-          </a>
-        </nav>
-      )}
+            close
+          </button>
+        </div>
+
+        <div className="h-[calc(100%-64px)]">
+          {mobileOpen && (
+            <OptionWheel
+              items={SIDEBAR_ITEMS.map((item) => item.label)}
+              defaultSelected={defaultSidebarIndex}
+              onChange={goToSidebarItem}
+              side="right"
+              textColor="rgba(255,255,255,0.35)"
+              activeColor="#f5c518"
+              fontSize={2}
+              inset={32}
+              spacing={1.6}
+              tilt={10}
+            />
+          )}
+        </div>
+      </div>
     </header>
   );
 }
