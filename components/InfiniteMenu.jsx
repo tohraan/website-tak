@@ -353,9 +353,10 @@ class ArcballControl {
   EPSILON = 0.1;
   IDENTITY_QUAT = quat.create();
 
-  constructor(canvas, updateCallback) {
+  constructor(canvas, updateCallback, autoRotateSpeed = 0) {
     this.canvas = canvas;
     this.updateCallback = updateCallback || (() => null);
+    this.autoRotateSpeed = autoRotateSpeed;
 
     this.pointerPos = vec2.create();
     this.previousPointerPos = vec2.create();
@@ -386,6 +387,17 @@ class ArcballControl {
     const timeScale = deltaTime / targetFrameDuration + 0.00001;
     let angleFactor = timeScale;
     let snapRotation = quat.create();
+
+    if (!this.isPointerDown && this.autoRotateSpeed) {
+      // The snap-to-center logic below actively pulls the sphere back
+      // whenever it drifts from snapDirection, which would otherwise
+      // cancel out a forced rotation almost immediately. Orbit the
+      // target itself instead, so that same "settle toward center"
+      // logic continuously chases a moving point — smooth idle
+      // rotation using the existing mechanism rather than fighting it.
+      const spin = quat.setAxisAngle(quat.create(), [0, 1, 0], this.autoRotateSpeed * timeScale);
+      vec3.transformQuat(this.snapDirection, this.snapDirection, spin);
+    }
 
     if (this.isPointerDown) {
       const INTENSITY = 0.3 * timeScale;
@@ -509,12 +521,13 @@ class InfiniteGridMenu {
   scaleFactor = 1.0;
   movementActive = false;
 
-  constructor(canvas, items, onActiveItemChange, onMovementChange, onInit = null, scale = 1.0) {
+  constructor(canvas, items, onActiveItemChange, onMovementChange, onInit = null, scale = 1.0, autoRotateSpeed = 0) {
     this.canvas = canvas;
     this.items = items || [];
     this.onActiveItemChange = onActiveItemChange || (() => {});
     this.onMovementChange = onMovementChange || (() => {});
     this.scaleFactor = scale;
+    this.autoRotateSpeed = autoRotateSpeed;
     this.camera.position[2] = 3 * scale;
     this.#init(onInit);
   }
@@ -600,7 +613,7 @@ class InfiniteGridMenu {
     this.worldMatrix = mat4.create();
     this.#initTexture();
 
-    this.control = new ArcballControl(this.canvas, deltaTime => this.#onControlUpdate(deltaTime));
+    this.control = new ArcballControl(this.canvas, deltaTime => this.#onControlUpdate(deltaTime), this.autoRotateSpeed);
 
     this.#updateCameraMatrix();
     this.#updateProjectionMatrix(gl);
@@ -643,7 +656,19 @@ class InfiniteGridMenu {
         const y = Math.floor(i / this.atlasSize) * cellSize;
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(x, y, cellSize, cellSize);
-        ctx.drawImage(img, x, y, cellSize, cellSize);
+
+        // Each cell renders as a circular disc, so anything drawn past
+        // the inscribed circle (~70.7% of the cell) gets clipped. Fit
+        // the whole image, aspect preserved, inside a safe margin of
+        // that circle instead of stretching it to fill the square cell.
+        const SAFE_FRACTION = 0.66;
+        const maxDim = cellSize * SAFE_FRACTION;
+        const imgAspect = img.naturalWidth / img.naturalHeight;
+        const drawW = imgAspect >= 1 ? maxDim : maxDim * imgAspect;
+        const drawH = imgAspect >= 1 ? maxDim / imgAspect : maxDim;
+        const drawX = x + (cellSize - drawW) / 2;
+        const drawY = y + (cellSize - drawH) / 2;
+        ctx.drawImage(img, drawX, drawY, drawW, drawH);
       });
 
       gl.bindTexture(gl.TEXTURE_2D, this.tex);
@@ -834,7 +859,7 @@ const defaultItems = [
   }
 ];
 
-export default function InfiniteMenu({ items = [], scale = 1.0 }) {
+export default function InfiniteMenu({ items = [], scale = 1.0, autoRotate = true, autoRotateSpeed = 0.0009 }) {
   const canvasRef = useRef(null);
   const [activeItem, setActiveItem] = useState(null);
   const [isMoving, setIsMoving] = useState(false);
@@ -855,7 +880,8 @@ export default function InfiniteMenu({ items = [], scale = 1.0 }) {
         handleActiveItem,
         setIsMoving,
         sk => sk.run(),
-        scale
+        scale,
+        autoRotate ? autoRotateSpeed : 0
       );
     }
 
@@ -872,7 +898,7 @@ export default function InfiniteMenu({ items = [], scale = 1.0 }) {
       window.removeEventListener("resize", handleResize);
       if (sketch) sketch.dispose();
     };
-  }, [items, scale]);
+  }, [items, scale, autoRotate, autoRotateSpeed]);
 
   const handleButtonClick = () => {
     if (!activeItem?.link) return;
