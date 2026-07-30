@@ -116,6 +116,54 @@ export const PRODUCTS: Product[] = [
     blurb:
       "A 20cm die-cast Concorde, British Airways heritage livery, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",
   },
+  {
+    slug: "air-india-a350",
+    airline: "Air India",
+    aircraft: "Airbus A350",
+    name: "Air India A350",
+    airframeClass: "wide-body",
+    accent: "#B7282E",
+    images: [
+      "/images/air-india/air-india-a350-1.png",
+      "/images/air-india/air-india-a350-2.png",
+      "/images/air-india/air-india-a350-3.png",
+      "/images/air-india/air-india-a350-4.png",
+    ],
+    blurb:
+      "A 20cm die-cast Air India A350, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",
+  },
+  {
+    slug: "british-airways-a380",
+    airline: "British Airways",
+    aircraft: "Airbus A380",
+    name: "British Airways A380",
+    airframeClass: "wide-body",
+    accent: "#075AAA",
+    images: [
+      "/images/british-airways/british-airways-a380-1.png",
+      "/images/british-airways/british-airways-a380-2.png",
+      "/images/british-airways/british-airways-a380-3.png",
+      "/images/british-airways/british-airways-a380-4.png",
+    ],
+    blurb:
+      "A 20cm die-cast British Airways A380, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",
+  },
+  {
+    slug: "lufthansa-a380",
+    airline: "Lufthansa",
+    aircraft: "Airbus A380",
+    name: "Lufthansa A380",
+    airframeClass: "wide-body",
+    accent: "#0A2240",
+    images: [
+      "/images/lufthansa/lufthansa-a380-1.png",
+      "/images/lufthansa/lufthansa-a380-2.png",
+      "/images/lufthansa/lufthansa-a380-3.png",
+      "/images/lufthansa/lufthansa-a380-4.png",
+    ],
+    blurb:
+      "A 20cm die-cast Lufthansa A380, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",
+  },
 ];
 
 export function getProduct(slug: string) {

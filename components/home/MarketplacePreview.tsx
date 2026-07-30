@@ -12,7 +12,7 @@ export function MarketplacePreview() {
             The full collection
           </h2>
           <p className="font-body text-gray-600 text-lg mt-3">
-            Six aircraft. One standard. Customize any of them.
+            {PRODUCTS.length} aircraft. One standard. Customize any of them.
           </p>
         </Reveal>
 

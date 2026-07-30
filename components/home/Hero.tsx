@@ -1,12 +1,36 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { WA_MESSAGES, waLink } from "@/data/site";
 import { usePreloaderReady } from "@/lib/preloader-context";
+import { PRODUCTS } from "@/data/products";
 
-const heroImage = "/images/hero/emirates-a380-hero.png";
+// randomRotation draws from Math.random() at render time, which would
+// otherwise differ between the server-rendered HTML and the client's
+// first render and trip a hydration mismatch — load client-only instead.
+const Stack = dynamic(() => import("@/components/Stack"), { ssr: false });
+
+const STACK_SLUGS = [
+  "emirates-a380",
+  "etihad-a380",
+  "british-airways-a380",
+  "air-india-a350",
+  "lufthansa-a380",
+  "concorde",
+];
+const stackCards = STACK_SLUGS.map((slug) => {
+  const product = PRODUCTS.find((p) => p.slug === slug)!;
+  return (
+    <img
+      key={product.slug}
+      src={product.images[0]}
+      alt={product.name}
+      className="card-image"
+    />
+  );
+});
 
 export function Hero() {
   const ready = usePreloaderReady();
@@ -28,7 +52,7 @@ export function Hero() {
             The frame that earned its wings.
           </h1>
           <p className="font-body text-gray-600 text-lg mt-5 max-w-md">
-            Hand-assembled aviation shadow-box frames. Six aircraft, built to
+            Hand-assembled aviation shadow-box frames. Nine liveries, built to
             order in Dubai.
           </p>
 
@@ -56,13 +80,12 @@ export function Hero() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
           className="relative w-full lg:w-1/2 h-[42vh] lg:h-[70vh] flex items-center justify-center lg:justify-end"
         >
-          <div className="relative w-full max-w-[520px] aspect-[555/635]">
-            <Image
-              src={heroImage}
-              alt="Emirates A380 die-cast model in a wooden shadow-box frame"
-              fill
-              priority
-              className="object-contain drop-shadow-2xl"
+          <div className="w-full max-w-[420px] aspect-square">
+            <Stack
+              cards={stackCards}
+              randomRotation
+              sendToBackOnClick
+              sensitivity={150}
             />
           </div>
         </motion.div>
