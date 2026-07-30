@@ -51,7 +51,7 @@ export function Hero() {
         >
           {ready ? (
             <GradientText
-              colors={["#e4e4e4", "#eab308", "#000000"]}
+              colors={["#9c9c9c", "#eab308", "#000000"]}
               animationSpeed={8}
               direction="horizontal"
               yoyo
@@ -59,14 +59,14 @@ export function Hero() {
               showBorder={false}
               className="!m-0 !max-w-2xl !w-full !justify-start !rounded-none !cursor-default !backdrop-blur-none !shadow-none !overflow-visible"
             >
-              <h1 className="font-headline font-semibold text-display-2xl leading-[1.02] max-w-2xl">
+              <h1 className="font-headline font-semibold text-display-2xl leading-[0.95] tracking-tight max-w-2xl">
                 The frame that earned its wings.
               </h1>
             </GradientText>
           ) : (
             <h1
               aria-hidden="true"
-              className="font-headline font-semibold text-black text-display-2xl leading-[1.02] max-w-2xl opacity-0"
+              className="font-headline font-semibold text-black text-display-2xl leading-[0.95] tracking-tight max-w-2xl opacity-0"
             >
               The frame that earned its wings.
             </h1>

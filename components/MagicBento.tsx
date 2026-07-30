@@ -11,9 +11,9 @@ const MOBILE_BREAKPOINT = 768;
 
 export interface MagicBentoItem {
   image: string;
-  title: string;
-  description: string;
-  label: string;
+  title?: string;
+  description?: string;
+  label?: string;
   href?: string;
 }
 
@@ -458,6 +458,7 @@ interface MagicBentoProps {
   clickEffect?: boolean;
   enableMagnetism?: boolean;
   onCardSelect?: (item: MagicBentoItem, index: number) => void;
+  mediaFit?: "contain" | "cover";
 }
 
 export default function MagicBento({
@@ -474,6 +475,7 @@ export default function MagicBento({
   clickEffect = true,
   enableMagnetism = true,
   onCardSelect,
+  mediaFit = "cover",
 }: MagicBentoProps) {
   const gridRef = useRef<HTMLDivElement>(null);
   const isMobile = useMobileDetection();
@@ -501,15 +503,23 @@ export default function MagicBento({
           const content = (
             <>
               <div className="magic-bento-card__media">
-                <img src={card.image} alt={card.title} />
+                <img
+                  src={card.image}
+                  alt={card.title ?? ""}
+                  style={{ objectFit: mediaFit, padding: mediaFit === "contain" ? "1.75em" : 0 }}
+                />
               </div>
-              <div className="magic-bento-card__header">
-                <div className="magic-bento-card__label">{card.label}</div>
-              </div>
-              <div className="magic-bento-card__content">
-                <h2 className="magic-bento-card__title">{card.title}</h2>
-                <p className="magic-bento-card__description">{card.description}</p>
-              </div>
+              {card.label && (
+                <div className="magic-bento-card__header">
+                  <div className="magic-bento-card__label">{card.label}</div>
+                </div>
+              )}
+              {(card.title || card.description) && (
+                <div className="magic-bento-card__content">
+                  {card.title && <h2 className="magic-bento-card__title">{card.title}</h2>}
+                  {card.description && <p className="magic-bento-card__description">{card.description}</p>}
+                </div>
+              )}
             </>
           );
 
