@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState, useMemo } from "react";
 import { useCart } from "@/lib/cart-context";
 import { WA_MESSAGES, waLink } from "@/data/site";
+import { Icon } from "@/components/Icon";
 
 const OptionWheel = dynamic(() => import("@/components/OptionWheel"), { ssr: false });
 
@@ -86,16 +87,16 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className="material-symbols-outlined text-black hover:text-gray-600 transition-colors hidden sm:inline-block"
+            className="text-black hover:text-gray-600 transition-colors hidden sm:inline-block"
           >
-            chat
+            <Icon name="chat" />
           </a>
           <Link
             href="/cart"
             aria-label="View cart"
-            className="relative material-symbols-outlined text-black hover:text-gray-600 transition-colors"
+            className="relative text-black hover:text-gray-600 transition-colors"
           >
-            shopping_bag
+            <Icon name="shopping_bag" />
             {count > 0 && (
               <span className="absolute -top-2 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-on-primary font-data-mono">
                 {count}
@@ -114,9 +115,9 @@ export function Header() {
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
-            className="material-symbols-outlined text-black md:!hidden"
+            className="text-black md:!hidden"
           >
-            {mobileOpen ? "close" : "menu"}
+            <Icon name={mobileOpen ? "close" : "menu"} />
           </button>
         </div>
       </div>
@@ -141,9 +142,9 @@ export function Header() {
           <button
             aria-label="Close menu"
             onClick={() => setMobileOpen(false)}
-            className="material-symbols-outlined text-white"
+            className="text-white"
           >
-            close
+            <Icon name="close" />
           </button>
         </div>
 

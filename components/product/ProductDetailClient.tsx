@@ -10,6 +10,7 @@ import { useCart } from "@/lib/cart-context";
 import { WA_MESSAGES, waLink } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 import { ProductImage } from "@/components/ProductImage";
+import { Icon, type IconName } from "@/components/Icon";
 
 const DETAILS = [
   {
@@ -26,15 +27,34 @@ const DETAILS = [
   },
 ];
 
+const SPEC_ICONS: Record<string, IconName> = {
+  Frame: "frame",
+  Model: "plane",
+  Plaque: "tag",
+  Assembly: "tool",
+};
+
+const TRUST_POINTS = [
+  { icon: "tool" as const, text: "Hand-assembled in Dubai" },
+  { icon: "chat" as const, text: "Confirmed on WhatsApp — no payment taken here" },
+  { icon: "shield" as const, text: "Photos sent for approval before it ships" },
+];
+
+// "Shipping & collection" (index 2) opens by default — the other two stay
+// collapsed.
+const DEFAULT_OPEN_DETAIL = 2;
+
 export function ProductDetailClient({ product }: { product: Product }) {
   const { addItem } = useCart();
   const [variantId, setVariantId] = useState<VariantId>("standard");
   const [activeImage, setActiveImage] = useState(0);
-  const [openDetail, setOpenDetail] = useState<number | null>(null);
+  const [openDetail, setOpenDetail] = useState<number | null>(DEFAULT_OPEN_DETAIL);
   const [justAdded, setJustAdded] = useState(false);
+  const [isZoomed, setIsZoomed] = useState(false);
 
   const variant = VARIANTS.find((v) => v.id === variantId)!;
   const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 4);
+  const customizedExampleImage = product.images[1];
 
   function handleAddToCart() {
     addItem(product.slug, variantId, 1);
@@ -55,14 +75,18 @@ export function ProductDetailClient({ product }: { product: Product }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
         {/* Gallery */}
         <Reveal>
-          <div className="relative">
+          <div
+            className="relative overflow-hidden cursor-zoom-in"
+            onMouseEnter={() => setIsZoomed(true)}
+            onMouseLeave={() => setIsZoomed(false)}
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={product.images[activeImage]}
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                animate={{ opacity: 1, scale: isZoomed ? 1.12 : 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.3, scale: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } }}
               >
                 <ProductImage
                   src={product.images[activeImage]}
@@ -72,6 +96,13 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 />
               </motion.div>
             </AnimatePresence>
+            <span
+              className={`absolute bottom-3 right-3 flex items-center gap-1.5 bg-white/90 text-black text-xs font-headline px-2.5 py-1.5 pointer-events-none transition-opacity ${
+                isZoomed ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <Icon name="zoom_in" size={14} />
+            </span>
           </div>
           {product.images.length > 1 && (
             <div className="flex gap-3 mt-4">
@@ -107,27 +138,63 @@ export function ProductDetailClient({ product }: { product: Product }) {
               Personalization
             </span>
             <div className="grid grid-cols-2 gap-3">
-              {VARIANTS.map((v) => (
-                <button
-                  key={v.id}
-                  onClick={() => setVariantId(v.id)}
-                  className={`text-left p-4 border transition-colors ${
-                    v.id === variantId
-                      ? "border-black bg-gray-50"
-                      : "border-gray-300 hover:border-black"
-                  }`}
-                >
-                  <div className="flex justify-between items-baseline mb-1">
-                    <span className="font-headline text-sm">{v.label}</span>
-                    <span className="font-data-mono text-sm">{v.priceAED} AED</span>
-                  </div>
-                  <p className="text-xs text-gray-600">{v.description}</p>
-                </button>
-              ))}
+              {VARIANTS.map((v) => {
+                const selected = v.id === variantId;
+                return (
+                  <button
+                    key={v.id}
+                    onClick={() => setVariantId(v.id)}
+                    aria-pressed={selected}
+                    className={`relative text-left p-4 border-2 transition-colors ${
+                      selected
+                        ? "border-black bg-black/[0.03]"
+                        : "border-gray-300 hover:border-gray-500"
+                    }`}
+                  >
+                    {v.id === "standard" && (
+                      <span className="absolute -top-2.5 left-3 bg-primary text-on-primary text-[10px] font-headline font-semibold uppercase tracking-wide px-2 py-0.5">
+                        Recommended
+                      </span>
+                    )}
+                    <div className="flex justify-between items-baseline mb-1 pr-7">
+                      <span className="font-headline text-sm">{v.label}</span>
+                      <span className="font-data-mono text-sm">{v.priceAED} AED</span>
+                    </div>
+                    <p className="text-xs text-gray-600 pr-7">{v.description}</p>
+                    <span
+                      className={`absolute top-3 right-3 w-5 h-5 rounded-full flex items-center justify-center transition-colors ${
+                        selected ? "bg-black" : "bg-transparent"
+                      }`}
+                    >
+                      {selected && <Icon name="check" size={12} className="text-white" strokeWidth={3} />}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
+
+            {variantId === "customized" && customizedExampleImage && (
+              <button
+                onClick={() => setActiveImage(1)}
+                className="mt-3 flex items-center gap-3 text-left group"
+              >
+                <span className="relative w-12 h-12 bg-gray-50 border border-gray-200 shrink-0 overflow-hidden">
+                  <Image
+                    src={customizedExampleImage}
+                    alt="Example of a customized plaque"
+                    fill
+                    sizes="48px"
+                    className="object-contain p-1"
+                  />
+                </span>
+                <span className="font-headline text-xs text-gray-600 group-hover:text-black transition-colors underline underline-offset-2">
+                  See an example of a customized plaque
+                </span>
+              </button>
+            )}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 mb-10">
+          <div className="flex flex-col sm:flex-row gap-3 mb-4">
             <button
               onClick={handleAddToCart}
               className="flex-1 bg-primary text-on-primary font-headline text-sm font-semibold tracking-wide py-4 hover:bg-primary-deep transition-colors"
@@ -144,6 +211,27 @@ export function ProductDetailClient({ product }: { product: Product }) {
             </a>
           </div>
 
+          <ul className="space-y-2 mb-10">
+            {TRUST_POINTS.map((point) => (
+              <li key={point.text} className="flex items-center gap-2.5 text-sm text-black font-body">
+                <Icon name={point.icon} size={16} className="text-primary-deep shrink-0" />
+                {point.text}
+              </li>
+            ))}
+          </ul>
+
+          {/* Specs — promoted to an icon-led module, equal or greater
+              visual weight than the accordions below. */}
+          <div className="grid grid-cols-2 gap-3 mb-8">
+            {PHYSICAL_SPEC.map((spec) => (
+              <div key={spec.label} className="border border-gray-200 p-4">
+                <Icon name={SPEC_ICONS[spec.label] ?? "tag"} size={20} className="text-black mb-2" />
+                <p className="font-headline text-sm text-black mb-0.5">{spec.label}</p>
+                <p className="text-xs text-gray-600 leading-snug">{spec.value}</p>
+              </div>
+            ))}
+          </div>
+
           {/* Product details */}
           <div className="border-t border-gray-200">
             {DETAILS.map((detail, i) => {
@@ -158,9 +246,9 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     <motion.span
                       animate={{ rotate: isOpen ? 45 : 0 }}
                       transition={{ duration: 0.2 }}
-                      className="material-symbols-outlined text-black text-lg"
+                      className="text-black"
                     >
-                      add
+                      <Icon name="add" size={18} />
                     </motion.span>
                   </button>
                   <AnimatePresence initial={false}>
@@ -182,20 +270,11 @@ export function ProductDetailClient({ product }: { product: Product }) {
               );
             })}
           </div>
-
-          <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
-            {PHYSICAL_SPEC.map((spec) => (
-              <div key={spec.label}>
-                <span className="text-gray-600">{spec.label}: </span>
-                <span className="text-black">{spec.value}</span>
-              </div>
-            ))}
-          </div>
         </Reveal>
       </div>
 
       {/* Related — compact, not a huge separate section */}
-      <Reveal className="mt-20 md:mt-28">
+      <Reveal className="mt-16 md:mt-20">
         <h2 className="font-headline font-semibold text-xl text-black mb-6">
           You may also like
         </h2>
