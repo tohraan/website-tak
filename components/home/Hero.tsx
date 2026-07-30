@@ -78,14 +78,17 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={ready ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-          className="relative w-full lg:w-1/2 h-[42vh] lg:h-[70vh] flex items-center justify-center lg:justify-end"
+          className="relative w-full lg:w-1/2 h-[46vh] lg:h-[78vh] flex items-center justify-center"
         >
-          <div className="w-full max-w-[420px] aspect-square">
+          <div className="w-full max-w-[560px] aspect-square">
             <Stack
               cards={stackCards}
               randomRotation
               sendToBackOnClick
               sensitivity={150}
+              autoplay
+              autoplayDelay={2800}
+              pauseOnHover
             />
           </div>
         </motion.div>
