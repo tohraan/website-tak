@@ -31,7 +31,7 @@ export function CollectionSphere() {
         </Reveal>
 
         <div className="relative w-full h-[70vh] md:h-[80vh] bg-gray-50">
-          <InfiniteMenu items={menuItems} />
+          <InfiniteMenu items={menuItems} autoRotate={false} />
         </div>
       </div>
     </section>
