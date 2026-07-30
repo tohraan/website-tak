@@ -30,6 +30,7 @@ export const PRODUCTS: Product[] = [
       "/images/emirates/emirates-a380-2.png",
       "/images/emirates/emirates-a380-3.png",
       "/images/emirates/emirates-a380-4.png",
+      "/images/emirates/emirates-a380-5.png",
     ],
     blurb:
       "A 20cm die-cast Emirates A380, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",
@@ -44,6 +45,7 @@ export const PRODUCTS: Product[] = [
     images: [
       "/images/etihad/etihad-a380-1.png",
       "/images/etihad/etihad-a380-2.png",
+      "/images/etihad/etihad-a380-3.png",
       "/images/etihad/etihad-a380-4.png",
     ],
     blurb:
@@ -109,6 +111,7 @@ export const PRODUCTS: Product[] = [
       "/images/concorde/concorde-2.png",
       "/images/concorde/concorde-3.png",
       "/images/concorde/concorde-4.png",
+      "/images/concorde/concorde-5.png",
     ],
     blurb:
       "A 20cm die-cast Concorde, British Airways heritage livery, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",

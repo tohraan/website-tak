@@ -24,8 +24,8 @@ export function Header() {
 
   return (
     <header className="fixed top-0 w-full z-50 bg-white border-b border-gray-200">
-      <div className="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-[1280px] mx-auto">
-        <Link href="/" className="flex items-center shrink-0" aria-label="The Aviator's Keep — home">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center px-margin-mobile md:px-margin-desktop py-4 max-w-[1280px] mx-auto">
+        <Link href="/" className="flex items-center shrink-0 justify-self-start" aria-label="The Aviator's Keep — home">
           <Image
             src="/logo/tak-mark-black.png"
             alt="TAK"
@@ -36,7 +36,7 @@ export function Header() {
           />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-8 justify-self-center">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.label}
@@ -52,7 +52,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4 md:gap-5">
+        <div className="flex items-center gap-4 md:gap-5 justify-self-end">
           <a
             href={waLink(WA_MESSAGES.generic)}
             target="_blank"
