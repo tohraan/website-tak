@@ -11,7 +11,6 @@ export const SITE = {
   standardPriceAED: 250,
   customizationAddOnAED: 50,
   depositAED: 50,
-  shippingUAEAED: 20,
 } as const;
 
 export function waLink(message: string) {
@@ -20,12 +19,16 @@ export function waLink(message: string) {
 
 export const WA_MESSAGES = {
   generic: "Hi! I'd love to know more about The Aviator's Keep frames.",
-  product: (name: string) => `Hi! I'm interested in the ${name} frame.`,
+  // Includes the product page link last on its own line — WhatsApp renders
+  // a link preview (title + image) for it from the page's Open Graph tags,
+  // so the recipient sees the piece without any attachment needed.
+  product: (name: string, variantLabel: string, priceAED: number, url: string) =>
+    `Hi! I'd like to order the ${name} (${variantLabel}) — ${priceAED} AED.\n\n${url}`,
   footer: "Hi! I've got a question about ordering a frame.",
   corporate:
     "Hi! I'd like to talk about a bulk or corporate order for The Aviator's Keep frames.",
-  cart: (lines: string[], total: number) =>
+  cart: (lines: string[], total: number, urls: string[]) =>
     `Hi! I'd like to order the following from The Aviator's Keep:\n\n${lines.join(
       "\n"
-    )}\n\nTotal: ${total} AED. Can we confirm details here?`,
+    )}\n\nTotal: ${total} AED.\n\n${urls.join("\n")}\n\nCan we confirm details here?`,
 } as const;

@@ -11,7 +11,7 @@ const STEPS = [
   {
     phase: "02",
     title: "A deposit secures it",
-    body: "A 50 AED deposit starts production. We source the specific die-cast model and design your plaque in Canva if you've asked for customization.",
+    body: "A 50 AED deposit starts production. We prepare the specific die-cast model and design your plaque if you've asked for customization.",
   },
   {
     phase: "03",
@@ -45,7 +45,7 @@ export function OurStoryClient() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <Reveal className="relative aspect-[4/3] bg-gray-50">
             <Image
-              src="/images/etihad/etihad-a380-4.png"
+              src="/images/etihad/etihad-a380-3.png"
               alt="Etihad A380 die-cast model in a wooden shadow-box frame"
               fill
               className="object-contain p-8"
@@ -61,8 +61,8 @@ export function OurStoryClient() {
               corporate memorabilia — built for identity-display.
             </p>
             <p className="font-body text-gray-600 leading-relaxed">
-              Every frame starts with a real 20cm die-cast model — sourced,
-              checked, and mounted by hand. The plaque behind it is designed
+              Every frame starts with a real 20cm die-cast model — checked
+              and mounted by hand. The plaque behind it is designed
               one order at a time, not pulled from a template.
             </p>
           </Reveal>

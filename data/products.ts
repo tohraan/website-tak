@@ -169,7 +169,7 @@ export function getProduct(slug: string) {
 
 // Physical spec — identical for every piece. docs/product_document.md Section 2.
 export const PHYSICAL_SPEC = [
-  { label: "Frame", value: "IKEA Sannahed shadow-box frame" },
+  { label: "Frame", value: "Wooden shadow-box frame" },
   { label: "Model", value: "20cm scale die-cast aircraft replica" },
   { label: "Plaque", value: "Custom-designed backdrop, printed per order" },
   { label: "Assembly", value: "Fully hand-assembled by the founder" },

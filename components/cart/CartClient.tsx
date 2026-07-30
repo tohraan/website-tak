@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart-context";
 import { getProduct, VARIANTS, PRODUCTS } from "@/data/products";
-import { SITE, WA_MESSAGES, waLink } from "@/data/site";
+import { WA_MESSAGES, waLink } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 
@@ -18,6 +19,11 @@ const TRUST_POINTS = [
 export function CartClient() {
   const { lines, removeItem, setQuantity, subtotalAED, isReady } = useCart();
 
+  // See ProductDetailClient for why this is read in an effect rather than
+  // directly in the render body.
+  const [origin, setOrigin] = useState("");
+  useEffect(() => setOrigin(window.location.origin), []);
+
   const checkoutMessage = () => {
     const lineTexts = lines.map((line) => {
       const product = getProduct(line.slug);
@@ -27,7 +33,14 @@ export function CartClient() {
         variant.priceAED * line.quantity
       } AED`;
     });
-    return WA_MESSAGES.cart(lineTexts, subtotalAED);
+    // One link per product page — WhatsApp typically only renders a link
+    // preview image for the first URL in a message, but every link is still
+    // tappable, so the rest still get the recipient to a photo in one tap.
+    const urls = lines
+      .map((line) => getProduct(line.slug))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p))
+      .map((p) => `${origin}/product/${p.slug}`);
+    return WA_MESSAGES.cart(lineTexts, subtotalAED, urls);
   };
 
   const cartSlugs = new Set(lines.map((l) => l.slug));
@@ -217,7 +230,7 @@ export function CartClient() {
               <div className="flex justify-between">
                 <span className="text-gray-600 font-body text-sm">Shipping (UAE)</span>
                 <span className="font-data-mono text-black text-sm">
-                  ~{SITE.shippingUAEAED} AED, quoted on WhatsApp
+                  Quoted on WhatsApp
                 </span>
               </div>
               <div className="flex justify-between">

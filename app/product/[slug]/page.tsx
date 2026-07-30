@@ -18,6 +18,11 @@ export async function generateMetadata({
   return {
     title: `${product.name} | The Aviator's Keep`,
     description: product.blurb,
+    openGraph: {
+      title: product.name,
+      description: product.blurb,
+      images: [product.images[0]],
+    },
   };
 }
 

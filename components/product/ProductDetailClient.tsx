@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -14,16 +14,12 @@ import { Icon, type IconName } from "@/components/Icon";
 
 const DETAILS = [
   {
-    title: "Sourcing & materials",
-    body: "IKEA Sannahed shadow-box frame. The die-cast model is sourced individually from a local Dubai shop once your order is placed — nothing is held as bulk inventory.",
-  },
-  {
     title: "Customization",
-    body: "Change the plaque's background, text, and placement for +50 AED. Designed one order at a time in Canva — walk us through what you want on WhatsApp.",
+    body: "Change the plaque's background, text, and placement for +50 AED. Designed one order at a time — walk us through what you want on WhatsApp.",
   },
   {
     title: "Shipping & collection",
-    body: "Courier cost passed through at no markup — around 20 AED within the UAE. Self-collection from our Dubai base is free.",
+    body: "Courier cost passed through at no markup, quoted on WhatsApp based on your location. Self-collection from our Dubai base is free.",
   },
 ];
 
@@ -40,9 +36,9 @@ const TRUST_POINTS = [
   { icon: "shield" as const, text: "Photos sent for approval before it ships" },
 ];
 
-// "Shipping & collection" (index 2) opens by default — the other two stay
-// collapsed.
-const DEFAULT_OPEN_DETAIL = 2;
+// "Shipping & collection" (index 1) opens by default — Customization
+// stays collapsed.
+const DEFAULT_OPEN_DETAIL = 1;
 
 export function ProductDetailClient({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -61,6 +57,14 @@ export function ProductDetailClient({ product }: { product: Product }) {
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 2000);
   }
+
+  // window.location.origin isn't available during the initial server render,
+  // and nothing else forces a re-render after hydration to pick it up — so
+  // read it in an effect instead of directly in the render body, otherwise
+  // the WhatsApp link silently ships a relative (broken) URL.
+  const [origin, setOrigin] = useState("");
+  useEffect(() => setOrigin(window.location.origin), []);
+  const productUrl = `${origin}/product/${product.slug}`;
 
   return (
     <main className="pt-24 pb-20 px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
@@ -202,7 +206,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               {justAdded ? "Added ✓" : "Add to Cart"}
             </button>
             <a
-              href={waLink(WA_MESSAGES.product(product.name))}
+              href={waLink(WA_MESSAGES.product(product.name, variant.label, variant.priceAED, productUrl))}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 text-center border border-black font-headline text-sm font-semibold tracking-wide py-4 hover:bg-black hover:text-white transition-colors"
