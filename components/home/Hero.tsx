@@ -11,6 +11,7 @@ import { PRODUCTS } from "@/data/products";
 // otherwise differ between the server-rendered HTML and the client's
 // first render and trip a hydration mismatch — load client-only instead.
 const Stack = dynamic(() => import("@/components/Stack"), { ssr: false });
+const BlurText = dynamic(() => import("@/components/BlurText"), { ssr: false });
 
 const STACK_SLUGS = [
   "emirates-a380",
@@ -48,9 +49,24 @@ export function Hero() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10 w-full lg:w-1/2 lg:pr-8"
         >
-          <h1 className="font-headline font-semibold text-black text-display-2xl leading-[1.02] max-w-2xl">
-            The frame that earned its wings.
-          </h1>
+          {ready ? (
+            <BlurText
+              as="h1"
+              text="The frame that earned its wings."
+              animateBy="words"
+              direction="top"
+              delay={90}
+              stepDuration={0.4}
+              className="font-headline font-semibold text-black text-display-2xl leading-[1.02] max-w-2xl"
+            />
+          ) : (
+            <h1
+              aria-hidden="true"
+              className="font-headline font-semibold text-black text-display-2xl leading-[1.02] max-w-2xl opacity-0"
+            >
+              The frame that earned its wings.
+            </h1>
+          )}
           <p className="font-body text-gray-600 text-lg mt-5 max-w-md">
             Hand-assembled aviation shadow-box frames. Nine liveries, built to
             order in Dubai.
