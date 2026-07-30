@@ -84,7 +84,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   }`}
                   aria-label={`View image ${i + 1}`}
                 >
-                  <Image src={src} alt="" fill className="object-contain p-1.5" />
+                  <Image src={src} alt="" fill sizes="64px" className="object-contain p-1.5" />
                 </button>
               ))}
             </div>
