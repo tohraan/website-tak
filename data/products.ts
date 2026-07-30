@@ -46,7 +46,6 @@ export const PRODUCTS: Product[] = [
       "/images/etihad/etihad-a380-1.png",
       "/images/etihad/etihad-a380-2.png",
       "/images/etihad/etihad-a380-3.png",
-      "/images/etihad/etihad-a380-4.png",
     ],
     blurb:
       "A 20cm die-cast Etihad A380, hand-mounted in a wooden shadow-box frame with a custom-printed plaque.",
@@ -77,7 +76,6 @@ export const PRODUCTS: Product[] = [
     images: [
       "/images/flydubai/flydubai-737max-1.png",
       "/images/flydubai/flydubai-737max-2.png",
-      "/images/flydubai/flydubai-737max-3.png",
       "/images/flydubai/flydubai-737max-4.png",
     ],
     blurb:
@@ -92,7 +90,6 @@ export const PRODUCTS: Product[] = [
     accent: "#00693C",
     images: [
       "/images/saudia/saudia-787-1.png",
-      "/images/saudia/saudia-787-2.png",
       "/images/saudia/saudia-787-3.png",
       "/images/saudia/saudia-787-4.png",
     ],
