@@ -11,7 +11,7 @@ import { PRODUCTS } from "@/data/products";
 // otherwise differ between the server-rendered HTML and the client's
 // first render and trip a hydration mismatch — load client-only instead.
 const Stack = dynamic(() => import("@/components/Stack"), { ssr: false });
-const BlurText = dynamic(() => import("@/components/BlurText"), { ssr: false });
+const GradientText = dynamic(() => import("@/components/GradientText"), { ssr: false });
 
 const STACK_SLUGS = [
   "emirates-a380",
@@ -50,15 +50,19 @@ export function Hero() {
           className="relative z-10 w-full lg:w-1/2 lg:pr-8"
         >
           {ready ? (
-            <BlurText
-              as="h1"
-              text="The frame that earned its wings."
-              animateBy="words"
-              direction="top"
-              delay={90}
-              stepDuration={0.4}
-              className="font-headline font-semibold text-black text-display-2xl leading-[1.02] max-w-2xl"
-            />
+            <GradientText
+              colors={["#e4e4e4", "#eab308", "#000000"]}
+              animationSpeed={8}
+              direction="horizontal"
+              yoyo
+              pauseOnHover={false}
+              showBorder={false}
+              className="!m-0 !max-w-2xl !w-full !justify-start !rounded-none !cursor-default !backdrop-blur-none !shadow-none"
+            >
+              <h1 className="font-headline font-semibold text-display-2xl leading-[1.02] max-w-2xl">
+                The frame that earned its wings.
+              </h1>
+            </GradientText>
           ) : (
             <h1
               aria-hidden="true"
