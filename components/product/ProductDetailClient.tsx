@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Product } from "@/data/products";
 import { PRODUCTS, PHYSICAL_SPEC, VARIANTS, type VariantId } from "@/data/products";
 import { useCart } from "@/lib/cart-context";
+import { useCartFly } from "@/lib/cart-fly-context";
 import { WA_MESSAGES, waLink } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 import { ProductImage } from "@/components/ProductImage";
@@ -42,6 +43,8 @@ const DEFAULT_OPEN_DETAIL = 1;
 
 export function ProductDetailClient({ product }: { product: Product }) {
   const { addItem } = useCart();
+  const { flyToCart } = useCartFly();
+  const galleryRef = useRef<HTMLDivElement>(null);
   const [variantId, setVariantId] = useState<VariantId>("standard");
   const [activeImage, setActiveImage] = useState(0);
   const [openDetail, setOpenDetail] = useState<number | null>(DEFAULT_OPEN_DETAIL);
@@ -54,6 +57,9 @@ export function ProductDetailClient({ product }: { product: Product }) {
 
   function handleAddToCart() {
     addItem(product.slug, variantId, 1);
+    if (galleryRef.current) {
+      flyToCart(product.images[activeImage], galleryRef.current);
+    }
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 2000);
   }
@@ -80,6 +86,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
         {/* Gallery */}
         <Reveal>
           <div
+            ref={galleryRef}
             className="relative overflow-hidden cursor-zoom-in"
             onMouseEnter={() => setIsZoomed(true)}
             onMouseLeave={() => setIsZoomed(false)}

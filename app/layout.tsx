@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart-context";
+import { CartFlyProvider } from "@/lib/cart-fly-context";
 import { PreloaderProvider } from "@/lib/preloader-context";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -39,13 +40,18 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-on-surface">
+      <body
+        className="min-h-full flex flex-col bg-background text-on-surface"
+        suppressHydrationWarning
+      >
         <PreloaderProvider>
           <CartProvider>
-            <Preloader />
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
+            <CartFlyProvider>
+              <Preloader />
+              <Header />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </CartFlyProvider>
           </CartProvider>
         </PreloaderProvider>
       </body>

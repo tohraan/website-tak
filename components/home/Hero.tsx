@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { WA_MESSAGES, waLink } from "@/data/site";
 import { usePreloaderReady } from "@/lib/preloader-context";
 import { PRODUCTS } from "@/data/products";
+import { WhatsAppIcon } from "@/components/Icon";
 
 // randomRotation draws from Math.random() at render time, which would
 // otherwise differ between the server-rendered HTML and the client's
@@ -14,12 +15,12 @@ const Stack = dynamic(() => import("@/components/Stack"), { ssr: false });
 const GradientText = dynamic(() => import("@/components/GradientText"), { ssr: false });
 
 const STACK_SLUGS = [
-  "emirates-a380",
+  "emirates-a380-crimson",
   "etihad-a380",
-  "british-airways-a380",
-  "air-india-a350",
-  "lufthansa-a380",
-  "concorde",
+  "british-airways-a380-red",
+  "air-india-a350-white",
+  "lufthansa-a380-navy",
+  "concorde-red",
 ];
 const stackCards = STACK_SLUGS.map((slug) => {
   const product = PRODUCTS.find((p) => p.slug === slug)!;
@@ -59,14 +60,14 @@ export function Hero() {
               showBorder={false}
               className="!m-0 !max-w-2xl !w-full !justify-start !rounded-none !cursor-default !backdrop-blur-none !shadow-none !overflow-visible"
             >
-              <h1 className="font-headline font-semibold text-display-2xl leading-[0.95] tracking-tight max-w-2xl">
+              <h1 className="font-headline font-semibold text-display-2xl leading-[1.05] tracking-tight max-w-2xl pb-1">
                 The frame that earned its wings.
               </h1>
             </GradientText>
           ) : (
             <h1
               aria-hidden="true"
-              className="font-headline font-semibold text-black text-display-2xl leading-[0.95] tracking-tight max-w-2xl opacity-0"
+              className="font-headline font-semibold text-black text-display-2xl leading-[1.05] tracking-tight max-w-2xl pb-1 opacity-0"
             >
               The frame that earned its wings.
             </h1>
@@ -81,8 +82,9 @@ export function Hero() {
               href={waLink(WA_MESSAGES.generic)}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-primary text-on-primary px-8 py-4 font-headline text-sm font-semibold tracking-wide hover:bg-primary-deep transition-colors"
+              className="flex items-center gap-2 bg-primary text-on-primary px-8 py-4 font-headline text-sm font-semibold tracking-wide hover:bg-primary-deep transition-colors"
             >
+              <WhatsAppIcon size={18} />
               Order on WhatsApp
             </a>
             <Link

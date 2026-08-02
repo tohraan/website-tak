@@ -1,8 +1,18 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import { forwardRef, type ReactNode, type Ref } from "react";
 import { useInViewOnce } from "@/lib/motion/useInViewOnce";
+
+function mergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
+  return (node: T) => {
+    for (const ref of refs) {
+      if (!ref) continue;
+      if (typeof ref === "function") ref(node);
+      else (ref as { current: T | null }).current = node;
+    }
+  };
+}
 
 // ANIMATION_INTERACTION.md Section 3: fade 0->1 + translateY 20-40px as
 // elements cross ~75% up the viewport (amount: 0.25 below), finite (no idle
@@ -49,19 +59,18 @@ export function Reveal({
   );
 }
 
-export function RevealGroup({
-  children,
-  className,
-  staggerMs = 100,
-}: {
-  children: ReactNode;
-  className?: string;
-  staggerMs?: number;
-}) {
+export const RevealGroup = forwardRef<
+  HTMLDivElement,
+  {
+    children: ReactNode;
+    className?: string;
+    staggerMs?: number;
+  }
+>(function RevealGroup({ children, className, staggerMs = 100 }, forwardedRef) {
   const { ref, inView } = useInViewOnce<HTMLDivElement>(0.15);
   return (
     <motion.div
-      ref={ref}
+      ref={mergeRefs(ref, forwardedRef)}
       className={className}
       initial="hidden"
       animate={inView ? "show" : "hidden"}
@@ -73,19 +82,21 @@ export function RevealGroup({
       {children}
     </motion.div>
   );
-}
+});
 
 export function RevealItem({
   children,
   className,
   scale = false,
+  ...rest
 }: {
   children: ReactNode;
   className?: string;
   scale?: boolean;
+  [key: `data-${string}`]: string | boolean | undefined;
 }) {
   return (
-    <motion.div className={className} variants={scale ? itemVariantsScale : itemVariants}>
+    <motion.div className={className} variants={scale ? itemVariantsScale : itemVariants} {...rest}>
       {children}
     </motion.div>
   );

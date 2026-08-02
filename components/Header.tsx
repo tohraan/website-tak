@@ -3,21 +3,26 @@
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useMemo } from "react";
 import { useCart } from "@/lib/cart-context";
+import { useCartFly } from "@/lib/cart-fly-context";
 import { WA_MESSAGES, waLink } from "@/data/site";
-import { Icon } from "@/components/Icon";
+import { Icon, WhatsAppIcon } from "@/components/Icon";
 
 const OptionWheel = dynamic(() => import("@/components/OptionWheel"), { ssr: false });
+const PillNav = dynamic(() => import("@/components/PillNav"), { ssr: false });
 
 const NAV_LINKS = [
+  { label: "Home", href: "/" },
   { label: "Shop", href: "/catalog" },
   { label: "About", href: "/our-story" },
   { label: "Corporate", href: "/corporate" },
 ];
 
 const SIDEBAR_ITEMS = [
+  { label: "Home", href: "/", external: false },
   { label: "Shop", href: "/catalog", external: false },
   { label: "About", href: "/our-story", external: false },
   { label: "Corporate", href: "/corporate", external: false },
@@ -33,12 +38,18 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { count } = useCart();
+  const { cartIconRef, pulseKey } = useCartFly();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const defaultSidebarIndex = useMemo(() => {
     const idx = SIDEBAR_ITEMS.findIndex((item) => !item.external && isActive(pathname, item.href));
     return idx === -1 ? 0 : idx;
   }, [pathname]);
+
+  const activeNavHref = useMemo(
+    () => NAV_LINKS.find((link) => isActive(pathname, link.href))?.href,
+    [pathname]
+  );
 
   function goToSidebarItem(index: number) {
     const item = SIDEBAR_ITEMS[index];
@@ -52,53 +63,53 @@ export function Header() {
   }
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-white border-b border-gray-200">
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center px-margin-mobile md:px-margin-desktop py-4 max-w-[1280px] mx-auto">
-        <Link href="/" className="flex items-center shrink-0 justify-self-start" aria-label="The Aviator's Keep — home">
+    <header className="fixed top-0 w-full z-50">
+      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-4 px-margin-mobile md:px-margin-desktop py-4 max-w-[1280px] mx-auto">
+        <Link
+          href="/"
+          className="flex items-center justify-center shrink-0 justify-self-start w-11 h-11 rounded-full bg-black p-2 shadow-lg"
+          aria-label="The Aviator's Keep — home"
+        >
           <Image
-            src="/logo/tak-mark-black.png"
+            src="/logo/tak-mark-white.png"
             alt="TAK"
             width={927}
             height={383}
             priority
-            className="h-8 w-auto"
+            className="w-full h-full object-contain"
           />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 justify-self-center">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className={`font-headline text-sm transition-colors ${
-                isActive(pathname, link.href)
-                  ? "text-black font-semibold"
-                  : "text-gray-600 hover:text-black"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="hidden md:flex justify-self-center site-pill-nav">
+          <PillNav
+            items={NAV_LINKS}
+            activeHref={activeNavHref}
+            baseColor="#000000"
+            pillColor="#ffffff"
+            pillTextColor="#000000"
+            hoveredPillTextColor="#ffffff"
+            className="shadow-lg"
+          />
+        </div>
 
-        <div className="flex items-center gap-4 md:gap-5 justify-self-end">
-          <a
-            href={waLink(WA_MESSAGES.generic)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp"
-            className="text-black hover:text-gray-600 transition-colors hidden sm:inline-block"
-          >
-            <Icon name="chat" />
-          </a>
+        <div className="flex items-center gap-3 justify-self-end">
           <Link
             href="/cart"
+            ref={cartIconRef as React.RefObject<HTMLAnchorElement | null>}
             aria-label="View cart"
-            className="relative text-black hover:text-gray-600 transition-colors"
+            className="relative flex items-center justify-center w-11 h-11 rounded-full bg-black text-white shadow-lg hover:bg-gray-900 transition-colors"
           >
-            <Icon name="shopping_bag" />
+            <motion.span
+              key={pulseKey}
+              initial={{ scale: 1 }}
+              animate={pulseKey > 0 ? { scale: [1, 1.35, 0.9, 1] } : { scale: 1 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="flex items-center justify-center"
+            >
+              <Icon name="shopping_bag" />
+            </motion.span>
             {count > 0 && (
-              <span className="absolute -top-2 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-on-primary font-data-mono">
+              <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-on-primary font-data-mono">
                 {count}
               </span>
             )}
@@ -107,7 +118,16 @@ export function Header() {
             href={waLink(WA_MESSAGES.generic)}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-primary text-on-primary font-headline text-sm font-semibold px-5 py-2 hover:bg-primary-deep transition-colors hidden sm:inline-block"
+            className="hidden sm:flex items-center gap-2 rounded-full bg-white text-black px-4 py-2.5 shadow-lg font-headline text-sm font-semibold hover:bg-black hover:text-white transition-colors"
+          >
+            <WhatsAppIcon size={16} />
+            Chat Now
+          </a>
+          <a
+            href={waLink(WA_MESSAGES.generic)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-primary text-on-primary font-headline text-sm font-semibold px-5 py-2.5 shadow-lg hover:bg-primary-deep transition-colors hidden sm:inline-block"
           >
             Order Now
           </a>
@@ -115,7 +135,7 @@ export function Header() {
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
-            className="text-black md:!hidden"
+            className="flex items-center justify-center w-11 h-11 rounded-full bg-black text-white shadow-lg md:!hidden"
           >
             <Icon name={mobileOpen ? "close" : "menu"} />
           </button>

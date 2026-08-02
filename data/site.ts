@@ -31,4 +31,8 @@ export const WA_MESSAGES = {
     `Hi! I'd like to order the following from The Aviator's Keep:\n\n${lines.join(
       "\n"
     )}\n\nTotal: ${total} AED.\n\n${urls.join("\n")}\n\nCan we confirm details here?`,
+  customPlaque: (name: string, plaqueText: string) =>
+    `Hi! I'd like to order the ${name} with a customized plaque.\n\nText I'd like on it: "${plaqueText}"`,
+  deepCustomization: (name: string) =>
+    `Hi! I'd like to go beyond the standard plaque text on the ${name} — could we talk through a fully custom layout?`,
 } as const;

@@ -12,7 +12,7 @@ export function MarketplacePreview() {
             The full collection
           </h2>
           <p className="font-body text-gray-600 text-lg mt-3">
-            {PRODUCTS.length} aircraft. One standard. Customize any of them.
+            {PRODUCTS.length} designs across nine liveries. Customize any of them.
           </p>
         </Reveal>
 
@@ -30,7 +30,7 @@ export function MarketplacePreview() {
                   sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw"
                 />
                 <h3 className="font-headline font-medium text-black text-sm">
-                  {product.airline}
+                  {product.name}
                 </h3>
                 <p className="font-data-mono text-sm text-gray-600">250 AED</p>
               </Link>

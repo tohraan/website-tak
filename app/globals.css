@@ -155,10 +155,15 @@
   --radius-xl: 0.75rem;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   background: var(--color-background);
   color: var(--color-on-surface);
   font-family: var(--font-body);
+  overflow-x: hidden;
 }
 
 .font-headline {
@@ -222,6 +227,37 @@ body {
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: var(--color-black);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.airline-mark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary-deep);
+  transition: color 0.3s ease;
+}
+.airline-mark:hover {
+  color: var(--mark-color, var(--color-primary-deep));
+}
+.airline-mark__icon {
+  display: inline-flex;
+  width: 1em;
+  height: 1em;
+}
+.airline-mark__icon svg {
+  width: 100%;
+  height: 100%;
+}
+.airline-mark__dot {
+  color: var(--color-gray-300);
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {

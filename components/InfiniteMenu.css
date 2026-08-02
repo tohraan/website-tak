@@ -33,8 +33,10 @@
   position: absolute;
   font-weight: 700;
   font-size: 2rem;
+  line-height: 1.1;
   left: 1.6em;
   top: 50%;
+  max-width: 11ch;
   color: #000;
   text-transform: uppercase;
   letter-spacing: 0.02em;
