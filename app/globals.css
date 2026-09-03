@@ -845,39 +845,11 @@ body {
   );
 }
 
-/* The aviation detail: a hairline route with nodes on it, running under each
-   runway. It is set at ~8% ink on purpose — it should register as structure
-   underneath the marks, not as a graphic competing with them. */
-.fleet-runway::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 50%;
-  height: 3px;
-  margin-top: -1.5px;
-  pointer-events: none;
-  background-image:
-    linear-gradient(
-      to bottom,
-      transparent 1px,
-      var(--color-gray-900) 1px,
-      var(--color-gray-900) 2px,
-      transparent 2px
-    ),
-    repeating-linear-gradient(
-      to right,
-      var(--color-gray-900) 0 3px,
-      transparent 3px 132px
-    );
-  background-size:
-    100% 100%,
-    100% 3px;
-  background-position:
-    0 0,
-    0 center;
-  background-repeat: no-repeat, repeat-x;
-  opacity: 0.08;
-}
+/* No route line under the runways. It was the aviation detail the section
+   was briefed to carry, and at any opacity that made it visible it read as a
+   stray horizontal rule cutting through the marks rather than as a flight
+   path. The drift itself is the aviation cue; the marks do not need a line
+   drawn through them. */
 
 .fleet-track {
   display: flex;
@@ -1004,11 +976,6 @@ body {
     padding-inline: var(--spacing-margin-mobile);
   }
   .fleet-runway + .fleet-runway {
-    display: none;
-  }
-  /* The route line runs under a single row; it has nothing to sit on once
-     the marks wrap. */
-  .fleet-runway::before {
     display: none;
   }
   .fleet-track {

@@ -15,8 +15,14 @@ function mergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
 }
 
 // ANIMATION_INTERACTION.md Section 3: fade 0->1 + translateY 20-40px as
-// elements cross ~75% up the viewport (amount: 0.25 below), finite (no idle
-// loop), children staggered 80-120ms apart rather than popping in at once.
+// elements cross up the viewport, finite (no idle loop), children staggered
+// 80-120ms apart rather than popping in at once.
+//
+// The numbers passed to useInViewOnce are the viewport line the element's TOP
+// has to cross, not a fraction of the element — see that hook for why a
+// fraction-of-element threshold made tall card grids reveal hundreds of
+// pixels late. A group starts fractionally lower (0.92) than a lone element
+// (0.88) so its first card lands where a lone element would.
 //
 // Under `prefers-reduced-motion` every one of these renders in its final
 // state immediately. This is not just politeness: the hidden variant is
@@ -49,7 +55,7 @@ export function Reveal({
   scale?: boolean;
   delay?: number;
 }) {
-  const { ref, inView } = useInViewOnce<HTMLDivElement>(0.25);
+  const { ref, inView } = useInViewOnce<HTMLDivElement>(0.88);
   const still = useReducedMotion();
   return (
     <motion.div
@@ -73,7 +79,7 @@ export const RevealGroup = forwardRef<
     staggerMs?: number;
   }
 >(function RevealGroup({ children, className, staggerMs = 100 }, forwardedRef) {
-  const { ref, inView } = useInViewOnce<HTMLDivElement>(0.15);
+  const { ref, inView } = useInViewOnce<HTMLDivElement>(0.92);
   const still = useReducedMotion();
   return (
     <motion.div
