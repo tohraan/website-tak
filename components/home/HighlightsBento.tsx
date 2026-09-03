@@ -96,7 +96,7 @@ export function HighlightsBento() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-black">
+    <section data-scheme="dark" className="bg-black">
       <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop pt-16 md:pt-[var(--spacing-section)] pb-10">
         <Reveal className="flex items-end justify-between flex-wrap gap-4">
           <div>

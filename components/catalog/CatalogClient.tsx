@@ -45,85 +45,122 @@ export function CatalogClient() {
   const hasFilters = selectedAirline !== null || selectedClass !== null;
 
   return (
-    <main className="pt-24 pb-20">
-      <div className="w-full px-margin-mobile md:px-margin-desktop">
-        <Reveal className="mb-10 md:mb-12">
-          <h1 className="font-headline font-semibold text-display-lg text-black">
-            The Collection
+    <main className="ground-mist">
+      {/* Editorial masthead — the collection announces itself before it lists. */}
+      <div className="px-margin-mobile md:px-margin-desktop pt-40 md:pt-48 pb-20 md:pb-28 text-center">
+        <Reveal>
+          <p className="eyebrow font-headline">The collection</p>
+          <h1 className="font-headline font-semibold text-display-2xl text-black mt-4 max-w-[14ch] mx-auto">
+            Every livery we frame.
           </h1>
-          <p className="font-body text-gray-600 text-lg mt-2">
-            Hand-assembled aviation shadow-box frames. Customize the plaque,
-            or take it as-is.
+          <p className="font-body text-lg text-gray-600 mt-6 max-w-[52ch] mx-auto">
+            {PRODUCTS.length} designs across {AIRLINES.length} airlines. Take one as it is,
+            or put your own words on the plaque.
           </p>
         </Reveal>
+      </div>
 
-        {/* Filters */}
-        <div className="flex flex-wrap items-center gap-2 mb-6 pb-6 border-b border-gray-200">
-          {CLASSES.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setSelectedClass((prev) => (prev === c.id ? null : c.id))}
-              className={`chip ${selectedClass === c.id ? "is-selected" : ""}`}
-            >
-              {c.label}
-            </button>
-          ))}
-          {hasFilters && (
-            <button
-              onClick={resetFilters}
-              className="font-headline text-sm text-gray-600 hover:text-black ml-auto"
-            >
-              Reset
-            </button>
-          )}
-        </div>
+      <div className="bg-white pb-28 md:pb-40">
+        {/* Filters: type, not chrome. No boxes, no pills — just the words,
+            with the live one in ink and the rest stepped back. */}
+        <div className="px-margin-mobile md:px-margin-desktop pt-12 md:pt-14">
+          <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row md:items-center justify-center gap-6 md:gap-12">
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+              <span className="eyebrow font-headline">Airframe</span>
+              <button
+                onClick={() => setSelectedClass(null)}
+                className={`font-headline text-lg transition-colors duration-300 ease-apple ${
+                  selectedClass === null ? "text-black" : "text-gray-400 hover:text-black"
+                }`}
+              >
+                All
+              </button>
+              {CLASSES.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => setSelectedClass((prev) => (prev === c.id ? null : c.id))}
+                  className={`font-headline text-lg transition-colors duration-300 ease-apple ${
+                    selectedClass === c.id ? "text-black" : "text-gray-400 hover:text-black"
+                  }`}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-6 md:gap-10 mb-10 md:mb-12">
-          <div className="border border-gray-200 bg-gray-50/60 rounded-lg h-52 md:h-64 relative overflow-hidden">
-            <span className="absolute top-3 left-4 z-10 font-headline text-xs uppercase tracking-widest text-gray-500">
-              Airline
-            </span>
-            <OptionWheel
-              items={AIRLINE_WHEEL_ITEMS}
-              defaultSelected={airlineWheelIndex}
-              onChange={(index) => setAirlineWheelIndex(index)}
-              side="left"
-              textColor="#86868b"
-              activeColor="#1d1d1f"
-              fontSize={1.15}
-              spacing={1.5}
-              inset={20}
-              tilt={8}
-            />
+            <div className="hidden md:block w-px h-8 bg-gray-200" />
+
+            <div className="flex items-center justify-center gap-6">
+              <span className="eyebrow font-headline shrink-0">Airline</span>
+              <div className="relative h-20 w-52 overflow-hidden">
+                <OptionWheel
+                  items={AIRLINE_WHEEL_ITEMS}
+                  defaultSelected={airlineWheelIndex}
+                  onChange={(index) => setAirlineWheelIndex(index)}
+                  side="left"
+                  textColor="#c7c7cc"
+                  activeColor="#1d1d1f"
+                  fontSize={1.05}
+                  spacing={1.4}
+                  inset={0}
+                  tilt={6}
+                />
+              </div>
+            </div>
           </div>
 
-          {/* Grid */}
+          <div className="h-6 text-center mt-6">
+            {hasFilters && (
+              <button
+                onClick={resetFilters}
+                className="font-body text-sm text-gray-500 hover:text-black transition-colors"
+              >
+                {filtered.length} of {PRODUCTS.length} · Clear filters
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* The grid: objects on the page, not pictures in boxes. */}
+        <div className="px-margin-mobile md:px-margin-desktop mt-10 md:mt-16">
           {filtered.length > 0 ? (
             <RevealGroup
-              className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-12 content-start"
+              className="max-w-[1280px] mx-auto grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-16 md:gap-x-16 md:gap-y-28"
               staggerMs={70}
             >
               {filtered.map((product) => (
                 <RevealItem key={product.slug}>
                   <Link href={`/product/${product.slug}`} className="group block">
-                    <ProductImage
-                      src={product.images[0]}
-                      alt={product.name}
-                      className="mb-4 transition-opacity group-hover:opacity-80"
-                      sizes="(min-width: 768px) 33vw, 50vw"
-                    />
-                    <h3 className="font-headline font-medium text-black">{product.name}</h3>
-                    <p className="font-body text-sm text-gray-600 mt-0.5">{product.aircraft}</p>
-                    <p className="font-headline text-black mt-2">From 250 AED</p>
+                    <div
+                      className="rounded-3xl transition-colors duration-500 ease-apple group-hover:[background:radial-gradient(ellipse_60%_50%_at_50%_50%,var(--tint)_0%,transparent_70%)]"
+                      style={{ "--tint": `${product.accent}1f` } as React.CSSProperties}
+                    >
+                      <ProductImage
+                        src={product.images[0]}
+                        alt={product.name}
+                        className="transition-transform duration-500 ease-apple group-hover:scale-[1.04]"
+                        sizes="(min-width: 768px) 30vw, 46vw"
+                      />
+                    </div>
+                    <div className="text-center mt-6">
+                      <h3 className="font-headline font-medium text-black">{product.name}</h3>
+                      <p className="font-body text-sm text-gray-500 mt-1">{product.aircraft}</p>
+                      <p className="font-body text-sm text-gray-600 mt-3">From 250 AED</p>
+                    </div>
                   </Link>
                 </RevealItem>
               ))}
             </RevealGroup>
           ) : (
-            <div className="py-24 text-center text-gray-600 font-body">
-              No aircraft match those filters.{" "}
-              <button onClick={resetFilters} className="text-black underline">
-                Reset filters
+            <div className="py-32 text-center">
+              <p className="font-headline text-display-md text-black">
+                Nothing matches those filters.
+              </p>
+              <button
+                onClick={resetFilters}
+                className="link-quiet font-headline mt-6 mx-auto"
+              >
+                Clear filters
               </button>
             </div>
           )}

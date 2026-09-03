@@ -1,6 +1,6 @@
 import { Hero } from "@/components/home/Hero";
 import { AirlineLoop } from "@/components/home/AirlineLoop";
-import { FeaturedCollection } from "@/components/home/FeaturedCollection";
+import { Showcase } from "@/components/home/Showcase";
 import { HighlightsBento } from "@/components/home/HighlightsBento";
 import { CollectionSphere } from "@/components/home/CollectionSphere";
 import { MarketplacePreview } from "@/components/home/MarketplacePreview";
@@ -13,7 +13,7 @@ export default function HomePage() {
     <>
       <Hero />
       <AirlineLoop />
-      <FeaturedCollection />
+      <Showcase />
       <HighlightsBento />
       <CollectionSphere />
       <MarketplacePreview />

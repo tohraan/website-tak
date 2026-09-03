@@ -41,6 +41,12 @@ const TRUST_POINTS = [
 // stays collapsed.
 const DEFAULT_OPEN_DETAIL = 1;
 
+/**
+ * Composed as a product page, not a product record: the piece gets a full
+ * screen of its own on a ground washed with its livery colour, and everything
+ * needed to buy it sits underneath in one narrow centred column. Nothing is
+ * boxed except where a box carries meaning.
+ */
 export function ProductDetailClient({ product }: { product: Product }) {
   const { addItem } = useCart();
   const { flyToCart } = useCartFly();
@@ -73,82 +79,96 @@ export function ProductDetailClient({ product }: { product: Product }) {
   const productUrl = `${origin}/product/${product.slug}`;
 
   return (
-    <main className="pt-24 pb-20 px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
-      <div className="flex items-center gap-2 text-gray-600 font-headline text-sm mb-8">
-        <Link href="/catalog" className="hover:text-black transition-colors">
-          Collection
-        </Link>
-        <span>/</span>
-        <span className="text-black">{product.name}</span>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
-        {/* Gallery */}
-        <Reveal>
-          <div
-            ref={galleryRef}
-            className="relative overflow-hidden cursor-zoom-in"
-            onMouseEnter={() => setIsZoomed(true)}
-            onMouseLeave={() => setIsZoomed(false)}
-          >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={product.images[activeImage]}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1, scale: isZoomed ? 1.12 : 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3, scale: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } }}
-              >
-                <ProductImage
-                  src={product.images[activeImage]}
-                  alt={product.name}
-                  priority
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                />
-              </motion.div>
-            </AnimatePresence>
-            <span
-              className={`absolute bottom-3 right-3 flex items-center gap-1.5 bg-white/90 text-black text-xs font-headline px-2.5 py-1.5 pointer-events-none transition-opacity ${
-                isZoomed ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              <Icon name="zoom_in" size={14} />
-            </span>
-          </div>
-          {product.images.length > 1 && (
-            <div className="flex gap-3 mt-4">
-              {product.images.map((src, i) => (
-                <button
-                  key={src}
-                  onClick={() => setActiveImage(i)}
-                  className={`relative w-16 h-16 bg-gray-50 overflow-hidden transition-opacity ${
-                    i === activeImage ? "opacity-100 ring-1 ring-black" : "opacity-50 hover:opacity-80"
-                  }`}
-                  aria-label={`View image ${i + 1}`}
-                >
-                  <Image src={src} alt="" fill sizes="64px" className="object-contain p-1.5" />
-                </button>
-              ))}
-            </div>
-          )}
-        </Reveal>
-
-        {/* Info */}
-        <Reveal delay={0.1}>
-          <span className="font-headline text-eyebrow uppercase tracking-widest text-gray-600 block mb-2">
-            {product.airline}
-          </span>
-          <h1 className="font-headline font-semibold text-display-lg text-black mb-2">
+    <main>
+      {/* ---- The piece, full screen, on its own livery colour ---- */}
+      <section
+        className="scene ground-tint min-h-[100svh] flex flex-col items-center pt-32 md:pt-36 pb-16"
+        style={{ "--tint": product.accent } as React.CSSProperties}
+      >
+        <Reveal className="text-center px-margin-mobile md:px-margin-desktop">
+          <p className="eyebrow font-headline">{product.airline}</p>
+          <h1 className="font-headline font-semibold text-display-xl text-black mt-4 max-w-[16ch] mx-auto">
             {product.name}
           </h1>
-          <p className="font-headline text-xl text-black mb-6">{variant.priceAED} AED</p>
-          <p className="font-body text-gray-600 mb-8 max-w-md">{product.blurb}</p>
+          <p className="font-body text-lg text-gray-600 mt-4">
+            {variant.priceAED} AED
+          </p>
+        </Reveal>
 
-          <div className="mb-8">
-            <span className="font-headline text-xs uppercase tracking-widest text-gray-600 block mb-3">
+        <div
+          ref={galleryRef}
+          className="relative w-full max-w-[820px] flex-1 min-h-[38svh] md:min-h-[52svh] mt-8 md:mt-10 px-margin-mobile cursor-zoom-in"
+          onMouseEnter={() => setIsZoomed(true)}
+          onMouseLeave={() => setIsZoomed(false)}
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={product.images[activeImage]}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, scale: isZoomed ? 1.08 : 1 }}
+              exit={{ opacity: 0 }}
+              transition={{
+                duration: 0.35,
+                scale: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+              }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={product.images[activeImage]}
+                alt={product.name}
+                fill
+                priority
+                sizes="(min-width: 1024px) 55vw, 92vw"
+                className="object-contain object-shadow-lg"
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {product.images.length > 1 && (
+          <div className="flex items-center gap-4 mt-8">
+            {product.images.map((src, i) => (
+              <button
+                key={src}
+                onClick={() => setActiveImage(i)}
+                aria-label={`View image ${i + 1}`}
+                className={`relative w-14 h-14 transition-opacity duration-300 ease-apple ${
+                  i === activeImage ? "opacity-100" : "opacity-40 hover:opacity-75"
+                }`}
+              >
+                <Image src={src} alt="" fill sizes="56px" className="object-contain" />
+                <span
+                  className={`absolute -bottom-3 left-1/2 -translate-x-1/2 h-px bg-black transition-all duration-300 ease-apple ${
+                    i === activeImage ? "w-6" : "w-0"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        )}
+
+        <Link
+          href="/catalog"
+          className="font-body text-sm text-gray-500 hover:text-black transition-colors mt-10"
+        >
+          ‹ All {PRODUCTS.length} designs
+        </Link>
+      </section>
+
+      {/* ---- Everything you need to buy it, in one column ---- */}
+      <section className="bg-white px-margin-mobile md:px-margin-desktop py-24 md:py-32">
+        <div className="max-w-[680px] mx-auto">
+          <Reveal>
+            <p className="font-body text-xl text-black text-center leading-snug">
+              {product.blurb}
+            </p>
+          </Reveal>
+
+          <Reveal className="mt-16">
+            <p className="eyebrow font-headline text-center mb-6">
               Personalization
-            </span>
-            <div className="grid grid-cols-2 gap-3">
+            </p>
+            <div className="border-t border-gray-200">
               {VARIANTS.map((v) => {
                 const selected = v.id === variantId;
                 return (
@@ -156,28 +176,36 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     key={v.id}
                     onClick={() => setVariantId(v.id)}
                     aria-pressed={selected}
-                    className={`relative text-left p-4 border-2 rounded-md transition-colors ${
-                      selected
-                        ? "border-black bg-black/[0.03]"
-                        : "border-gray-300 hover:border-gray-500"
-                    }`}
+                    className="w-full flex items-start gap-4 py-5 border-b border-gray-200 text-left group"
                   >
-                    {v.id === "standard" && (
-                      <span className="absolute -top-2.5 left-3 bg-primary text-on-primary text-[10px] font-headline font-semibold uppercase tracking-wide px-2 py-0.5 rounded-xs">
-                        Recommended
-                      </span>
-                    )}
-                    <div className="flex justify-between items-baseline mb-1 pr-7">
-                      <span className="font-headline text-sm">{v.label}</span>
-                      <span className="font-data-mono text-sm">{v.priceAED} AED</span>
-                    </div>
-                    <p className="text-xs text-gray-600 pr-7">{v.description}</p>
                     <span
-                      className={`absolute top-3 right-3 w-5 h-5 rounded-full flex items-center justify-center transition-colors ${
-                        selected ? "bg-black" : "bg-transparent"
+                      className={`w-[18px] h-[18px] mt-1 rounded-full shrink-0 flex items-center justify-center transition-colors duration-300 ease-apple ${
+                        selected
+                          ? "bg-black"
+                          : "border border-gray-400 group-hover:border-black"
                       }`}
                     >
-                      {selected && <Icon name="check" size={12} className="text-white" strokeWidth={3} />}
+                      {selected && (
+                        <Icon name="check" size={11} className="text-white" strokeWidth={3} />
+                      )}
+                    </span>
+                    <span className="flex-1">
+                      <span className="flex items-baseline justify-between gap-4">
+                        <span className="font-headline text-black">
+                          {v.label}
+                          {v.id === "standard" && (
+                            <span className="font-body text-sm text-gray-500 ml-3">
+                              Recommended
+                            </span>
+                          )}
+                        </span>
+                        <span className="font-data-mono text-gray-600 shrink-0">
+                          {v.priceAED} AED
+                        </span>
+                      </span>
+                      <span className="block font-body text-sm text-gray-500 mt-1 max-w-[46ch]">
+                        {v.description}
+                      </span>
                     </span>
                   </button>
                 );
@@ -187,29 +215,26 @@ export function ProductDetailClient({ product }: { product: Product }) {
             {variantId === "customized" && customizedExampleImage && (
               <button
                 onClick={() => setActiveImage(1)}
-                className="mt-3 flex items-center gap-3 text-left group"
+                className="mt-5 flex items-center gap-3 text-left group mx-auto"
               >
-                <span className="relative w-12 h-12 bg-gray-100 border border-gray-200 rounded-sm shrink-0 overflow-hidden">
+                <span className="relative w-12 h-12 shrink-0">
                   <Image
                     src={customizedExampleImage}
                     alt="Example of a customized plaque"
                     fill
                     sizes="48px"
-                    className="object-contain p-1"
+                    className="object-contain"
                   />
                 </span>
-                <span className="font-headline text-xs text-gray-600 group-hover:text-black transition-colors underline underline-offset-2">
+                <span className="font-body text-sm text-gray-600 group-hover:text-black transition-colors underline underline-offset-2">
                   See an example of a customized plaque
                 </span>
               </button>
             )}
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col sm:flex-row gap-3 mb-4">
-            <button
-              onClick={handleAddToCart}
-              className="btn btn-primary flex-1"
-            >
+          <Reveal className="mt-12 flex flex-col sm:flex-row gap-3">
+            <button onClick={handleAddToCart} className="btn btn-primary flex-1">
               {justAdded ? "Added ✓" : "Add to Cart"}
             </button>
             <a
@@ -220,90 +245,104 @@ export function ProductDetailClient({ product }: { product: Product }) {
             >
               Customize on WhatsApp
             </a>
-          </div>
+          </Reveal>
 
-          <ul className="space-y-2 mb-10">
+          <Reveal className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
             {TRUST_POINTS.map((point) => (
-              <li key={point.text} className="flex items-center gap-2.5 text-sm text-black font-body">
-                <Icon name={point.icon} size={16} className="text-primary-deep shrink-0" />
+              <span
+                key={point.text}
+                className="flex items-center gap-2 font-body text-sm text-gray-600"
+              >
+                <Icon name={point.icon} size={15} className="text-primary-deep shrink-0" />
                 {point.text}
-              </li>
+              </span>
             ))}
-          </ul>
+          </Reveal>
+        </div>
+      </section>
 
-          {/* Specs — promoted to an icon-led module, equal or greater
-              visual weight than the accordions below. */}
-          <div className="grid grid-cols-2 gap-3 mb-8">
-            {PHYSICAL_SPEC.map((spec) => (
-              <div key={spec.label} className="border border-gray-200 rounded-md p-4">
-                <Icon name={SPEC_ICONS[spec.label] ?? "tag"} size={20} className="text-black mb-2" />
-                <p className="font-headline text-sm text-black mb-0.5">{spec.label}</p>
-                <p className="text-xs text-gray-600 leading-snug">{spec.value}</p>
-              </div>
-            ))}
-          </div>
+      {/* ---- Spec band ---- */}
+      <section className="bg-gray-100 px-margin-mobile md:px-margin-desktop py-20 md:py-28">
+        <Reveal className="max-w-[1080px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12">
+          {PHYSICAL_SPEC.map((spec) => (
+            <div key={spec.label} className="text-center">
+              <Icon
+                name={SPEC_ICONS[spec.label] ?? "tag"}
+                size={26}
+                className="text-black mx-auto mb-4"
+              />
+              <p className="font-headline text-black">{spec.label}</p>
+              <p className="font-body text-sm text-gray-600 mt-1.5 leading-snug">
+                {spec.value}
+              </p>
+            </div>
+          ))}
+        </Reveal>
+      </section>
 
-          {/* Product details */}
-          <div className="border-t border-gray-200">
-            {DETAILS.map((detail, i) => {
-              const isOpen = openDetail === i;
-              return (
-                <div key={detail.title} className="border-b border-gray-200">
-                  <button
-                    onClick={() => setOpenDetail(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between py-4 text-left"
+      {/* ---- Details ---- */}
+      <section className="bg-white px-margin-mobile md:px-margin-desktop py-20 md:py-24">
+        <div className="max-w-[680px] mx-auto border-t border-gray-200">
+          {DETAILS.map((detail, i) => {
+            const isOpen = openDetail === i;
+            return (
+              <div key={detail.title} className="border-b border-gray-200">
+                <button
+                  onClick={() => setOpenDetail(isOpen ? null : i)}
+                  className="w-full flex items-center justify-between py-5 text-left"
+                >
+                  <span className="font-headline text-black">{detail.title}</span>
+                  <motion.span
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    transition={{ duration: 0.24 }}
+                    className="text-black"
                   >
-                    <span className="font-headline text-sm text-black">{detail.title}</span>
-                    <motion.span
-                      animate={{ rotate: isOpen ? 45 : 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="text-black"
+                    <Icon name="add" size={18} />
+                  </motion.span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28 }}
+                      className="overflow-hidden"
                     >
-                      <Icon name="add" size={18} />
-                    </motion.span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="pb-4 text-gray-600 font-body text-sm max-w-md">
-                          {detail.body}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                      <p className="pb-5 text-gray-600 font-body">{detail.body}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ---- More from the collection ---- */}
+      <section className="bg-white px-margin-mobile md:px-margin-desktop pb-28 md:pb-40">
+        <Reveal className="max-w-[1280px] mx-auto">
+          <h2 className="font-headline font-semibold text-display-md text-black text-center mb-16 md:mb-20">
+            More from the collection
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-14 md:gap-x-12">
+            {related.map((p) => (
+              <Link key={p.slug} href={`/product/${p.slug}`} className="group block">
+                <ProductImage
+                  src={p.images[0]}
+                  alt={p.name}
+                  className="transition-transform duration-500 ease-apple group-hover:scale-[1.04]"
+                  sizes="(min-width: 768px) 22vw, 46vw"
+                />
+                <div className="text-center mt-5">
+                  <h3 className="font-headline text-black">{p.name}</h3>
+                  <p className="font-body text-sm text-gray-500 mt-1">From 250 AED</p>
                 </div>
-              );
-            })}
+              </Link>
+            ))}
           </div>
         </Reveal>
-      </div>
-
-      {/* Related — compact, not a huge separate section */}
-      <Reveal className="mt-16 md:mt-20">
-        <h2 className="font-headline font-semibold text-xl text-black mb-6">
-          You may also like
-        </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {related.map((p) => (
-            <Link key={p.slug} href={`/product/${p.slug}`} className="group block">
-              <ProductImage
-                src={p.images[0]}
-                alt={p.name}
-                className="mb-3 transition-opacity group-hover:opacity-80"
-                sizes="25vw"
-              />
-              <h3 className="font-headline text-sm text-black">{p.name}</h3>
-              <p className="font-data-mono text-sm text-gray-600">250 AED</p>
-            </Link>
-          ))}
-        </div>
-      </Reveal>
+      </section>
     </main>
   );
 }

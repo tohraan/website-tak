@@ -1,120 +1,91 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { WA_MESSAGES, waLink } from "@/data/site";
 import { usePreloaderReady } from "@/lib/preloader-context";
-import { PRODUCTS } from "@/data/products";
 import { WhatsAppIcon } from "@/components/Icon";
 
-// randomRotation draws from Math.random() at render time, which would
-// otherwise differ between the server-rendered HTML and the client's
-// first render and trip a hydration mismatch — load client-only instead.
-const Stack = dynamic(() => import("@/components/Stack"), { ssr: false });
-const GradientText = dynamic(() => import("@/components/GradientText"), { ssr: false });
+const EASE = [0.16, 1, 0.3, 1] as const;
 
-const STACK_SLUGS = [
-  "emirates-a380-crimson",
-  "etihad-a380",
-  "british-airways-a380-red",
-  "air-india-a350-white",
-  "lufthansa-a380-navy",
-  "concorde-red",
-];
-const stackCards = STACK_SLUGS.map((slug) => {
-  const product = PRODUCTS.find((p) => p.slug === slug)!;
-  return (
-    <img
-      key={product.slug}
-      src={product.images[0]}
-      alt={product.name}
-      className="card-image"
-    />
-  );
-});
-
+/**
+ * One idea, one object. The type sits at the top of the frame and the piece
+ * itself is the largest thing on screen, anchored to the bottom edge so it
+ * runs off the fold — the composition says "keep scrolling" instead of a
+ * scroll cue having to say it.
+ */
 export function Hero() {
   const ready = usePreloaderReady();
 
   return (
-    <section className="relative min-h-[100svh] w-full overflow-hidden bg-white">
-      {/* Solid white base with a soft gradient — no background photo. */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-gray-100" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgba(245,197,24,0.08),transparent_60%)]" />
-
-      <div className="relative z-10 min-h-[100svh] w-full flex flex-col lg:flex-row items-center px-margin-mobile md:px-margin-desktop py-28 lg:py-0 gap-10 lg:gap-0">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
+    <section className="scene ground-mist h-[100svh] min-h-[680px] flex flex-col">
+      <div className="relative z-10 shrink-0 px-margin-mobile md:px-margin-desktop pt-28 md:pt-32 text-center">
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full lg:w-1/2 lg:pr-8"
+          transition={{ duration: 0.6, ease: EASE }}
+          className="eyebrow font-headline"
         >
-          {ready ? (
-            <GradientText
-              colors={["#86868b", "#f5c518", "#1d1d1f"]}
-              animationSpeed={8}
-              direction="horizontal"
-              yoyo
-              pauseOnHover={false}
-              showBorder={false}
-              className="!m-0 !max-w-2xl !w-full !justify-start !rounded-none !cursor-default !backdrop-blur-none !shadow-none !overflow-visible"
-            >
-              <h1 className="font-headline font-semibold text-display-2xl leading-[1.05] tracking-tight max-w-2xl pb-1">
-                The frame that earned its wings.
-              </h1>
-            </GradientText>
-          ) : (
-            <h1
-              aria-hidden="true"
-              className="font-headline font-semibold text-black text-display-2xl leading-[1.05] tracking-tight max-w-2xl pb-1 opacity-0"
-            >
-              The frame that earned its wings.
-            </h1>
-          )}
-          <p className="font-body text-gray-600 text-lg mt-5 max-w-md">
-            Hand-assembled aviation shadow-box frames. Nine liveries, built to
-            order in Dubai.
-          </p>
+          Hand-assembled in Dubai
+        </motion.p>
 
-          <div className="flex flex-wrap gap-3 mt-8">
-            <a
-              href={waLink(WA_MESSAGES.generic)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              <WhatsAppIcon size={18} />
-              Order on WhatsApp
-            </a>
-            <Link
-              href="/catalog"
-              className="btn btn-secondary"
-            >
-              Shop the Collection
-            </Link>
-          </div>
-        </motion.div>
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={ready ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: EASE, delay: 0.06 }}
+          className="font-headline font-semibold text-display-2xl text-black max-w-[13ch] mx-auto mt-4"
+        >
+          The frame that earned its wings.
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={ready ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: EASE, delay: 0.14 }}
+          className="font-body text-gray-600 text-lg mt-5 max-w-[46ch] mx-auto"
+        >
+          A die-cast airliner, mounted by hand in a shadow-box frame. Nine
+          liveries, built to order.
+        </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={ready ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-          className="relative w-full lg:w-1/2 h-[46vh] lg:h-[78vh] flex items-center justify-center"
+          initial={{ opacity: 0, y: 16 }}
+          animate={ready ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: EASE, delay: 0.22 }}
+          className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 mt-8"
         >
-          <div className="w-full max-w-[560px] aspect-square">
-            <Stack
-              cards={stackCards}
-              randomRotation
-              sendToBackOnClick
-              sensitivity={150}
-              autoplay
-              autoplayDelay={2800}
-              pauseOnHover
-            />
-          </div>
+          <a
+            href={waLink(WA_MESSAGES.generic)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+          >
+            <WhatsAppIcon size={18} />
+            Order on WhatsApp
+          </a>
+          <Link href="/catalog" className="link-quiet font-headline">
+            Shop the collection
+          </Link>
         </motion.div>
       </div>
+
+      {/* The object. Anchored bottom so it bleeds past the fold. */}
+      <motion.div
+        initial={{ opacity: 0, y: 40, scale: 0.97 }}
+        animate={ready ? { opacity: 1, y: 0, scale: 1 } : {}}
+        transition={{ duration: 1.1, ease: EASE, delay: 0.18 }}
+        className="relative flex-1 min-h-0 w-full mt-8 -mb-[7svh]"
+      >
+        <Image
+          src="/images/hero/emirates-a380-hero.png"
+          alt="Emirates A380 shadow-box frame"
+          fill
+          priority
+          sizes="(min-width: 768px) 60vw, 92vw"
+          className="object-contain object-bottom object-shadow-lg"
+        />
+      </motion.div>
     </section>
   );
 }

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useMemo } from "react";
 import { useCart } from "@/lib/cart-context";
+import { useDarkHeader } from "@/lib/useDarkHeader";
 import { useCartFly } from "@/lib/cart-fly-context";
 import { WA_MESSAGES, waLink } from "@/data/site";
 import { Icon, WhatsAppIcon } from "@/components/Icon";
@@ -39,6 +40,7 @@ export function Header() {
   const router = useRouter();
   const { count } = useCart();
   const { cartIconRef, pulseKey } = useCartFly();
+  const { onDark, scrolled } = useDarkHeader();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const defaultSidebarIndex = useMemo(() => {
@@ -64,14 +66,29 @@ export function Header() {
 
   return (
     <header className="fixed top-0 w-full z-50">
-      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-4 px-margin-mobile md:px-margin-desktop py-4 max-w-[1280px] mx-auto">
+      {/* Apple's translucent nav plate — clear at the top of a page so the
+          hero reads uninterrupted, then fading in as content starts passing
+          underneath. */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 transition-opacity duration-500 ease-apple ${
+          scrolled ? "opacity-100" : "opacity-0"
+        } ${
+          onDark
+            ? "bg-black/55 border-b border-white/10"
+            : "bg-white/70 border-b border-black/[0.06]"
+        } backdrop-blur-xl backdrop-saturate-150`}
+      />
+      <div className="relative grid grid-cols-[auto_1fr_auto] items-center gap-4 px-margin-mobile md:px-margin-desktop py-4 max-w-[1280px] mx-auto">
         <Link
           href="/"
-          className="flex items-center justify-center shrink-0 justify-self-start w-11 h-11 rounded-full bg-black p-2 shadow-lg"
+          className={`flex items-center justify-center shrink-0 justify-self-start w-11 h-11 rounded-full p-2 shadow-lg transition-colors duration-300 ease-apple ${
+            onDark ? "bg-white" : "bg-black"
+          }`}
           aria-label="The Aviator's Keep — home"
         >
           <Image
-            src="/logo/tak-mark-white.png"
+            src={onDark ? "/logo/tak-mark-black.png" : "/logo/tak-mark-white.png"}
             alt="TAK"
             width={927}
             height={383}
@@ -97,7 +114,9 @@ export function Header() {
             href="/cart"
             ref={cartIconRef as React.RefObject<HTMLAnchorElement | null>}
             aria-label="View cart"
-            className="relative flex items-center justify-center w-11 h-11 rounded-full bg-black text-white shadow-lg hover:bg-gray-900 transition-colors"
+            className={`relative flex items-center justify-center w-11 h-11 rounded-full shadow-lg transition-colors duration-300 ease-apple ${
+              onDark ? "bg-white text-black" : "bg-black text-white"
+            }`}
           >
             <motion.span
               key={pulseKey}
@@ -135,7 +154,9 @@ export function Header() {
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
-            className="flex items-center justify-center w-11 h-11 rounded-full bg-black text-white shadow-lg md:!hidden"
+            className={`flex items-center justify-center w-11 h-11 rounded-full shadow-lg md:!hidden transition-colors duration-300 ease-apple ${
+              onDark ? "bg-white text-black" : "bg-black text-white"
+            }`}
           >
             <Icon name={mobileOpen ? "close" : "menu"} />
           </button>

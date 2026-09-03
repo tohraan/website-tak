@@ -47,9 +47,9 @@ export function CartClient() {
   const crossSell = PRODUCTS.filter((p) => !cartSlugs.has(p.slug)).slice(0, 3);
 
   return (
-    <main className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-12 pt-28">
+    <main className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop pb-24 pt-40 md:pt-44">
       <Reveal>
-        <h1 className="font-headline font-semibold text-display-lg text-black">Your Cart</h1>
+        <h1 className="font-headline font-semibold text-display-xl text-black">Your cart</h1>
       </Reveal>
 
       <div className="flex flex-col lg:flex-row gap-12 mt-10">
@@ -109,7 +109,7 @@ export function CartClient() {
                                 setQuantity(line.slug, line.variantId, line.quantity - 1)
                               }
                               aria-label="Decrease quantity"
-                              className="w-10 h-10 border border-gray-400 flex items-center justify-center text-lg hover:border-black hover:bg-black hover:text-white transition-colors"
+                              className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-lg hover:border-black hover:bg-black hover:text-white transition-colors duration-300 ease-apple"
                             >
                               −
                             </button>
@@ -121,7 +121,7 @@ export function CartClient() {
                                 setQuantity(line.slug, line.variantId, line.quantity + 1)
                               }
                               aria-label="Increase quantity"
-                              className="w-10 h-10 border border-gray-400 flex items-center justify-center text-lg hover:border-black hover:bg-black hover:text-white transition-colors"
+                              className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-lg hover:border-black hover:bg-black hover:text-white transition-colors duration-300 ease-apple"
                             >
                               +
                             </button>
@@ -164,7 +164,7 @@ export function CartClient() {
                     href={`/product/${p.slug}`}
                     className="group block border border-gray-200 rounded-md p-3 hover:border-black transition-colors"
                   >
-                    <div className="relative aspect-square bg-gray-50 mb-2">
+                    <div className="relative aspect-square mb-3">
                       <Image
                         src={p.images[0]}
                         alt={p.name}
@@ -184,7 +184,7 @@ export function CartClient() {
 
         {/* Order Summary */}
         <aside className="w-full lg:w-96">
-          <div className="bg-gray-50 p-6 md:p-8 lg:sticky lg:top-28">
+          <div className="bg-gray-100 rounded-2xl p-8 md:p-10 lg:sticky lg:top-28">
             <h2 className="font-headline text-lg text-black mb-6 border-b border-gray-200 pb-4">
               Order Summary
             </h2>
@@ -283,7 +283,7 @@ export function CartClient() {
       <Reveal className="mt-16">
         <Link
           href="/corporate"
-          className="group flex items-center justify-between gap-6 bg-black text-white p-8"
+          className="group flex items-center justify-between gap-6 bg-black text-white rounded-2xl p-10"
         >
           <div>
             <span className="font-headline text-xs text-primary tracking-widest block mb-2">

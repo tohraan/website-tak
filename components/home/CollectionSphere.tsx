@@ -17,23 +17,27 @@ const menuItems = PRODUCTS.flatMap((product) =>
   }))
 );
 
+/**
+ * Edge to edge, floor to ceiling. The sphere used to sit in a grey box inside
+ * a 1280px column; here it is the whole screen and the type floats over it.
+ *
+ * Kept on a light ground on purpose: InfiniteMenu clears its WebGL canvas to
+ * white and draws each item on a white disc, so an ink section behind it would
+ * be painted over anyway.
+ */
 export function CollectionSphere() {
   return (
-    <section className="bg-white px-margin-mobile md:px-margin-desktop py-16 md:py-[var(--spacing-section)]">
-      <div className="max-w-[1280px] mx-auto">
-        <Reveal className="mb-10 md:mb-14">
-          <h2 className="font-headline font-semibold text-display-lg text-black">
-            Every livery we&apos;ve framed
-          </h2>
-          <p className="font-body text-gray-600 text-lg mt-2 max-w-lg">
-            Drag to explore. Click an aircraft to jump straight to it.
-          </p>
-        </Reveal>
-
-        <div className="relative w-full h-[70vh] md:h-[80vh] bg-gray-50">
-          <InfiniteMenu items={menuItems} autoRotate={false} />
-        </div>
+    <section className="scene bg-white h-[100svh] min-h-[620px]">
+      <div className="absolute inset-0">
+        <InfiniteMenu items={menuItems} autoRotate={false} />
       </div>
+
+      <Reveal className="relative z-10 pointer-events-none text-center pt-24 md:pt-28 px-margin-mobile">
+        <p className="eyebrow font-headline">Every livery</p>
+        <h2 className="font-headline font-semibold text-display-lg text-black mt-4">
+          Drag to explore.
+        </h2>
+      </Reveal>
     </section>
   );
 }

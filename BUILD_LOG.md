@@ -246,3 +246,104 @@ On dark pages (`/corporate` hero) the header's logo mark is a dark circle on a
 dark ground and nearly disappears. It was black-on-black before too; the token
 change just makes it slightly less black. Needs a light variant of the mark
 when the header sits over a dark section.
+
+---
+
+# Build Log — Session 2026-09-03, part 2 (Apple-style visual redesign)
+
+Part 1 of this session put Apple's *tokens* on the site. This part is the
+composition work: the sections themselves were re-laid-out so the site reads
+like a product showcase instead of a well-spaced catalog. **Committed, not
+pushed** (a push to `main` auto-deploys).
+
+## The fact that unlocked everything
+
+Every product photo in `public/images/**` is a **transparent-background
+cut-out** (alpha 0 at all four corners — verified by reading pixel data, not
+assumed). That means a frame can be treated as a real object sitting on the
+page: no plate, no card, no border, and `filter: drop-shadow()` follows the
+actual silhouette. Almost every layout decision below follows from that.
+
+New CSS primitives in `globals.css`: `.object-shadow` / `-lg` / `-dark`,
+`.ground-mist` / `.ground-ink` / `.ground-tint` (a radial wash driven by a
+`--tint` custom property), `.scene`, `.eyebrow`, `.link-quiet`.
+
+**`--tint` is fed from each product's own `accent` in `data/products.ts`**, so
+scenes and product pages take on the livery's colour. That is the one piece of
+this design that is TAK's and could not be lifted from Apple.
+
+## Section-by-section
+
+- **Hero** — was a 50/50 split with a 560px interactive card stack. Now one
+  centred column of type over a single oversized frame anchored to the bottom
+  edge and bleeding past the fold. The `Stack` card-stack and `GradientText`
+  animated-gradient headline are **no longer used** (files still in
+  `components/`); the headline is solid ink, which is what Apple does.
+- **`FeaturedCollection` deleted** and replaced by **`Showcase.tsx`**: three
+  full-bleed scenes that alternate composition — ink split with the object
+  running off the right edge, a light centred scene with one giant object, and
+  a tinted split running off the left. Each carries an eyebrow, one headline,
+  one line of copy and a quiet chevron link. Images have a scroll-linked
+  parallax (disabled under `prefers-reduced-motion`).
+- **`MarketplacePreview`** — was 29 postage-stamp thumbnails in a 6-column
+  grid. Now **one frame per livery (9)** at large scale with no plates, and a
+  "View all 29 designs" link. *This is the one IA change in the pass*: the full
+  29 live at `/catalog`, which is where they belong.
+- **`CollectionSphere`** — was a WebGL sphere in a grey box inside a 1280px
+  column; now full-bleed, full-height, type floating over it. Deliberately
+  left on a **light** ground: `InfiniteMenu` clears its canvas to white and
+  draws each item on a white disc, so an ink section behind it gets painted
+  over anyway (`gl.clearColor(1,1,1,1)`, InfiniteMenu.jsx:740).
+- **`CustomizationPreview`** — the configurator is now a scene: the frame is
+  the biggest thing on screen, the ground crossfades to the selected livery's
+  colour, and the 29 bordered chips became **colour swatches**. Opens on a
+  real piece instead of an empty stage. All step logic is unchanged.
+- **`CorporateSection`** — was a thin black strip with a headline and a
+  button; now three frames overlapping in depth on ink.
+- **`HowItWorks`** — kept the ScrollStack mechanic, dropped the card borders,
+  doubled the product image size, promoted the type.
+- **Catalog** — editorial masthead, filters as **type rather than pills**
+  (active in ink, rest stepped back), and a 3-column grid of bare objects with
+  a livery-tinted radial glow on hover. No tiles, no borders.
+- **PDP** — was a 50/50 gallery + spec column. Now: a full-screen hero of the
+  piece on its own livery-tinted ground, then one 680px column carrying blurb,
+  personalization (hairline rows, not bordered boxes), CTAs and trust points,
+  then a spec band, details, and a larger "More from the collection".
+- **Our Story** — opening statement gets its own screen, "why TAK exists" is a
+  split with the object running off the left, an **edge-to-edge four-up band of
+  lifestyle photography**, and the pull-quote becomes a full-bleed ink scene.
+- **Corporate** — hero is now a dark split with an oversized British Airways
+  frame; the lead form came out of its white card onto an open light section.
+- **Cart** — left as a utility page (a summary panel is a legitimate panel),
+  just softened: pill steppers, rounded panels, more head room.
+
+## Two things that needed fixing along the way
+
+1. **The header had no answer to full-bleed scenes.** Two changes, both in
+   `lib/useDarkHeader.ts`: the round controls (logo bubble, cart, menu) invert
+   over any section marked `data-scheme="dark"` — the black mark used to
+   disappear against the ink sections — and the header grows Apple's
+   translucent plate once the page has scrolled at all, so headlines and
+   imagery stop colliding with the nav. At the very top it stays perfectly
+   clear.
+2. **A real cascade bug from part 1.** `.btn` was declared *unlayered*, and
+   unlayered rules outrank every layered utility, so `.btn { display:inline-flex }`
+   silently beat `hidden` — the mobile header showed "Chat Now" and "Order Now"
+   buttons that were supposed to be hidden below `sm`, pushing the menu button
+   off-screen. All component classes are now inside `@layer components`, so
+   utilities win again. Worth knowing if you add more component classes here.
+
+## Verified
+
+`tsc --noEmit` clean; `npm run build` succeeds (38 routes). Home, catalog,
+PDP, corporate, our-story and cart screenshotted at 1440×900 and at 390×844
+(2× DPR): zero console errors, zero page errors, no horizontal overflow on
+mobile on any of the three main pages.
+
+## Known limits
+
+- `public/images/hero/emirates-a380-hero.png` is only 555×635, which caps how
+  large the hero object can go before it softens on a retina display. A larger
+  export of that render is the single highest-value asset upgrade available.
+- The logo mark on `/corporate` no longer disappears (the header inverts), but
+  there is still no light-ground variant of the mark itself.

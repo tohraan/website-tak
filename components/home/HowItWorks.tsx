@@ -48,36 +48,34 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <section className="bg-white">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop pt-16 md:pt-[var(--spacing-section)]">
-        <Reveal className="mb-6">
-          <span className="font-headline text-eyebrow uppercase tracking-widest text-gray-600 block mb-3">
-            How it works
-          </span>
-          <h2 className="font-headline font-semibold text-display-lg text-black">
-            From your order to your wall
+      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop pt-24 md:pt-[calc(var(--spacing-section)*1.3)]">
+        <Reveal className="text-center mb-4">
+          <p className="eyebrow font-headline">How it works</p>
+          <h2 className="font-headline font-semibold text-display-2xl text-black mt-4 max-w-[16ch] mx-auto">
+            From your order to your wall.
           </h2>
         </Reveal>
       </div>
 
-      <ScrollStack useWindowScroll className="max-w-[900px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <ScrollStack useWindowScroll className="max-w-[1080px] mx-auto px-margin-mobile md:px-margin-desktop">
         {STEPS.map((step, i) => {
           const product = PRODUCTS[i % PRODUCTS.length];
           return (
             <ScrollStackItem
               key={step.title}
-              itemClassName="bg-white border border-gray-200 rounded-3xl p-5 md:p-8 flex flex-col md:flex-row gap-6 md:gap-10 items-center"
+              itemClassName="ground-mist rounded-3xl p-8 md:p-14 flex flex-col md:flex-row gap-8 md:gap-16 items-center"
             >
-              <div className="w-40 md:w-56 shrink-0">
-                <ProductImage src={product.images[0]} alt={product.name} sizes="224px" />
+              <div className="w-48 md:w-72 shrink-0">
+                <ProductImage src={product.images[0]} alt={product.name} sizes="288px" />
               </div>
               <div>
                 <span className="font-data-mono text-sm text-primary-deep">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="font-headline font-semibold text-2xl text-black mt-2 mb-2">
+                <h3 className="font-headline font-semibold text-display-md text-black mt-3 mb-3">
                   {step.title}
                 </h3>
-                <p className="font-body text-gray-600 max-w-md">{step.body}</p>
+                <p className="font-body text-lg text-gray-600 max-w-[42ch]">{step.body}</p>
               </div>
             </ScrollStackItem>
           );

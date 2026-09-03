@@ -6,8 +6,8 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-black border-t-2 border-primary">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-14 max-w-[1280px] mx-auto">
+    <footer data-scheme="dark" className="bg-black">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-20 max-w-[1280px] mx-auto">
         <div>
           <Image
             src="/logo/tak-mark-white.png"

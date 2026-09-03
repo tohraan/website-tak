@@ -325,9 +325,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.font-headline {
-  font-family: var(--font-headline);
-}
+/* Everything below is declared in Tailwind's `components` layer on purpose.
+   Unlayered rules outrank every layered utility in the cascade, so an
+   unlayered `.btn { display: inline-flex }` silently beat `hidden`, `flex-1`
+   and friends wherever they were combined. Inside @layer components the
+   utilities win again, which is the whole point of having them. */
+@layer components {
+  .font-headline {
+    font-family: var(--font-headline);
+  }
 
 .font-data-mono {
   font-family: var(--font-data-mono);
@@ -467,6 +473,108 @@ body {
   border-color: var(--color-on-surface);
 }
 
+/* ---------------------------------------------------------------------------
+   Composition primitives
+   Every product photo is a transparent-background cut-out, so the frame can
+   be treated as a real object in the page rather than a picture inside a box:
+   drop-shadow follows the actual silhouette, and the object can sit directly
+   on a ground with no plate, border or card around it.
+   --------------------------------------------------------------------------- */
+.object-shadow {
+  filter: drop-shadow(0 22px 45px rgba(0, 0, 0, 0.22))
+    drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
+}
+.object-shadow-lg {
+  filter: drop-shadow(0 60px 90px rgba(0, 0, 0, 0.28))
+    drop-shadow(0 12px 26px rgba(0, 0, 0, 0.12));
+}
+/* On dark grounds the shadow has to be far heavier to read at all. */
+.object-shadow-dark {
+  filter: drop-shadow(0 50px 90px rgba(0, 0, 0, 0.85))
+    drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6));
+}
+
+/* Grounds — light, ink, and a per-product wash driven by --tint (each
+   livery's own dominant colour, from data/products.ts). */
+.ground-mist {
+  background: radial-gradient(
+    ellipse 95% 75% at 50% 42%,
+    #ffffff 0%,
+    #f5f5f7 55%,
+    #e9e9ed 100%
+  );
+}
+.ground-ink {
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 38%,
+    #2b2b30 0%,
+    #151517 55%,
+    #08080a 100%
+  );
+}
+.ground-tint {
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 40%,
+      color-mix(in srgb, var(--tint, #f5c518) 20%, #ffffff) 0%,
+      color-mix(in srgb, var(--tint, #f5c518) 6%, #ffffff) 45%,
+      #ffffff 78%
+    );
+}
+.ground-tint-ink {
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 42%,
+      color-mix(in srgb, var(--tint, #f5c518) 26%, #101012) 0%,
+      color-mix(in srgb, var(--tint, #f5c518) 8%, #0c0c0e) 50%,
+      #08080a 82%
+    );
+}
+
+/* Small caps label that opens a scene. Apple runs these above the headline. */
+.eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gray-500);
+}
+.eyebrow-on-dark {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* A scene is one full-bleed idea: one thing to look at, room around it. */
+.scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Quiet inline link — Apple's chevron link, used instead of a second button
+   so a scene carries at most one filled control. */
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 17px;
+  line-height: 25px;
+  color: var(--color-on-surface);
+  transition: opacity var(--duration-base) var(--ease-apple);
+}
+.link-quiet::after {
+  content: "›";
+  font-size: 1.15em;
+  line-height: 1;
+  transform: translateY(-0.05em);
+  transition: transform var(--duration-base) var(--ease-apple);
+}
+.link-quiet:hover::after {
+  transform: translate(0.15em, -0.05em);
+}
+.link-quiet-on-dark {
+  color: var(--color-white);
+}
+
 /* Apple's translucent global-nav plate. */
 .glass {
   background-color: var(--glass-bg);
@@ -557,6 +665,7 @@ body {
 .airline-mark__dot {
   color: var(--color-gray-300);
   font-weight: 700;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
