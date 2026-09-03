@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Users/tohraan/.claude/skills/obsidian/scripts/build-log-hook.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -87,7 +87,7 @@ export function OurStoryClient() {
 
       <section
         id="process"
-        className="bg-white scroll-mt-20 px-margin-mobile md:px-margin-desktop py-24 md:py-32"
+        className="bg-white scroll-mt-20 px-margin-mobile md:px-margin-desktop section-rhythm"
       >
         <div className="max-w-[1080px] mx-auto">
           <Reveal className="text-center mb-16 md:mb-24">
@@ -133,7 +133,7 @@ export function OurStoryClient() {
         </Reveal>
       </section>
 
-      <section className="bg-white px-margin-mobile md:px-margin-desktop py-24 md:py-32 text-center">
+      <section className="bg-white px-margin-mobile md:px-margin-desktop section-rhythm text-center">
         <Reveal>
           <h2 className="font-headline font-semibold text-display-lg text-black max-w-[16ch] mx-auto">
             Ready to see yours?

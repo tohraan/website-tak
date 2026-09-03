@@ -2,16 +2,12 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { PRODUCTS, type AirframeClass } from "@/data/products";
 import { ProductImage } from "@/components/ProductImage";
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
 
-const OptionWheel = dynamic(() => import("@/components/OptionWheel"), { ssr: false });
-
 const AIRLINES = Array.from(new Set(PRODUCTS.map((p) => p.airline)));
-const AIRLINE_WHEEL_ITEMS = ["All Airlines", ...AIRLINES];
 const CLASSES: { id: AirframeClass; label: string }[] = [
   { id: "wide-body", label: "Wide-Body" },
   { id: "narrow-body", label: "Narrow-Body" },
@@ -22,15 +18,13 @@ export function CatalogClient() {
   const searchParams = useSearchParams();
   const initialClass = searchParams.get("class") as AirframeClass | null;
 
-  const [airlineWheelIndex, setAirlineWheelIndex] = useState(0);
+  const [selectedAirline, setSelectedAirline] = useState<string | null>(null);
   const [selectedClass, setSelectedClass] = useState<AirframeClass | null>(
     initialClass && CLASSES.some((c) => c.id === initialClass) ? initialClass : null
   );
 
-  const selectedAirline = airlineWheelIndex === 0 ? null : AIRLINE_WHEEL_ITEMS[airlineWheelIndex];
-
   function resetFilters() {
-    setAirlineWheelIndex(0);
+    setSelectedAirline(null);
     setSelectedClass(null);
   }
 
@@ -61,51 +55,65 @@ export function CatalogClient() {
       </div>
 
       <div className="bg-white pb-28 md:pb-40">
-        {/* Filters: type, not chrome. No boxes, no pills — just the words,
-            with the live one in ink and the rest stepped back. */}
+        {/* Filters. Apple filters a store grid with rows of pill chips — a
+            hairline outline when off, ink fill when on — not with a control
+            of its own invention. The airline row previously ran through a 3D
+            option wheel; it read as a broken widget rather than as a filter,
+            and nothing on apple.com looks remotely like it. */}
         <div className="px-margin-mobile md:px-margin-desktop pt-12 md:pt-14">
-          <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row md:items-center justify-center gap-6 md:gap-12">
-            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-              <span className="eyebrow font-headline">Airframe</span>
+          <div className="max-w-body mx-auto flex flex-col items-center gap-4">
+            <div
+              role="group"
+              aria-label="Filter by airframe"
+              className="flex flex-wrap items-center justify-center gap-2"
+            >
               <button
+                type="button"
+                className="chip"
+                aria-pressed={selectedClass === null}
                 onClick={() => setSelectedClass(null)}
-                className={`font-headline text-lg transition-colors duration-300 ease-apple ${
-                  selectedClass === null ? "text-black" : "text-gray-400 hover:text-black"
-                }`}
               >
-                All
+                All airframes
               </button>
               {CLASSES.map((c) => (
                 <button
                   key={c.id}
+                  type="button"
+                  className="chip"
+                  aria-pressed={selectedClass === c.id}
                   onClick={() => setSelectedClass((prev) => (prev === c.id ? null : c.id))}
-                  className={`font-headline text-lg transition-colors duration-300 ease-apple ${
-                    selectedClass === c.id ? "text-black" : "text-gray-400 hover:text-black"
-                  }`}
                 >
                   {c.label}
                 </button>
               ))}
             </div>
 
-            <div className="hidden md:block w-px h-8 bg-gray-200" />
-
-            <div className="flex items-center justify-center gap-6">
-              <span className="eyebrow font-headline shrink-0">Airline</span>
-              <div className="relative h-20 w-52 overflow-hidden">
-                <OptionWheel
-                  items={AIRLINE_WHEEL_ITEMS}
-                  defaultSelected={airlineWheelIndex}
-                  onChange={(index) => setAirlineWheelIndex(index)}
-                  side="left"
-                  textColor="#c7c7cc"
-                  activeColor="#1d1d1f"
-                  fontSize={1.05}
-                  spacing={1.4}
-                  inset={0}
-                  tilt={6}
-                />
-              </div>
+            <div
+              role="group"
+              aria-label="Filter by airline"
+              className="flex flex-wrap items-center justify-center gap-2"
+            >
+              <button
+                type="button"
+                className="chip"
+                aria-pressed={selectedAirline === null}
+                onClick={() => setSelectedAirline(null)}
+              >
+                All airlines
+              </button>
+              {AIRLINES.map((airline) => (
+                <button
+                  key={airline}
+                  type="button"
+                  className="chip"
+                  aria-pressed={selectedAirline === airline}
+                  onClick={() =>
+                    setSelectedAirline((prev) => (prev === airline ? null : airline))
+                  }
+                >
+                  {airline}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -113,7 +121,7 @@ export function CatalogClient() {
             {hasFilters && (
               <button
                 onClick={resetFilters}
-                className="font-body text-sm text-gray-500 hover:text-black transition-colors"
+                className="font-body text-sm text-gray-600 hover:text-black transition-colors"
               >
                 {filtered.length} of {PRODUCTS.length} · Clear filters
               </button>
@@ -125,7 +133,7 @@ export function CatalogClient() {
         <div className="px-margin-mobile md:px-margin-desktop mt-10 md:mt-16">
           {filtered.length > 0 ? (
             <RevealGroup
-              className="max-w-[1280px] mx-auto grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-16 md:gap-x-16 md:gap-y-28"
+              className="max-w-wide mx-auto grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-16 md:gap-x-16 md:gap-y-28"
               staggerMs={70}
             >
               {filtered.map((product) => (
@@ -142,10 +150,15 @@ export function CatalogClient() {
                         sizes="(min-width: 768px) 30vw, 46vw"
                       />
                     </div>
+                    {/* Apple's store tile sets the product name at 19px
+                        semibold and the price at body size below it — the
+                        name is the only thing in the tile with weight. */}
                     <div className="text-center mt-6">
-                      <h3 className="font-headline font-medium text-black">{product.name}</h3>
+                      <h3 className="font-headline font-semibold text-md text-black">
+                        {product.name}
+                      </h3>
                       <p className="font-body text-sm text-gray-500 mt-1">{product.aircraft}</p>
-                      <p className="font-body text-sm text-gray-600 mt-3">From 250 AED</p>
+                      <p className="font-body text-base text-gray-900 mt-3">From 250 AED</p>
                     </div>
                   </Link>
                 </RevealItem>

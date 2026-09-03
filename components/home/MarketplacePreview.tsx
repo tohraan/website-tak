@@ -12,7 +12,7 @@ const ONE_PER_AIRLINE = Array.from(
 
 export function MarketplacePreview() {
   return (
-    <section className="scene bg-white px-margin-mobile md:px-margin-desktop py-24 md:py-[calc(var(--spacing-section)*1.3)]">
+    <section className="scene bg-white px-margin-mobile md:px-margin-desktop section-rhythm-loose">
       <div className="max-w-[1280px] mx-auto">
         <Reveal className="text-center mb-16 md:mb-24">
           <p className="eyebrow font-headline">The collection</p>

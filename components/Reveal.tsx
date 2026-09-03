@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { forwardRef, type ReactNode, type Ref } from "react";
 import { useInViewOnce } from "@/lib/motion/useInViewOnce";
 
@@ -17,6 +17,11 @@ function mergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
 // ANIMATION_INTERACTION.md Section 3: fade 0->1 + translateY 20-40px as
 // elements cross ~75% up the viewport (amount: 0.25 below), finite (no idle
 // loop), children staggered 80-120ms apart rather than popping in at once.
+//
+// Under `prefers-reduced-motion` every one of these renders in its final
+// state immediately. This is not just politeness: the hidden variant is
+// `opacity: 0`, so a reduced-motion visitor who never triggers the reveal
+// is looking at an empty page, not a still one.
 
 const itemVariants: Variants = {
   hidden: { opacity: 0, y: 28 },
@@ -45,12 +50,13 @@ export function Reveal({
   delay?: number;
 }) {
   const { ref, inView } = useInViewOnce<HTMLDivElement>(0.25);
+  const still = useReducedMotion();
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial="hidden"
-      animate={inView ? "show" : "hidden"}
+      initial={still ? "show" : "hidden"}
+      animate={still || inView ? "show" : "hidden"}
       variants={scale ? itemVariantsScale : itemVariants}
       transition={{ delay }}
     >
@@ -68,15 +74,16 @@ export const RevealGroup = forwardRef<
   }
 >(function RevealGroup({ children, className, staggerMs = 100 }, forwardedRef) {
   const { ref, inView } = useInViewOnce<HTMLDivElement>(0.15);
+  const still = useReducedMotion();
   return (
     <motion.div
       ref={mergeRefs(ref, forwardedRef)}
       className={className}
-      initial="hidden"
-      animate={inView ? "show" : "hidden"}
+      initial={still ? "show" : "hidden"}
+      animate={still || inView ? "show" : "hidden"}
       variants={{
         hidden: {},
-        show: { transition: { staggerChildren: staggerMs / 1000 } },
+        show: { transition: { staggerChildren: still ? 0 : staggerMs / 1000 } },
       }}
     >
       {children}

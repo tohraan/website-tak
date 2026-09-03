@@ -84,7 +84,11 @@ export function CorporateLeadForm() {
   }
 
   return (
-    <div className="-mx-6 md:-mx-10">
+    // Pulled out to cancel Stepper's own 2rem inner padding so the fields
+    // line up with the text column above. The mobile pull is tied to the page
+    // margin token (16px) because a hard -mx-6 over-pulled it and bled 8px
+    // past each edge.
+    <div className="-mx-margin-mobile md:-mx-10">
       {/* Honeypot — hidden from real visitors, catches bots that fill every field. */}
       <input
         type="text"

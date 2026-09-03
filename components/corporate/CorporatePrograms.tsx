@@ -31,7 +31,7 @@ const PROGRAMS = [
 
 export function CorporatePrograms() {
   return (
-    <section className="bg-white px-margin-mobile md:px-margin-desktop py-24 md:py-32">
+    <section className="bg-white px-margin-mobile md:px-margin-desktop section-rhythm">
       <div className="max-w-[1280px] mx-auto">
         <Reveal className="text-center mb-16 md:mb-24">
           <p className="eyebrow font-headline">Programs</p>

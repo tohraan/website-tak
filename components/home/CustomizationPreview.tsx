@@ -52,7 +52,7 @@ export function CustomizationPreview() {
   }
 
   return (
-    <section className="scene bg-white min-h-[100svh] flex items-center py-24 md:py-32">
+    <section className="scene bg-white min-h-[100svh] flex items-center section-rhythm">
       {/* The livery wash. Crossfades between colours as the selection changes. */}
       <AnimatePresence>
         <motion.div

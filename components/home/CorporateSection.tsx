@@ -16,7 +16,7 @@ const PIECES = [
  */
 export function CorporateSection() {
   return (
-    <section data-scheme="dark" className="scene ground-ink min-h-[80svh] flex flex-col items-center justify-center py-20 md:py-24">
+    <section data-scheme="dark" className="scene ground-ink min-h-[80svh] flex flex-col items-center justify-center section-rhythm-tight">
       <Reveal className="text-center px-margin-mobile md:px-margin-desktop">
         <p className="eyebrow eyebrow-on-dark font-headline">Corporate</p>
         <h2 className="font-headline font-semibold text-display-xl text-white mt-4 max-w-[18ch] mx-auto">

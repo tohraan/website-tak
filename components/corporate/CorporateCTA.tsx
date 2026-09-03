@@ -4,7 +4,7 @@ import { CorporateLeadForm } from "@/components/corporate/CorporateLeadForm";
 
 export function CorporateCTA() {
   return (
-    <section className="bg-white px-margin-mobile md:px-margin-desktop py-24 md:py-32">
+    <section className="bg-white px-margin-mobile md:px-margin-desktop section-rhythm">
       <div className="max-w-[680px] mx-auto">
         <Reveal className="text-center">
           <p className="eyebrow font-headline">Get in touch</p>

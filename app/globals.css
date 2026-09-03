@@ -8,10 +8,23 @@
    reading computed styles in a headless browser — not eyeballed or recalled.
    See docs/design-tokens.md for the raw extraction table and provenance.
 
-   What we took: Apple's neutral ramp, type scale (size + line-height +
-   tracking as one unit), corner radii, easing, durations and container
-   widths. What we did NOT take: Apple's blue (#0071e3) — TAK's accent stays
-   brand yellow. Apple's structure, TAK's colour.
+   Revised 2026-09-03 from a second extraction pass across apple.com,
+   /iphone/, /macbook-pro/, /airpods-pro/ and /shop/buy-mac/macbook-pro,
+   which corrected the first pass on six points: 17px body is tracked
+   -0.022em (we had 0), tracking is still positive at 32px and reaches zero
+   at 40px (we had it negative from 32px up), 56px is -0.005em and 64px
+   -0.009em (we had both tighter), 14px sets on an 18px line (we had 20px),
+   sections breathe at 160px (we had 112px), and #333336 is a real step in
+   the ramp (we had interpolated #424245). It also added the dark ramp, the
+   ink alphas, Apple's own breakpoints, the scrim gradients, the two real
+   shadows and the chrome/control measurements.
+
+   What we took: Apple's neutral and dark ramps, type scale (size +
+   line-height + tracking as one unit), corner radii, easing, durations,
+   breakpoints, container widths, section rhythm and control anatomy.
+   What we did NOT take: Apple's blue (#0071e3 / #0066cc / #2997ff) — TAK's
+   accent stays brand yellow — and none of Apple's marks, imagery or copy.
+   Apple's structure, TAK's colour.
    ============================================================================ */
 
 @theme {
@@ -30,7 +43,7 @@
   --color-gray-500: #86868b;
   --color-gray-600: #6e6e73;
   --color-gray-700: #515154;
-  --color-gray-800: #424245;
+  --color-gray-800: #333336;
   --color-gray-900: #1d1d1f;
 
   /* Apple never sets type in pure #000 — body copy is #1d1d1f. Remapping
@@ -40,9 +53,53 @@
   --color-true-black: #000000;
   --color-white: #ffffff;
 
-  /* Brand accent — deliberately NOT from Apple. */
+  /* Brand accent — deliberately NOT from Apple. Apple's own CTA blue is
+     #0071e3 (fill), #0066cc (text link on light), #2997ff (link on dark);
+     we take the anatomy of those controls and keep TAK's yellow in the fill
+     slot. */
   --color-yellow: #f5c518;
   --color-yellow-deep: #d9ae00;
+
+  /* --- Dark ramp -----------------------------------------------------------
+     Apple's dark sections are not one black. The page ground is true #000,
+     a card sitting on it is #1d1d1f, an elevated panel #161617, and a raised
+     card #2a2a2d. Text on dark is #f5f5f7 — never #fff — with secondary copy
+     dropping to white at 64% rather than to a grey hex. */
+  --color-dark-bg: #000000;
+  --color-dark-surface: #1d1d1f;
+  --color-dark-surface-mid: #161617;
+  --color-dark-surface-raised: #2a2a2d;
+  --color-dark-border: rgba(42, 42, 45, 0.72);
+  --color-dark-on-surface: #f5f5f7;
+  --color-dark-on-surface-variant: rgba(255, 255, 255, 0.92);
+  --color-dark-on-surface-muted: rgba(255, 255, 255, 0.64);
+
+  /* --- Ink alphas ----------------------------------------------------------
+     Apple layers most of its secondary text as black-at-alpha rather than as
+     a grey hex, so copy keeps its relationship to whatever ground it lands
+     on. 0.8 is the nav link, 0.56 the muted/disabled step. */
+  --color-ink-88: rgba(0, 0, 0, 0.88);
+  --color-ink-80: rgba(0, 0, 0, 0.8);
+  --color-ink-72: rgba(0, 0, 0, 0.72);
+  --color-ink-56: rgba(0, 0, 0, 0.56);
+  --color-ink-48: rgba(0, 0, 0, 0.48);
+
+  /* --- Breakpoints ---------------------------------------------------------
+     Apple's own media-query values, as min-widths (their stylesheet is
+     written max-width, so each is their value + 1). The three that carry
+     the layout are 734 (phone/tablet), 1068 (tablet/desktop) and 1441
+     (large desktop); 480/640/833/1023 handle finer adjustments.
+     These replace Tailwind's defaults so `md:` breaks where Apple breaks.
+     `lg:` stays at 1024 — Apple queries 1023 too, and moving it to 834
+     would fire every desktop rule on a tablet. 834 gets its own name. */
+  --breakpoint-xs: 481px;
+  --breakpoint-sm: 641px;
+  --breakpoint-md: 735px;
+  --breakpoint-tablet: 834px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1069px;
+  --breakpoint-2xl: 1441px;
+
 
   /* --- Typography ---------------------------------------------------------
      Apple splits its face by optical size: "SF Pro Text" below ~21px,
@@ -54,26 +111,34 @@
     var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   /* --- Type scale ---------------------------------------------------------
-     Apple pairs every size with a specific line-height AND tracking, and the
-     tracking flips sign as size grows: tight below 17px (-0.016em at 14px),
-     slightly open through the 21-28px "intro" range (+0.011em at 21px), and
-     tight again on display sizes (-0.015em at 80px). That sign flip is the
-     single most characteristic thing about Apple's text — encoded here so
-     every utility carries it automatically.
-     Measured pairs: 80/84 (-1.2px) · 48/52 · 40/44 · 28/32 (+0.196px) ·
-     24/28 (+0.216px) · 21/25 (+0.231px) · 17/25 · 14/20 (-0.224px) ·
-     12/16 (-0.12px). */
+     Apple pairs every size with a line-height AND a tracking value, and the
+     tracking crosses zero TWICE as size grows. Small text is tracked in
+     (-0.022em at 17px, -0.016em at 14px, -0.01em at 12px); the 19-32px
+     "intro" band is tracked OUT (+0.012em at 19px, peaking +0.011em at 21px
+     and +0.009em at 24px); it returns to zero at 40px and goes negative
+     again on display sizes (-0.005em at 56px, -0.015em at 80px). Both
+     crossings matter — a scale that is uniformly negative, or uniformly 0,
+     is the single most common tell of an Apple rebuild.
+     Measured pairs: 96/100 (-1.44px) · 80/84 (-1.2px) · 64/68 (-0.576px) ·
+     56/60 (-0.28px) · 48/52 (-0.144px) · 40/44 (0) · 32/36 (+0.128px) ·
+     28/32 (+0.196px) · 24/28 (+0.216px) · 21/25 (+0.231px) · 19/27
+     (+0.228px) · 17/25 (-0.374px) · 14/18 (-0.224px) · 12/16 (-0.12px). */
   --text-xs: 12px;
   --text-xs--line-height: 16px;
   --text-xs--letter-spacing: -0.01em;
 
   --text-sm: 14px;
-  --text-sm--line-height: 20px;
+  --text-sm--line-height: 18px;
   --text-sm--letter-spacing: -0.016em;
 
   --text-base: 17px;
   --text-base--line-height: 25px;
-  --text-base--letter-spacing: 0em;
+  --text-base--letter-spacing: -0.022em;
+
+  /* 19px sits between body and the 21px subhead — Apple's modal/stat caption. */
+  --text-md: 19px;
+  --text-md--line-height: 27px;
+  --text-md--letter-spacing: 0.012em;
 
   --text-lg: 21px;
   --text-lg--line-height: 25px;
@@ -89,11 +154,11 @@
 
   --text-3xl: 32px;
   --text-3xl--line-height: 36px;
-  --text-3xl--letter-spacing: 0em;
+  --text-3xl--letter-spacing: 0.004em;
 
   --text-4xl: 40px;
   --text-4xl--line-height: 44px;
-  --text-4xl--letter-spacing: -0.003em;
+  --text-4xl--letter-spacing: 0em;
 
   --text-5xl: 48px;
   --text-5xl--line-height: 52px;
@@ -101,15 +166,19 @@
 
   --text-6xl: 56px;
   --text-6xl--line-height: 60px;
-  --text-6xl--letter-spacing: -0.009em;
+  --text-6xl--letter-spacing: -0.005em;
 
   --text-7xl: 64px;
   --text-7xl--line-height: 68px;
-  --text-7xl--letter-spacing: -0.012em;
+  --text-7xl--letter-spacing: -0.009em;
 
   --text-8xl: 80px;
   --text-8xl--line-height: 84px;
   --text-8xl--letter-spacing: -0.015em;
+
+  --text-9xl: 96px;
+  --text-9xl--line-height: 100px;
+  --text-9xl--letter-spacing: -0.015em;
 
   /* Fluid display sizes, built from the same measured pairs. Apple swaps
      discrete sizes at breakpoints; clamp() gets the same endpoints. */
@@ -119,7 +188,7 @@
 
   --text-display-xl: clamp(32px, 4.5vw, 56px);
   --text-display-xl--line-height: 1.07;
-  --text-display-xl--letter-spacing: -0.012em;
+  --text-display-xl--letter-spacing: -0.005em;
 
   --text-display-lg: clamp(28px, 3.4vw, 48px);
   --text-display-lg--line-height: 1.08;
@@ -127,57 +196,142 @@
 
   --text-display-md: clamp(24px, 2.4vw, 40px);
   --text-display-md--line-height: 1.1;
-  --text-display-md--letter-spacing: -0.003em;
+  --text-display-md--letter-spacing: 0em;
 
   --text-eyebrow: 12px;
   --text-eyebrow--line-height: 16px;
   --text-eyebrow--letter-spacing: -0.01em;
 
   /* --- Corner radii --------------------------------------------------------
-     Measured frequency on apple.com/store: 18px dominates the product tiles,
-     980px is the button pill (Apple's literal value — a number large enough
-     to always round fully), 12px on config cards, 5px on chips, 36/56px on
-     the oversized marketing tiles. */
+     By measured element type: 5px search-result rows, 8px small utility
+     buttons, 11px dropdowns, 12px configurator option cards, 15px card
+     image tops, 18px gallery images and store chips, 36px carousel paddles,
+     50% colour swatches, 980px the CTA pill.
+     Note what is NOT here: Apple does not round its full-width sections.
+     A dark inset panel is a square-cornered full-bleed band; only the
+     imagery inside it is rounded. */
   --radius-xs: 5px;
   --radius-sm: 8px;
   --radius: 12px;
   --radius-md: 12px;
+  --radius-dropdown: 11px;
+  --radius-card-top: 15px;
   --radius-lg: 18px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
+  --radius-xl: 18px;
+  --radius-2xl: 36px;
   --radius-3xl: 36px;
   --radius-4xl: 56px;
   --radius-pill: 980px;
+  --radius-circle: 50%;
 
   /* --- Motion --------------------------------------------------------------
-     cubic-bezier(0.4, 0, 0.6, 1) is on 253+ elements of every Apple page we
-     sampled — it is the house curve. 0.32s is the dominant duration, 0.24s
-     second. Apple's motion is symmetric and unhurried; no bounce, no
-     overshoot. */
+     cubic-bezier(0.4, 0, 0.6, 1) is the house curve — 229+ elements per page
+     carry it, and Apple uses the SAME symmetric curve entering and leaving;
+     there is no separate "out" ease in their system. Durations cluster hard
+     at 0.32s (230/page) and 0.24s (106/page), with 0.16s and 0.22s for small
+     opacity work. Nothing bounces and nothing overshoots. Staggered reveals
+     step at 0.08s. */
   --ease-apple: cubic-bezier(0.4, 0, 0.6, 1);
-  --ease-apple-out: cubic-bezier(0, 0, 0.5, 1);
-  --ease-apple-soft: cubic-bezier(0.25, 0.1, 0.3, 1);
+  --ease-apple-out: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-apple-soft: ease-in-out;
+  --ease-apple-step: steps(1);
+
+
+  /* --- Shadows -------------------------------------------------------------
+     Apple barely uses box-shadow. Product tiles have none, and hover
+     elevation is a scale transform, not a shadow change. What does exist is
+     one soft gallery card shadow and a 0.5px inset hairline used to give
+     controls an edge without a border. */
+  --shadow-card: 3px 5px 30px 0 rgba(0, 0, 0, 0.22);
+  --shadow-hairline-inset: 0 0 0.5px 0 rgba(0, 0, 0, 0.11) inset;
+  --shadow-knob: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+
+  /* --- Gradients -----------------------------------------------------------
+     Apple's gradients do two jobs and nothing else: fade one section ground
+     into the next, and scrim media so text stays legible on it. Decorative
+     colour gradients appear only clipped to text. */
+  --gradient-section-fade: linear-gradient(#ffffff, #f5f5f7);
+  --gradient-section-deepen: linear-gradient(#f5f5f7, #e1e1e3);
+  --gradient-section-to-dark: linear-gradient(#f5f5f7 85%, #000000 0);
+  --gradient-media-scrim: linear-gradient(
+    rgba(0, 0, 0, 0.32) 0%,
+    rgba(0, 0, 0, 0.52) 40%,
+    rgba(0, 0, 0, 0.64) 100%
+  );
+  --gradient-edge-vignette: linear-gradient(
+    rgba(29, 29, 31, 0.4) 0%,
+    rgba(29, 29, 31, 0) 70px,
+    rgba(29, 29, 31, 0) calc(100% - 70px),
+    rgba(29, 29, 31, 0.4) 100%
+  );
+  --gradient-corner-scrim: radial-gradient(
+    100% 33% at 0% 100%,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
 
   /* --- Containers ----------------------------------------------------------
-     max-width: 1024px is on 14-15 elements per page (the grid), 980px is the
-     classic Apple content column, 640px the reading measure. */
-  --container-reading: 640px;
+     max-width: 1024px is on 14-16 elements per page (the grid), 980px is the
+     classic Apple content column AND the footer's own cap — the footer is
+     deliberately narrower than the content above it — 670px the reading
+     measure, 2560px the ceiling on full-bleed hero imagery. */
+  --container-reading: 670px;
   --container-content: 980px;
   --container-body: 1024px;
   --container-wide: 1280px;
+  --container-ultrawide: 2560px;
 }
 
 :root {
   /* Durations are consumed by hand-written CSS below (Tailwind takes
      durations as bare numbers, so they don't belong in @theme). */
   --duration-fast: 0.16s;
-  --duration-base: 0.24s;
-  --duration-slow: 0.32s;
-  --duration-slower: 0.4s;
+  --duration-base: 0.22s;
+  --duration-slow: 0.24s;
+  --duration-slower: 0.32s;
+  --duration-height: 0.3s;
 
-  /* Apple's global nav is a translucent white plate over the page. */
+  /* Staggered reveals step at 0.08s. Three steps is the usual run. */
+  --delay-stagger-1: 0.08s;
+  --delay-stagger-2: 0.16s;
+  --delay-stagger-3: 0.2s;
+
+  /* Apple's global nav is a translucent plate over the page. The saturation
+     boost is not optional decoration — blur alone gives a flat haze; the
+     1.8x saturate is what makes colour beneath the plate glow through. */
   --glass-bg: rgba(255, 255, 255, 0.8);
-  --glass-blur: saturate(180%) blur(20px);
+  --glass-bg-dark: rgba(29, 29, 31, 0.6);
+  --glass-bg-dark-heavy: rgba(29, 29, 31, 0.92);
+  --glass-blur: saturate(1.8) blur(20px);
+  --glass-blur-sm: saturate(1.8) blur(14px);
+  --glass-border: rgba(210, 210, 215, 0.64);
+  --glass-border-dark: rgba(66, 66, 69, 0.72);
+
+  /* --- Chrome -------------------------------------------------------------
+     The global nav is 44px tall — the same height as a primary button, which
+     is why a CTA and the nav read as one system. A product page's own
+     chapter nav is a 52px sticky bar underneath it, so any pinned content
+     below must offset by 52px, not 0. */
+  --nav-height: 44px;
+  --nav-link-size: 12px;
+  --nav-link-padding-x: 14px;
+  --nav-z: 9999;
+  --local-nav-height: 52px;
+  --local-nav-z: 9997;
+
+  --footer-max-width: 980px;
+  --footer-size: 12px;
+  --footer-line-height: 16px;
+  --footer-padding-top: 37px;
+  --footer-padding-bottom: 11px;
+
+  /* Control anatomy, measured. The large pill is 44px tall at 17px/400 with
+     21px of side padding; the small utility button is 36px at 14px/400 with
+     15px — and is NOT a pill, it takes an 8px radius. */
+  --control-height: 44px;
+  --control-height-sm: 36px;
+  --control-padding-x: 21px;
+  --control-padding-x-sm: 15px;
 
   /* Semantic aliases — existing component markup (bg-primary,
      text-on-surface-variant, …) resolves through these onto the Apple
@@ -237,8 +391,14 @@
   --spacing-margin-desktop: 64px;
   --container-max: 1280px;
 
+  /* Apple's sections breathe at 160px top and bottom, with 144px on denser
+     story sections and 216px where a section needs to land. Halving these
+     is what makes a rebuild feel cramped even when every other token is
+     right — the vertical air IS the aesthetic. */
   --spacing-section-mobile: 72px;
-  --spacing-section: 112px;
+  --spacing-section: 160px;
+  --spacing-section-tight: 144px;
+  --spacing-section-loose: 216px;
 }
 
 @theme inline {
@@ -303,6 +463,12 @@
   --spacing-margin-desktop: var(--spacing-margin-desktop);
   --spacing-section-mobile: var(--spacing-section-mobile);
   --spacing-section: var(--spacing-section);
+  --spacing-section-tight: var(--spacing-section-tight);
+  --spacing-section-loose: var(--spacing-section-loose);
+  --spacing-nav: var(--nav-height);
+  --spacing-local-nav: var(--local-nav-height);
+  --spacing-control: var(--control-height);
+  --spacing-control-sm: var(--control-height-sm);
 }
 
 html {
@@ -319,7 +485,13 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
-  overflow-x: hidden;
+  /* No `overflow-x: hidden` here on purpose. On `body` (unlike the root) it
+     makes body a scroll container, and every `position: sticky` descendant
+     then sticks to a box that never scrolls — which silently killed the
+     300vh pinned photo feed in HighlightsBento, leaving ~2000px of empty
+     black. The root declaration above already clamps horizontal overflow;
+     when set on `html` it propagates to the viewport and sticky keeps
+     working. */
   /* Apple ships antialiased text on every page. */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -358,21 +530,26 @@ body {
   font-size: 17px;
   line-height: 25px;
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: -0.022em;
+  min-height: var(--control-height);
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color var(--duration-slow) var(--ease-apple),
-    color var(--duration-slow) var(--ease-apple),
-    border-color var(--duration-slow) var(--ease-apple),
-    opacity var(--duration-slow) var(--ease-apple);
+  transition: background-color var(--duration-slower) var(--ease-apple),
+    color var(--duration-slower) var(--ease-apple),
+    border-color var(--duration-slower) var(--ease-apple),
+    opacity var(--duration-slower) var(--ease-apple);
 }
 
+/* The small control is not a shrunken pill — Apple squares it off to an
+   8px radius at 36px tall. */
 .btn-sm {
   padding: 8px 15px;
   font-size: 14px;
-  line-height: 20px;
+  line-height: 18px;
   letter-spacing: -0.016em;
+  min-height: var(--control-height-sm);
+  border-radius: var(--radius-sm);
 }
 
 .btn-primary {
@@ -531,16 +708,53 @@ body {
     );
 }
 
-/* Small caps label that opens a scene. Apple runs these above the headline. */
+/* The label that opens a scene.
+   Apple's eyebrow is NOT a small tracked-out all-caps kicker — that is the
+   generic agency move and it is the loudest tell in a rebuild. Apple sets
+   it in sentence case at 21px, on the same positive tracking as the rest of
+   the intro band, tight above the headline it introduces. Emphasis comes
+   from size and colour, never from capitals. */
 .eyebrow {
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-gray-500);
+  font-size: 21px;
+  line-height: 25px;
+  letter-spacing: 0.011em;
+  text-transform: none;
+  color: var(--color-gray-600);
+}
+/* The larger variant, for a section header that opens with the eyebrow. */
+.eyebrow-lg {
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: 0.007em;
 }
 .eyebrow-on-dark {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--color-dark-on-surface-muted);
+}
+
+/* Section rhythm. Apple runs 160px of air above and below a marketing
+   section on desktop, dropping to ~72px on phones. -tight (144px) is for
+   dense story sections that stack, -loose (216px) for a section that has to
+   land. Halving these is what makes an otherwise-correct rebuild read as
+   cramped. */
+.section-rhythm {
+  padding-block: var(--spacing-section-mobile);
+}
+.section-rhythm-tight {
+  padding-block: var(--spacing-section-mobile);
+}
+.section-rhythm-loose {
+  padding-block: var(--spacing-section-mobile);
+}
+@media (min-width: 735px) {
+  .section-rhythm {
+    padding-block: var(--spacing-section);
+  }
+  .section-rhythm-tight {
+    padding-block: var(--spacing-section-tight);
+  }
+  .section-rhythm-loose {
+    padding-block: var(--spacing-section-loose);
+  }
 }
 
 /* A scene is one full-bleed idea: one thing to look at, room around it. */

@@ -2,78 +2,136 @@ import Link from "next/link";
 import Image from "next/image";
 import { SITE, WA_MESSAGES, waLink } from "@/data/site";
 
+/**
+ * Apple's footer, to the measurement.
+ *
+ * Three things about it are counter-intuitive enough that they get undone by
+ * anyone tidying this file later:
+ *
+ * 1. It is LIGHT (#f5f5f7) on every page, including pages whose last section
+ *    is full-bleed black. Apple never carries a dark section through to the
+ *    footer — the light plate is what ends the page. So this element
+ *    deliberately does NOT carry `data-scheme="dark"`.
+ * 2. It is capped at 980px, narrower than the 1024px content above it. The
+ *    footer stepping in from the body is a real part of the look.
+ * 3. Everything in it is 12px. The column headings are 12px semibold; the
+ *    links are 12px regular. There is no 14px anywhere.
+ */
+
+const NAVIGATION = [
+  { label: "Shop the Collection", href: "/catalog" },
+  { label: "Our Story", href: "/our-story" },
+  { label: "Corporate & Bulk Orders", href: "/corporate" },
+  { label: "Cart", href: "/cart" },
+];
+
+function ColumnHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h5 className="text-xs font-semibold text-gray-900 mb-2">{children}</h5>
+  );
+}
+
+const linkClass =
+  "text-xs text-gray-600 hover:text-gray-900 hover:underline transition-colors";
+
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer data-scheme="dark" className="bg-black">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-20 max-w-[1280px] mx-auto">
-        <div>
-          <Image
-            src="/logo/tak-mark-white.png"
-            alt="TAK"
-            width={927}
-            height={383}
-            className="h-6 w-auto mb-4"
-          />
-          <p className="text-gray-400 font-body max-w-xs text-sm">
-            Crafting frames worthy of the aircraft they carry.
+    <footer className="bg-gray-100">
+      <div className="max-w-content mx-auto px-margin-mobile md:px-margin-desktop">
+        {/* Footnote block — Apple opens the footer with its small print, not
+            with the directory. */}
+        <div className="pt-[37px] pb-[17px]">
+          <p className="text-xs text-gray-600 max-w-reading">
+            Every frame is hand-assembled to order in {SITE.location}. Livery
+            colours are matched by eye to the aircraft they depict; slight
+            variation between frames is a property of the process, not a
+            defect.
           </p>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <h5 className="font-headline text-sm text-white mb-1 font-semibold">Navigation</h5>
-          <Link href="/catalog" className="text-gray-400 hover:text-white transition-colors text-sm">
-            Shop the Collection
-          </Link>
-          <Link href="/our-story" className="text-gray-400 hover:text-white transition-colors text-sm">
-            Our Story
-          </Link>
-          <Link href="/cart" className="text-gray-400 hover:text-white transition-colors text-sm">
-            Cart
-          </Link>
+        <div className="border-t border-gray-300" />
+
+        {/* Directory */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-gutter gap-y-8 pt-6 pb-8">
+          <div>
+            <Image
+              src="/logo/tak-mark-black.png"
+              alt="TAK"
+              width={927}
+              height={383}
+              className="h-5 w-auto mb-3"
+            />
+            <p className="text-xs text-gray-600 max-w-[22ch]">
+              Crafting frames worthy of the aircraft they carry.
+            </p>
+          </div>
+
+          <div>
+            <ColumnHeading>Navigation</ColumnHeading>
+            <ul className="flex flex-col gap-2">
+              {NAVIGATION.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <ColumnHeading>Connect</ColumnHeading>
+            <ul className="flex flex-col gap-2">
+              <li>
+                <a
+                  href={waLink(WA_MESSAGES.footer)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  WhatsApp
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  Instagram — @{SITE.instagramHandle}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <ColumnHeading>Based In</ColumnHeading>
+            <p className="text-xs text-gray-600 mb-3">{SITE.location}</p>
+            <a
+              href={waLink(WA_MESSAGES.generic)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-gray-900 hover:underline"
+            >
+              Order on WhatsApp ›
+            </a>
+          </div>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <h5 className="font-headline text-sm text-white mb-1 font-semibold">Connect</h5>
-          <a
-            href={waLink(WA_MESSAGES.footer)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-white transition-colors text-sm"
-          >
-            WhatsApp
-          </a>
-          <a
-            href={SITE.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-white transition-colors text-sm"
-          >
-            Instagram — @{SITE.instagramHandle}
-          </a>
-          <Link href="/corporate" className="text-gray-400 hover:text-white transition-colors text-sm">
-            Corporate &amp; Bulk Orders
-          </Link>
-        </div>
+        <div className="border-t border-gray-300" />
 
-        <div className="space-y-4">
-          <h5 className="font-headline text-sm text-white font-semibold">Based In</h5>
-          <p className="text-gray-400 font-body text-sm">{SITE.location}</p>
-          <a
-            href={waLink(WA_MESSAGES.generic)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary btn-sm"
-          >
-            Order on WhatsApp
-          </a>
+        {/* Legal row */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pt-[17px] pb-[11px]">
+          <span className="text-xs text-gray-600">
+            Copyright © {year} The Aviator&apos;s Keep. All rights reserved.
+          </span>
+          <span className="text-xs text-gray-600">
+            Hand-assembled in {SITE.location}
+          </span>
         </div>
-      </div>
-      <div className="px-margin-mobile md:px-margin-desktop py-6 border-t border-gray-800 max-w-[1280px] mx-auto">
-        <span className="text-gray-500 font-data-mono text-xs">
-          © {year} The Aviator's Keep. Hand-assembled in Dubai.
-        </span>
       </div>
     </footer>
   );

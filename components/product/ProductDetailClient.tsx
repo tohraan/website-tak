@@ -156,7 +156,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
       </section>
 
       {/* ---- Everything you need to buy it, in one column ---- */}
-      <section className="bg-white px-margin-mobile md:px-margin-desktop py-24 md:py-32">
+      <section className="bg-white px-margin-mobile md:px-margin-desktop section-rhythm">
         <div className="max-w-[680px] mx-auto">
           <Reveal>
             <p className="font-body text-xl text-black text-center leading-snug">
@@ -262,7 +262,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
       </section>
 
       {/* ---- Spec band ---- */}
-      <section className="bg-gray-100 px-margin-mobile md:px-margin-desktop py-20 md:py-28">
+      <section className="bg-gray-100 px-margin-mobile md:px-margin-desktop section-rhythm-tight">
         <Reveal className="max-w-[1080px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12">
           {PHYSICAL_SPEC.map((spec) => (
             <div key={spec.label} className="text-center">
@@ -281,7 +281,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
       </section>
 
       {/* ---- Details ---- */}
-      <section className="bg-white px-margin-mobile md:px-margin-desktop py-20 md:py-24">
+      <section className="bg-white px-margin-mobile md:px-margin-desktop section-rhythm-tight">
         <div className="max-w-[680px] mx-auto border-t border-gray-200">
           {DETAILS.map((detail, i) => {
             const isOpen = openDetail === i;

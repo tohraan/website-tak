@@ -21,7 +21,7 @@ const STEPS = [
 
 export function CorporateProcess() {
   return (
-    <section className="bg-gray-50 px-margin-mobile md:px-margin-desktop py-16 md:py-[var(--spacing-section)]">
+    <section className="bg-gray-50 px-margin-mobile md:px-margin-desktop section-rhythm">
       <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
         <Reveal className="lg:col-span-4">
           <h2 className="font-headline font-semibold text-display-md text-black">
