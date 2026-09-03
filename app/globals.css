@@ -789,6 +789,260 @@ body {
   color: var(--color-white);
 }
 
+/* ---------------------------------------------------------------------------
+   Global Fleet Network
+   Two runways of airline marks drifting past each other, looping forever.
+
+   THE SEAM MATHS — the one thing here that must not be "tidied":
+   each runway renders its brands twice and animates the track to
+   translateX(-50%). That is only seamless if the two copies are exactly
+   equal in width, which is why the gap between marks lives on `.fleet-set`
+   (as `gap` plus a matching `padding-right`) and NOT on `.fleet-track`.
+   Putting a `gap` on the track would add one extra gap between the two
+   copies but not after the second, making -50% land half a gap short — a
+   small, endlessly repeating stutter. Track gap stays 0.
+   --------------------------------------------------------------------------- */
+.fleet-network {
+  --fleet-gap: 52px;
+  --fleet-mark-height: 30px;
+  --fleet-row-height: 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+@media (min-width: 735px) {
+  .fleet-network {
+    --fleet-gap: 84px;
+    --fleet-mark-height: 40px;
+    --fleet-row-height: 84px;
+  }
+}
+
+.fleet-runway {
+  position: relative;
+  overflow: hidden;
+  height: var(--fleet-row-height);
+  display: flex;
+  align-items: center;
+  /* The network continues past the viewport rather than being cut off at it:
+     marks resolve out of the ground on the way in and dissolve back into it
+     on the way out. A mask does this against any ground; a pair of gradient
+     overlays would have to know the ground's colour. */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+}
+
+/* The aviation detail: a hairline route with nodes on it, running under each
+   runway. It is set at ~8% ink on purpose — it should register as structure
+   underneath the marks, not as a graphic competing with them. */
+.fleet-runway::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 1px,
+      var(--color-gray-900) 1px,
+      var(--color-gray-900) 2px,
+      transparent 2px
+    ),
+    repeating-linear-gradient(
+      to right,
+      var(--color-gray-900) 0 3px,
+      transparent 3px 132px
+    );
+  background-size:
+    100% 100%,
+    100% 3px;
+  background-position:
+    0 0,
+    0 center;
+  background-repeat: no-repeat, repeat-x;
+  opacity: 0.08;
+}
+
+.fleet-track {
+  display: flex;
+  gap: 0; /* see the seam maths above — this must stay 0 */
+  width: max-content;
+  will-change: transform;
+  animation-name: fleet-drift-left;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.fleet-track--right {
+  animation-name: fleet-drift-right;
+}
+
+@keyframes fleet-drift-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes fleet-drift-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fleet-set {
+  display: flex;
+  align-items: center;
+  gap: var(--fleet-gap);
+  padding-right: var(--fleet-gap);
+  margin: 0;
+  list-style: none;
+}
+
+.fleet-set > li {
+  display: flex;
+  align-items: center;
+}
+
+/* Only the hovered runway holds. Pausing both would stop the section dead;
+   letting the other row keep drifting is what keeps it feeling alive while
+   someone reads a mark. */
+.fleet-runway:hover .fleet-track {
+  animation-play-state: paused;
+}
+
+.fleet-mark {
+  --fleet-scale: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--fleet-mark-height);
+  color: var(--color-gray-900);
+  opacity: 0.5;
+  transform: translateZ(0);
+  transition: opacity var(--duration-slower) var(--ease-apple),
+    transform var(--duration-slower) var(--ease-apple);
+}
+
+.fleet-mark__icon {
+  height: calc(100% * var(--fleet-scale));
+  width: auto;
+  /* Marks are single-path SVGs. Height is what is held constant so nothing is
+     ever stretched; the per-brand --fleet-scale corrects for glyphs that only
+     occupy a band of their 24x24 viewBox. */
+}
+
+/* A wordmark set at the mark height would out-weigh every glyph on the row —
+   solid letterforms carry far more ink than a thin logotype. It sets around
+   half the mark height, at medium rather than semibold, to sit level with
+   them. */
+.fleet-mark__wordmark {
+  font-size: calc(var(--fleet-mark-height) * 0.52);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Hovering one mark brings it up and steps the rest of its row back. */
+.fleet-runway:hover .fleet-mark {
+  opacity: 0.2;
+}
+
+.fleet-runway .fleet-mark:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+@media (hover: none) {
+  /* Touch has no hover, so the row would otherwise sit permanently dimmed
+     after a tap. */
+  .fleet-runway:hover .fleet-mark {
+    opacity: 0.42;
+  }
+  .fleet-runway:hover .fleet-track {
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Static presentation.
+     Not "the same thing, stopped": both runways carry the full brand list,
+     so freezing them mid-drift shows half the carriers twice. Instead the
+     second runway is dropped and the first relaxes into a centred wall of
+     all fourteen — no motion, no duplicates, and nothing to scroll
+     sideways for. */
+  .fleet-network {
+    gap: 0;
+  }
+  .fleet-runway {
+    height: auto;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline: var(--spacing-margin-mobile);
+  }
+  .fleet-runway + .fleet-runway {
+    display: none;
+  }
+  /* The route line runs under a single row; it has nothing to sit on once
+     the marks wrap. */
+  .fleet-runway::before {
+    display: none;
+  }
+  .fleet-track {
+    animation: none;
+    transform: none;
+    /* Capped to the content column so fourteen marks wrap into two balanced
+       lines instead of ten-then-four. */
+    width: auto;
+    max-width: var(--container-body);
+    margin-inline: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .fleet-set {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px var(--fleet-gap);
+    padding-right: 0;
+  }
+  .fleet-set--seam {
+    display: none;
+  }
+  .fleet-mark {
+    opacity: 0.75;
+  }
+  .fleet-runway:hover .fleet-mark {
+    opacity: 0.75;
+  }
+  .fleet-runway .fleet-mark:hover {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Apple's translucent global-nav plate. */
 .glass {
   background-color: var(--glass-bg);
@@ -858,28 +1112,6 @@ body {
   display: none;
 }
 
-.airline-mark {
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-primary-deep);
-  transition: color var(--duration-slow) var(--ease-apple);
-}
-.airline-mark:hover {
-  color: var(--mark-color, var(--color-primary-deep));
-}
-.airline-mark__icon {
-  display: inline-flex;
-  width: 1em;
-  height: 1em;
-}
-.airline-mark__icon svg {
-  width: 100%;
-  height: 100%;
-}
-.airline-mark__dot {
-  color: var(--color-gray-300);
-  font-weight: 700;
-}
 }
 
 @media (prefers-reduced-motion: reduce) {

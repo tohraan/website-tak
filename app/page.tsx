@@ -1,5 +1,5 @@
 import { Hero } from "@/components/home/Hero";
-import { AirlineLoop } from "@/components/home/AirlineLoop";
+import { FleetNetwork } from "@/components/home/FleetNetwork";
 import { Showcase } from "@/components/home/Showcase";
 import { HighlightsBento } from "@/components/home/HighlightsBento";
 import { CollectionSphere } from "@/components/home/CollectionSphere";
@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <AirlineLoop />
+      <FleetNetwork />
       <Showcase />
       <HighlightsBento />
       <CollectionSphere />
