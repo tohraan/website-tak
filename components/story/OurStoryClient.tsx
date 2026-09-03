@@ -114,7 +114,7 @@ export function OurStoryClient() {
             href={waLink(WA_MESSAGES.generic)}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-primary text-on-primary font-headline text-sm font-semibold tracking-wide px-8 py-4 hover:bg-primary-deep transition-colors whitespace-nowrap"
+            className="btn btn-primary"
           >
             Order on WhatsApp
           </a>

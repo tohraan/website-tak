@@ -64,7 +64,7 @@ export function Footer() {
             href={waLink(WA_MESSAGES.generic)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-primary text-on-primary font-headline text-sm font-semibold px-6 py-3 hover:bg-primary-deep transition-colors"
+            className="btn btn-primary btn-sm"
           >
             Order on WhatsApp
           </a>

@@ -63,11 +63,7 @@ export function CatalogClient() {
             <button
               key={c.id}
               onClick={() => setSelectedClass((prev) => (prev === c.id ? null : c.id))}
-              className={`px-4 py-2 font-headline text-sm border transition-colors ${
-                selectedClass === c.id
-                  ? "border-black bg-black text-white"
-                  : "border-gray-300 text-black hover:border-black"
-              }`}
+              className={`chip ${selectedClass === c.id ? "is-selected" : ""}`}
             >
               {c.label}
             </button>
@@ -83,7 +79,7 @@ export function CatalogClient() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-6 md:gap-10 mb-10 md:mb-12">
-          <div className="border border-gray-200 bg-gray-50/60 h-52 md:h-64 relative overflow-hidden">
+          <div className="border border-gray-200 bg-gray-50/60 rounded-lg h-52 md:h-64 relative overflow-hidden">
             <span className="absolute top-3 left-4 z-10 font-headline text-xs uppercase tracking-widest text-gray-500">
               Airline
             </span>
@@ -92,8 +88,8 @@ export function CatalogClient() {
               defaultSelected={airlineWheelIndex}
               onChange={(index) => setAirlineWheelIndex(index)}
               side="left"
-              textColor="#9ca3af"
-              activeColor="#000000"
+              textColor="#86868b"
+              activeColor="#1d1d1f"
               fontSize={1.15}
               spacing={1.5}
               inset={20}

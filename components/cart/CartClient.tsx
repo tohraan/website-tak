@@ -59,7 +59,7 @@ export function CartClient() {
               <p className="font-body text-lg text-gray-600 mb-8">Your cart is empty.</p>
               <Link
                 href="/catalog"
-                className="bg-primary text-on-primary font-headline text-sm font-semibold tracking-wide px-8 py-4 inline-block hover:bg-primary-deep transition-colors"
+                className="btn btn-primary"
               >
                 Browse the Collection
               </Link>
@@ -84,7 +84,7 @@ export function CartClient() {
                       <div className="flex flex-col md:flex-row gap-6 items-start md:items-center py-8">
                         <Link
                           href={`/product/${product.slug}`}
-                          className="w-32 h-32 flex-shrink-0 bg-gray-50 relative overflow-hidden border border-gray-200 shadow-sm"
+                          className="w-32 h-32 flex-shrink-0 bg-gray-100 relative overflow-hidden rounded-lg border border-gray-200"
                         >
                           <Image
                             src={product.images[0]}
@@ -162,7 +162,7 @@ export function CartClient() {
                   <Link
                     key={p.slug}
                     href={`/product/${p.slug}`}
-                    className="group block border border-gray-200 p-3 hover:border-black transition-colors"
+                    className="group block border border-gray-200 rounded-md p-3 hover:border-black transition-colors"
                   >
                     <div className="relative aspect-square bg-gray-50 mb-2">
                       <Image
@@ -197,7 +197,7 @@ export function CartClient() {
                   if (!product || !variant) return null;
                   return (
                     <div key={`${line.slug}-${line.variantId}`} className="flex items-center gap-3">
-                      <div className="relative w-12 h-12 flex-shrink-0 bg-white border border-gray-200">
+                      <div className="relative w-12 h-12 flex-shrink-0 bg-white border border-gray-200 rounded-sm">
                         <Image
                           src={product.images[0]}
                           alt={product.name}
@@ -260,10 +260,8 @@ export function CartClient() {
                 onClick={(e) => {
                   if (lines.length === 0) e.preventDefault();
                 }}
-                className={`w-full block text-center bg-primary text-on-primary font-headline font-semibold py-4 tracking-wide transition-colors ${
-                  lines.length === 0
-                    ? "opacity-50 pointer-events-none"
-                    : "hover:bg-primary-deep"
+                className={`btn btn-primary w-full ${
+                  lines.length === 0 ? "pointer-events-none" : ""
                 }`}
               >
                 Checkout via WhatsApp

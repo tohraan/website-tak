@@ -156,14 +156,14 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     key={v.id}
                     onClick={() => setVariantId(v.id)}
                     aria-pressed={selected}
-                    className={`relative text-left p-4 border-2 transition-colors ${
+                    className={`relative text-left p-4 border-2 rounded-md transition-colors ${
                       selected
                         ? "border-black bg-black/[0.03]"
                         : "border-gray-300 hover:border-gray-500"
                     }`}
                   >
                     {v.id === "standard" && (
-                      <span className="absolute -top-2.5 left-3 bg-primary text-on-primary text-[10px] font-headline font-semibold uppercase tracking-wide px-2 py-0.5">
+                      <span className="absolute -top-2.5 left-3 bg-primary text-on-primary text-[10px] font-headline font-semibold uppercase tracking-wide px-2 py-0.5 rounded-xs">
                         Recommended
                       </span>
                     )}
@@ -189,7 +189,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 onClick={() => setActiveImage(1)}
                 className="mt-3 flex items-center gap-3 text-left group"
               >
-                <span className="relative w-12 h-12 bg-gray-50 border border-gray-200 shrink-0 overflow-hidden">
+                <span className="relative w-12 h-12 bg-gray-100 border border-gray-200 rounded-sm shrink-0 overflow-hidden">
                   <Image
                     src={customizedExampleImage}
                     alt="Example of a customized plaque"
@@ -208,7 +208,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
           <div className="flex flex-col sm:flex-row gap-3 mb-4">
             <button
               onClick={handleAddToCart}
-              className="flex-1 bg-primary text-on-primary font-headline text-sm font-semibold tracking-wide py-4 hover:bg-primary-deep transition-colors"
+              className="btn btn-primary flex-1"
             >
               {justAdded ? "Added ✓" : "Add to Cart"}
             </button>
@@ -216,7 +216,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               href={waLink(WA_MESSAGES.product(product.name, variant.label, variant.priceAED, productUrl))}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 text-center border border-black font-headline text-sm font-semibold tracking-wide py-4 hover:bg-black hover:text-white transition-colors"
+              className="btn btn-secondary flex-1"
             >
               Customize on WhatsApp
             </a>
@@ -235,7 +235,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               visual weight than the accordions below. */}
           <div className="grid grid-cols-2 gap-3 mb-8">
             {PHYSICAL_SPEC.map((spec) => (
-              <div key={spec.label} className="border border-gray-200 p-4">
+              <div key={spec.label} className="border border-gray-200 rounded-md p-4">
                 <Icon name={SPEC_ICONS[spec.label] ?? "tag"} size={20} className="text-black mb-2" />
                 <p className="font-headline text-sm text-black mb-0.5">{spec.label}</p>
                 <p className="text-xs text-gray-600 leading-snug">{spec.value}</p>

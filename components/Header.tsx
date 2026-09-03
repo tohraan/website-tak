@@ -84,9 +84,9 @@ export function Header() {
           <PillNav
             items={NAV_LINKS}
             activeHref={activeNavHref}
-            baseColor="#000000"
+            baseColor="#1d1d1f"
             pillColor="#ffffff"
-            pillTextColor="#000000"
+            pillTextColor="#1d1d1f"
             hoveredPillTextColor="#ffffff"
             className="shadow-lg"
           />
@@ -118,7 +118,7 @@ export function Header() {
             href={waLink(WA_MESSAGES.generic)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center gap-2 rounded-full bg-white text-black px-4 py-2.5 shadow-lg font-headline text-sm font-semibold hover:bg-black hover:text-white transition-colors"
+            className="btn btn-sm hidden sm:inline-flex bg-white text-black shadow-lg hover:bg-black hover:text-white"
           >
             <WhatsAppIcon size={16} />
             Chat Now
@@ -127,7 +127,7 @@ export function Header() {
             href={waLink(WA_MESSAGES.generic)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-primary text-on-primary font-headline text-sm font-semibold px-5 py-2.5 shadow-lg hover:bg-primary-deep transition-colors hidden sm:inline-block"
+            className="btn btn-primary btn-sm shadow-lg hidden sm:inline-flex"
           >
             Order Now
           </a>

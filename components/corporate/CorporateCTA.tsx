@@ -19,7 +19,7 @@ export function CorporateCTA() {
             href={waLink(WA_MESSAGES.corporate)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-primary text-on-primary font-headline text-sm font-semibold tracking-wide px-10 py-4 hover:bg-primary-deep transition-colors"
+            className="btn btn-primary"
           >
             Start a Corporate Enquiry on WhatsApp
           </a>

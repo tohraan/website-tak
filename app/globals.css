@@ -1,23 +1,187 @@
 @import "tailwindcss";
 
-:root {
-  /* Minimal system: white / black / yellow only, plus grayscale utility
-     shades (tints of black/white, not "other colors") for hairlines and
-     secondary text — unavoidable for a working UI. */
-  --color-black: #000000;
+/* ============================================================================
+   APPLE-DERIVED DESIGN TOKENS
+   ----------------------------------------------------------------------------
+   Every value in the "extracted" blocks below was measured off live Apple
+   pages (apple.com, apple.com/store, apple.com/shop/buy-mac/macbook-pro) by
+   reading computed styles in a headless browser — not eyeballed or recalled.
+   See docs/design-tokens.md for the raw extraction table and provenance.
+
+   What we took: Apple's neutral ramp, type scale (size + line-height +
+   tracking as one unit), corner radii, easing, durations and container
+   widths. What we did NOT take: Apple's blue (#0071e3) — TAK's accent stays
+   brand yellow. Apple's structure, TAK's colour.
+   ============================================================================ */
+
+@theme {
+  /* --- Neutral ramp — Apple's greys ---------------------------------------
+     Extracted: #fafafc, #f5f5f7, #e8e8ed, #d2d2d7, #6e6e73, #333336, #1d1d1f
+     appear directly in Apple's computed styles. The in-between steps
+     (#aeaeb2, #86868b, #515154) come from the same system ramp to keep the
+     scale evenly spaced. These override Tailwind's default (blue-tinted)
+     greys, so every existing `text-gray-600` / `border-gray-200` in the app
+     picks up Apple's neutral temperature with no markup change. */
+  --color-gray-50: #fafafc;
+  --color-gray-100: #f5f5f7;
+  --color-gray-200: #e8e8ed;
+  --color-gray-300: #d2d2d7;
+  --color-gray-400: #aeaeb2;
+  --color-gray-500: #86868b;
+  --color-gray-600: #6e6e73;
+  --color-gray-700: #515154;
+  --color-gray-800: #424245;
+  --color-gray-900: #1d1d1f;
+
+  /* Apple never sets type in pure #000 — body copy is #1d1d1f. Remapping
+     `black` here shifts the site's ink in one move. --color-true-black is
+     kept for the rare surface that genuinely needs 0,0,0. */
+  --color-black: #1d1d1f;
+  --color-true-black: #000000;
   --color-white: #ffffff;
+
+  /* Brand accent — deliberately NOT from Apple. */
   --color-yellow: #f5c518;
   --color-yellow-deep: #d9ae00;
-  --color-gray-50: #fafafa;
-  --color-gray-100: #f2f2f2;
-  --color-gray-200: #e4e4e4;
-  --color-gray-400: #a8a8a8;
-  --color-gray-600: #6b6b6b;
-  --color-gray-900: #141414;
 
-  /* Semantic aliases — remapped onto the minimal palette above so existing
-     component markup (bg-primary, text-on-surface-variant, etc.) resolves
-     to the new system without a full rewrite of every class name. */
+  /* --- Typography ---------------------------------------------------------
+     Apple splits its face by optical size: "SF Pro Text" below ~21px,
+     "SF Pro Display" above. -apple-system resolves to SF on Apple hardware;
+     Inter (already loaded) is the fallback everywhere else. */
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont,
+    var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* --- Type scale ---------------------------------------------------------
+     Apple pairs every size with a specific line-height AND tracking, and the
+     tracking flips sign as size grows: tight below 17px (-0.016em at 14px),
+     slightly open through the 21-28px "intro" range (+0.011em at 21px), and
+     tight again on display sizes (-0.015em at 80px). That sign flip is the
+     single most characteristic thing about Apple's text — encoded here so
+     every utility carries it automatically.
+     Measured pairs: 80/84 (-1.2px) · 48/52 · 40/44 · 28/32 (+0.196px) ·
+     24/28 (+0.216px) · 21/25 (+0.231px) · 17/25 · 14/20 (-0.224px) ·
+     12/16 (-0.12px). */
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-xs--letter-spacing: -0.01em;
+
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-sm--letter-spacing: -0.016em;
+
+  --text-base: 17px;
+  --text-base--line-height: 25px;
+  --text-base--letter-spacing: 0em;
+
+  --text-lg: 21px;
+  --text-lg--line-height: 25px;
+  --text-lg--letter-spacing: 0.011em;
+
+  --text-xl: 24px;
+  --text-xl--line-height: 28px;
+  --text-xl--letter-spacing: 0.009em;
+
+  --text-2xl: 28px;
+  --text-2xl--line-height: 32px;
+  --text-2xl--letter-spacing: 0.007em;
+
+  --text-3xl: 32px;
+  --text-3xl--line-height: 36px;
+  --text-3xl--letter-spacing: 0em;
+
+  --text-4xl: 40px;
+  --text-4xl--line-height: 44px;
+  --text-4xl--letter-spacing: -0.003em;
+
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --text-5xl--letter-spacing: -0.003em;
+
+  --text-6xl: 56px;
+  --text-6xl--line-height: 60px;
+  --text-6xl--letter-spacing: -0.009em;
+
+  --text-7xl: 64px;
+  --text-7xl--line-height: 68px;
+  --text-7xl--letter-spacing: -0.012em;
+
+  --text-8xl: 80px;
+  --text-8xl--line-height: 84px;
+  --text-8xl--letter-spacing: -0.015em;
+
+  /* Fluid display sizes, built from the same measured pairs. Apple swaps
+     discrete sizes at breakpoints; clamp() gets the same endpoints. */
+  --text-display-2xl: clamp(40px, 6vw, 80px);
+  --text-display-2xl--line-height: 1.05;
+  --text-display-2xl--letter-spacing: -0.015em;
+
+  --text-display-xl: clamp(32px, 4.5vw, 56px);
+  --text-display-xl--line-height: 1.07;
+  --text-display-xl--letter-spacing: -0.012em;
+
+  --text-display-lg: clamp(28px, 3.4vw, 48px);
+  --text-display-lg--line-height: 1.08;
+  --text-display-lg--letter-spacing: -0.003em;
+
+  --text-display-md: clamp(24px, 2.4vw, 40px);
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.003em;
+
+  --text-eyebrow: 12px;
+  --text-eyebrow--line-height: 16px;
+  --text-eyebrow--letter-spacing: -0.01em;
+
+  /* --- Corner radii --------------------------------------------------------
+     Measured frequency on apple.com/store: 18px dominates the product tiles,
+     980px is the button pill (Apple's literal value — a number large enough
+     to always round fully), 12px on config cards, 5px on chips, 36/56px on
+     the oversized marketing tiles. */
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-3xl: 36px;
+  --radius-4xl: 56px;
+  --radius-pill: 980px;
+
+  /* --- Motion --------------------------------------------------------------
+     cubic-bezier(0.4, 0, 0.6, 1) is on 253+ elements of every Apple page we
+     sampled — it is the house curve. 0.32s is the dominant duration, 0.24s
+     second. Apple's motion is symmetric and unhurried; no bounce, no
+     overshoot. */
+  --ease-apple: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-apple-out: cubic-bezier(0, 0, 0.5, 1);
+  --ease-apple-soft: cubic-bezier(0.25, 0.1, 0.3, 1);
+
+  /* --- Containers ----------------------------------------------------------
+     max-width: 1024px is on 14-15 elements per page (the grid), 980px is the
+     classic Apple content column, 640px the reading measure. */
+  --container-reading: 640px;
+  --container-content: 980px;
+  --container-body: 1024px;
+  --container-wide: 1280px;
+}
+
+:root {
+  /* Durations are consumed by hand-written CSS below (Tailwind takes
+     durations as bare numbers, so they don't belong in @theme). */
+  --duration-fast: 0.16s;
+  --duration-base: 0.24s;
+  --duration-slow: 0.32s;
+  --duration-slower: 0.4s;
+
+  /* Apple's global nav is a translucent white plate over the page. */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-blur: saturate(180%) blur(20px);
+
+  /* Semantic aliases — existing component markup (bg-primary,
+     text-on-surface-variant, …) resolves through these onto the Apple
+     neutrals above without a rewrite of every class name. */
   --color-surface: var(--color-white);
   --color-surface-dim: var(--color-gray-100);
   --color-surface-bright: var(--color-white);
@@ -26,45 +190,45 @@
   --color-surface-container: var(--color-gray-100);
   --color-surface-container-high: var(--color-gray-100);
   --color-surface-container-highest: var(--color-gray-200);
-  --color-on-surface: var(--color-black);
+  --color-on-surface: var(--color-gray-900);
   --color-on-surface-variant: var(--color-gray-600);
-  --color-inverse-surface: var(--color-black);
+  --color-inverse-surface: var(--color-gray-900);
   --color-inverse-on-surface: var(--color-white);
-  --color-outline: var(--color-gray-400);
+  --color-outline: var(--color-gray-300);
   --color-outline-variant: var(--color-gray-200);
-  --color-surface-tint: var(--color-black);
+  --color-surface-tint: var(--color-gray-900);
   --color-primary: var(--color-yellow);
   --color-primary-deep: var(--color-yellow-deep);
-  --color-on-primary: var(--color-black);
+  --color-on-primary: var(--color-gray-900);
   --color-primary-container: var(--color-yellow);
-  --color-on-primary-container: var(--color-black);
+  --color-on-primary-container: var(--color-gray-900);
   --color-inverse-primary: var(--color-yellow-deep);
   --color-secondary: var(--color-gray-600);
   --color-on-secondary: var(--color-white);
   --color-secondary-container: var(--color-gray-100);
   --color-on-secondary-container: var(--color-gray-600);
-  --color-tertiary: var(--color-black);
+  --color-tertiary: var(--color-gray-900);
   --color-on-tertiary: var(--color-white);
   --color-tertiary-container: var(--color-gray-100);
-  --color-on-tertiary-container: var(--color-black);
-  --color-error: var(--color-black);
+  --color-on-tertiary-container: var(--color-gray-900);
+  --color-error: var(--color-gray-900);
   --color-on-error: var(--color-white);
   --color-error-container: var(--color-gray-100);
-  --color-on-error-container: var(--color-black);
+  --color-on-error-container: var(--color-gray-900);
   --color-primary-fixed: var(--color-yellow);
   --color-primary-fixed-dim: var(--color-yellow-deep);
-  --color-on-primary-fixed: var(--color-black);
-  --color-on-primary-fixed-variant: var(--color-black);
+  --color-on-primary-fixed: var(--color-gray-900);
+  --color-on-primary-fixed-variant: var(--color-gray-900);
   --color-secondary-fixed: var(--color-gray-100);
   --color-secondary-fixed-dim: var(--color-gray-200);
-  --color-on-secondary-fixed: var(--color-black);
+  --color-on-secondary-fixed: var(--color-gray-900);
   --color-on-secondary-fixed-variant: var(--color-gray-600);
   --color-tertiary-fixed: var(--color-gray-100);
   --color-tertiary-fixed-dim: var(--color-gray-200);
-  --color-on-tertiary-fixed: var(--color-black);
-  --color-on-tertiary-fixed-variant: var(--color-black);
+  --color-on-tertiary-fixed: var(--color-gray-900);
+  --color-on-tertiary-fixed-variant: var(--color-gray-900);
   --color-background: var(--color-white);
-  --color-on-background: var(--color-black);
+  --color-on-background: var(--color-gray-900);
   --color-surface-variant: var(--color-gray-100);
 
   --spacing-unit: 4px;
@@ -127,11 +291,11 @@
   --color-on-background: var(--color-on-background);
   --color-surface-variant: var(--color-surface-variant);
 
-  /* One font family, full weight range — hierarchy comes from weight,
-     size, letter-spacing, and line-height only. */
-  --font-headline: var(--font-inter);
-  --font-body: var(--font-inter);
-  --font-data-mono: var(--font-inter);
+  /* Optical-size split, Apple-style: display face for headlines, text face
+     for body copy. Both fall back to Inter off Apple hardware. */
+  --font-headline: var(--font-display);
+  --font-body: var(--font-text);
+  --font-data-mono: var(--font-text);
 
   --spacing-unit: var(--spacing-unit);
   --spacing-gutter: var(--spacing-gutter);
@@ -139,31 +303,26 @@
   --spacing-margin-desktop: var(--spacing-margin-desktop);
   --spacing-section-mobile: var(--spacing-section-mobile);
   --spacing-section: var(--spacing-section);
-
-  /* Restrained editorial scale — biggest hero text tops out around 88px,
-     not 176px. Hierarchy still reads clearly through weight/tracking. */
-  --text-display-2xl: clamp(2.5rem, 5.5vw, 5.5rem);
-  --text-display-xl: clamp(2rem, 4vw, 3.75rem);
-  --text-display-lg: clamp(1.75rem, 3vw, 2.5rem);
-  --text-display-md: clamp(1.375rem, 2vw, 1.75rem);
-  --text-eyebrow: 0.75rem;
-
-  --radius-sm: 0.125rem;
-  --radius: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
 }
 
 html {
   overflow-x: hidden;
+  /* Apple sets its root at 17px. We deliberately leave the root at the
+     browser default: Tailwind's spacing scale is rem-based, so moving the
+     root would inflate every margin and padding on the site by 6%. The
+     17px base arrives on `body` instead, where it only affects text. */
 }
 
 body {
   background: var(--color-background);
   color: var(--color-on-surface);
   font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
   overflow-x: hidden;
+  /* Apple ships antialiased text on every page. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-headline {
@@ -173,6 +332,146 @@ body {
 .font-data-mono {
   font-family: var(--font-data-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons — Apple's pill
+   Measured: border-radius 980px, padding 11px 21px at 17px/400 (large) and
+   8px 15px at 14px/400 (small), transition on the house curve. Apple's
+   buttons are regular weight and untracked; the emphasis comes from the
+   fill and the size, never from bold uppercase.
+   --------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  padding: 11px 21px;
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 25px;
+  font-weight: 400;
+  letter-spacing: 0;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--duration-slow) var(--ease-apple),
+    color var(--duration-slow) var(--ease-apple),
+    border-color var(--duration-slow) var(--ease-apple),
+    opacity var(--duration-slow) var(--ease-apple);
+}
+
+.btn-sm {
+  padding: 8px 15px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.016em;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-deep);
+}
+
+/* Apple's secondary: hairline outline in the ink colour, filling on hover. */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-on-surface);
+  border-color: var(--color-on-surface);
+}
+.btn-secondary:hover {
+  background-color: var(--color-on-surface);
+  color: var(--color-white);
+}
+
+/* Quiet variant for stacked/secondary placements — Apple's grey fill. */
+.btn-muted {
+  background-color: var(--color-gray-100);
+  color: var(--color-on-surface);
+}
+.btn-muted:hover {
+  background-color: var(--color-gray-200);
+}
+
+.btn-on-dark {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.btn-on-dark:hover {
+  background-color: var(--color-white);
+  color: var(--color-on-surface);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Filter chips — same pill, hairline border, ink fill when selected. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  padding: 7px 15px;
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.016em;
+  border: 1px solid var(--color-gray-300);
+  color: var(--color-on-surface);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--ease-apple),
+    border-color var(--duration-base) var(--ease-apple),
+    color var(--duration-base) var(--ease-apple);
+}
+.chip:hover {
+  border-color: var(--color-on-surface);
+}
+.chip[aria-pressed="true"],
+.chip.is-selected {
+  background-color: var(--color-on-surface);
+  border-color: var(--color-on-surface);
+  color: var(--color-white);
+}
+
+/* Product tile — Apple's 18px card on the #f5f5f7 ground. */
+.tile {
+  background-color: var(--color-gray-100);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Text inputs — 12px radius, hairline, ink focus (no glow). */
+.field {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-gray-300);
+  background-color: var(--color-white);
+  padding: 11px 15px;
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 25px;
+  color: var(--color-on-surface);
+  transition: border-color var(--duration-base) var(--ease-apple);
+}
+.field::placeholder {
+  color: var(--color-gray-500);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-on-surface);
+}
+
+/* Apple's translucent global-nav plate. */
+.glass {
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .material-symbols-outlined {
@@ -212,7 +511,7 @@ body {
   background: currentColor;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--duration-slow) var(--ease-apple);
 }
 .link-underline:hover::after {
   transform: scaleX(1);
@@ -226,7 +525,7 @@ body {
   background: var(--color-gray-100);
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--color-black);
+  background: var(--color-gray-900);
 }
 
 .no-scrollbar {
@@ -241,7 +540,7 @@ body {
   display: inline-flex;
   align-items: center;
   color: var(--color-primary-deep);
-  transition: color 0.3s ease;
+  transition: color var(--duration-slow) var(--ease-apple);
 }
 .airline-mark:hover {
   color: var(--mark-color, var(--color-primary-deep));

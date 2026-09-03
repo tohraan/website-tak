@@ -52,7 +52,7 @@ export function Hero() {
         >
           {ready ? (
             <GradientText
-              colors={["#9c9c9c", "#eab308", "#000000"]}
+              colors={["#86868b", "#f5c518", "#1d1d1f"]}
               animationSpeed={8}
               direction="horizontal"
               yoyo
@@ -82,14 +82,14 @@ export function Hero() {
               href={waLink(WA_MESSAGES.generic)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-primary text-on-primary px-8 py-4 font-headline text-sm font-semibold tracking-wide hover:bg-primary-deep transition-colors"
+              className="btn btn-primary"
             >
               <WhatsAppIcon size={18} />
               Order on WhatsApp
             </a>
             <Link
               href="/catalog"
-              className="border border-black/20 text-black px-8 py-4 font-headline text-sm font-semibold tracking-wide hover:bg-black hover:text-white transition-colors"
+              className="btn btn-secondary"
             >
               Shop the Collection
             </Link>

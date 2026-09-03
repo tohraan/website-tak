@@ -41,7 +41,7 @@ export function MarketplacePreview() {
         <Reveal className="text-center mt-10 md:mt-14">
           <Link
             href="/catalog"
-            className="inline-block border border-black text-black px-8 py-4 font-headline text-sm font-semibold tracking-wide hover:bg-black hover:text-white transition-colors"
+            className="btn btn-secondary"
           >
             Browse the Marketplace
           </Link>

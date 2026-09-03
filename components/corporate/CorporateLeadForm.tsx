@@ -10,7 +10,7 @@ const Step = dynamic(() => import("@/components/Stepper").then((m) => m.Step), {
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputClasses =
-  "w-full border border-gray-300 bg-white px-4 py-3 font-body text-black placeholder:text-gray-400 focus:outline-none focus:border-black transition-colors";
+  "field w-full";
 
 const EMPTY_FORM = {
   website: "", // honeypot

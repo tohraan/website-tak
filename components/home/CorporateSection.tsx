@@ -15,7 +15,7 @@ export function CorporateSection() {
         </div>
         <Link
           href="/corporate"
-          className="shrink-0 bg-primary text-on-primary px-8 py-4 font-headline text-sm font-semibold tracking-wide hover:bg-primary-deep transition-colors whitespace-nowrap"
+          className="btn btn-primary shrink-0"
         >
           Explore Corporate
         </Link>

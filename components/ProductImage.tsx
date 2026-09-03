@@ -21,7 +21,7 @@ export function ProductImage({
   className?: string;
 }) {
   return (
-    <div className={`relative aspect-square bg-gray-50 ${className}`}>
+    <div className={`relative aspect-square tile ${className}`}>
       <Image
         src={src}
         alt={alt}

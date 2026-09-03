@@ -135,3 +135,114 @@ If you want this to be less ad-hoc going forward, consider running `/run-skill-g
 - `npm run build` — succeeds. 38 static routes total (29 of them `/product/[slug]`).
 - `package.json` diff from session start: `+lenis`, `+react-icons`. Nothing else added/removed net (three and playwright were added and removed within the session).
 - Dev server was running at `localhost:3000` throughout (started before this session, left running).
+
+---
+
+# Build Log — Session 2026-09-03 (deploy + Apple design tokens)
+
+Two separate pieces of work in one session. Both are complete; the second is
+**committed but deliberately NOT pushed**.
+
+## 1. The site went live (done, deployed)
+
+Before this session the storefront had never been deployed — no `.vercel`
+link, no Vercel project, no GitHub deployments on `tohraan/website-tak`.
+
+- **Live at https://aviators-keep.vercel.app** — Vercel project
+  `aviators-keep`, org `tohraanahmadkhan-gmailcoms-projects`, git-connected to
+  `tohraan/website-tak`, so **a push to `main` auto-deploys**.
+- `NEXT_PUBLIC_SITE_URL=https://aviators-keep.vercel.app` is set for the
+  production environment (needed for absolute WhatsApp/OG links).
+- `RESEND_API_KEY` and `CORPORATE_LEAD_EMAIL` are **still unset in Vercel**, so
+  `/corporate` form submissions will fail to send email. Everything else works.
+- Gotcha worth knowing: the Vercel project *named* `the-aviators-keep`
+  (`the-aviators-keep.vercel.app`) is **not this site** — it serves the
+  SkyFrame CRM (`~/CRM-tak`, repo `tohraan/TheAviatorsKeep`, a Vite SPA). Its
+  SPA rewrite returns 200 for every path including `/catalog`, so it *looks*
+  live while being the CRM shell. Don't be fooled by the name.
+
+## 2. Apple-derived design tokens (committed, NOT deployed)
+
+Tokens were **measured off live Apple pages**, not guessed: a headless
+Chromium loaded apple.com, apple.com/store and apple.com/shop/buy-mac/
+macbook-pro and dumped computed styles plus frequency tables for radii,
+easing, durations, colours and container widths. Full provenance table lives
+in **`docs/design-tokens.md`** — read that before changing any token.
+
+Guiding rule: **Apple's structure, TAK's colour.** Apple's blue (`#0071e3`)
+was deliberately not adopted; the accent stays brand yellow `#f5c518`.
+
+### What changed in `app/globals.css`
+
+- **Neutral ramp** replaced Tailwind's blue-tinted greys with Apple's
+  (`#fafafc`, `#f5f5f7`, `#e8e8ed`, `#d2d2d7`, `#6e6e73`, `#1d1d1f`, …). Because
+  these override the Tailwind theme, every existing `text-gray-600` /
+  `border-gray-200` in the app picked up the new temperature with no markup
+  change. Also fixes a latent bug: `--color-gray-300` was referenced by
+  `.airline-mark__dot` but never defined.
+- **`--color-black` is now `#1d1d1f`**, not `#000000` — Apple never sets type
+  in pure black. `--color-true-black` kept for anything that needs real black.
+  This is the single biggest visual shift and it lands site-wide.
+- **Type scale** rebuilt on Apple's measured size/line-height/tracking triples
+  (80/84 −0.015em · 48/52 · 40/44 · 28/32 +0.007em · 24/28 · 21/25 +0.011em ·
+  17/25 · 14/20 −0.016em · 12/16). Tailwind v4's `--text-*--line-height` /
+  `--text-*--letter-spacing` sub-tokens carry the pairing, so `text-lg` etc.
+  get Apple's tracking automatically. Note the **tracking sign flip** —
+  negative under 17px, positive through 21–28px, negative again on display
+  sizes. That flip is the most characteristic thing about Apple's text.
+- **Font stack** is now SF Pro (via `-apple-system`) with the existing Inter as
+  the fallback off Apple hardware. Optical split: `--font-display` for
+  headlines, `--font-text` for body, matching Apple's Text/Display split.
+- Root font-size deliberately **left at 16px** even though Apple's is 17px —
+  Tailwind spacing is rem-based, so moving the root would inflate every margin
+  and padding by ~6%. The 17px base sits on `body` instead.
+- **Radii**: pill `980px` (Apple's literal button value), `18px` tile, `12px`
+  card, `20px` media, `36/56px` oversized, `8px`, `5px`.
+- **Motion**: `--ease-apple: cubic-bezier(0.4, 0, 0.6, 1)` (on 253+ elements of
+  every page sampled — it is the house curve) with `0.32s` / `0.24s` /
+  `0.16s` / `0.4s` durations.
+- New component classes: `.btn` (+ `.btn-primary/-secondary/-muted/-on-dark/
+  -sm`), `.chip`, `.tile`, `.field`, `.glass`.
+
+### Component pass
+
+Every CTA on the site was collapsed onto `.btn` — Hero, Header (both), Footer,
+Cart (incl. checkout), PDP (add-to-cart, WhatsApp, sticky pair),
+CustomizationPreview, MarketplacePreview, CorporateSection, CorporateCTA,
+OurStoryClient. Filter chips in CatalogClient + CustomizationPreview became
+`.chip`; the corporate lead form's inputs became `.field`; `ProductImage`
+became `.tile` (the `#f5f5f7` plate + 18px radius that makes the catalog read
+like Apple's store grid). Card surfaces on PDP/cart/catalog picked up 12–18px
+radii. Hardcoded hexes passed as props were updated too: PillNav
+`baseColor`/`pillTextColor` → `#1d1d1f`, OptionWheel → `#86868b`/`#1d1d1f`,
+Hero `GradientText` → `["#86868b", "#f5c518", "#1d1d1f"]` (this also corrected
+an off-brand `#eab308` yellow).
+
+**Deliberate change of look, flagged in case it's unwanted:** Apple's buttons
+are *regular weight, untracked, 17px*. TAK's were 14px semibold with
+`tracking-wide`. `.btn` follows Apple. If the brand wants its louder buttons
+back, that is one edit in `.btn`, not a component-by-component revert.
+
+### Verified
+
+- `npx tsc --noEmit -p .` clean; `npm run build` succeeds (38 routes).
+- Screenshotted home / catalog / PDP / corporate / cart on the local dev
+  server at **http://localhost:3101** (a dev server was already running on
+  that port — `npm run dev` refuses to start a second one). Zero console
+  errors on all five.
+- Confirmed in the browser that the tokens actually resolve: body renders
+  `SF Pro Text` 17px `rgb(29,29,31)`, buttons `980px` radius, transition
+  `cubic-bezier(0.4, 0, 0.6, 1) 0.32s`.
+
+### Status / next step
+
+Committed on `main` locally. **Not pushed — pushing auto-deploys to
+production**, and the user asked to review on localhost first. When approved:
+`git push origin main` and the live site updates on its own.
+
+### Known issue (pre-existing, not caused by this work)
+
+On dark pages (`/corporate` hero) the header's logo mark is a dark circle on a
+dark ground and nearly disappears. It was black-on-black before too; the token
+change just makes it slightly less black. Needs a light variant of the mark
+when the header sits over a dark section.

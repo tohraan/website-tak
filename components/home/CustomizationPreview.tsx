@@ -94,11 +94,7 @@ export function CustomizationPreview() {
                   key={p.slug}
                   onClick={() => selectProduct(p.slug)}
                   aria-pressed={p.slug === productSlug}
-                  className={`px-4 py-2 font-headline text-sm border transition-colors ${
-                    p.slug === productSlug
-                      ? "border-black bg-black text-white"
-                      : "border-gray-300 text-black hover:border-black"
-                  }`}
+                  className={`chip ${p.slug === productSlug ? "is-selected" : ""}`}
                 >
                   {p.name}
                 </button>
@@ -188,7 +184,7 @@ export function CustomizationPreview() {
                     >
                       <button
                         onClick={handleAddToCart}
-                        className="w-full sm:w-auto bg-primary text-on-primary px-8 py-4 font-headline text-sm font-semibold tracking-wide hover:bg-primary-deep transition-colors"
+                        className="btn btn-primary w-full sm:w-auto"
                       >
                         {justAdded ? "Added ✓" : `3. Add to Cart — ${variant.priceAED} AED`}
                       </button>
@@ -197,7 +193,7 @@ export function CustomizationPreview() {
                           href={waLink(WA_MESSAGES.customPlaque(product.name, plaqueText || "(to be discussed)"))}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-2 w-full sm:w-auto border border-black text-black px-8 py-4 font-headline text-sm font-semibold tracking-wide hover:bg-black hover:text-white transition-colors"
+                          className="btn btn-secondary w-full sm:w-auto"
                         >
                           <Icon name="chat" size={16} />
                           Confirm on WhatsApp
