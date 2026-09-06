@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart-context";
 import { getProduct, VARIANTS, PRODUCTS } from "@/data/products";
-import { WA_MESSAGES, waLink } from "@/data/site";
+import { SITE, WA_MESSAGES, waLink } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 
@@ -174,7 +174,7 @@ export function CartClient() {
                       />
                     </div>
                     <p className="font-headline text-sm text-black">{p.name}</p>
-                    <p className="font-data-mono text-xs text-gray-600">From 250 AED</p>
+                    <p className="font-data-mono text-xs text-gray-600">From {SITE.standardPriceAED} AED</p>
                   </Link>
                 ))}
               </div>

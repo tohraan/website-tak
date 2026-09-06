@@ -8,7 +8,7 @@ export const SITE = {
   instagramHandle: "real.takstudio",
   instagramUrl: "https://instagram.com/real.takstudio",
   location: "Dubai, UAE",
-  standardPriceAED: 250,
+  standardPriceAED: 300,
   customizationAddOnAED: 50,
   depositAED: 50,
 } as const;

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { PRODUCTS, type AirframeClass } from "@/data/products";
+import { SITE } from "@/data/site";
 import { ProductImage } from "@/components/ProductImage";
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
 
@@ -158,7 +159,7 @@ export function CatalogClient() {
                         {product.name}
                       </h3>
                       <p className="font-body text-sm text-gray-500 mt-1">{product.aircraft}</p>
-                      <p className="font-body text-base text-gray-900 mt-3">From 250 AED</p>
+                      <p className="font-body text-base text-gray-900 mt-3">From {SITE.standardPriceAED} AED</p>
                     </div>
                   </Link>
                 </RevealItem>

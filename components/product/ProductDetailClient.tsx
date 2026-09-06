@@ -8,7 +8,7 @@ import type { Product } from "@/data/products";
 import { PRODUCTS, PHYSICAL_SPEC, VARIANTS, type VariantId } from "@/data/products";
 import { useCart } from "@/lib/cart-context";
 import { useCartFly } from "@/lib/cart-fly-context";
-import { WA_MESSAGES, waLink } from "@/data/site";
+import { SITE, WA_MESSAGES, waLink } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 import { ProductImage } from "@/components/ProductImage";
 import { Icon, type IconName } from "@/components/Icon";
@@ -336,7 +336,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 />
                 <div className="text-center mt-5">
                   <h3 className="font-headline text-black">{p.name}</h3>
-                  <p className="font-body text-sm text-gray-500 mt-1">From 250 AED</p>
+                  <p className="font-body text-sm text-gray-500 mt-1">From {SITE.standardPriceAED} AED</p>
                 </div>
               </Link>
             ))}
