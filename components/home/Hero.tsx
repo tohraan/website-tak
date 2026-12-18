@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { WA_MESSAGES, waLink } from "@/data/site";
+import { SITE, WA_MESSAGES, waLink } from "@/data/site";
 import { usePreloaderReady } from "@/lib/preloader-context";
 import { WhatsAppIcon } from "@/components/Icon";
 
@@ -27,7 +27,7 @@ export function Hero() {
           transition={{ duration: 0.6, ease: EASE }}
           className="eyebrow font-headline"
         >
-          Hand-assembled in Dubai
+          Pilot and aviation gifts, hand-assembled in Dubai
         </motion.p>
 
         <motion.h1
@@ -46,7 +46,7 @@ export function Hero() {
           className="font-body text-gray-600 text-lg mt-5 max-w-[46ch] mx-auto"
         >
           A die-cast airliner, mounted by hand in a shadow-box frame. Nine
-          liveries, built to order.
+          liveries, built to order from {SITE.standardPriceAED} AED.
         </motion.p>
 
         <motion.div

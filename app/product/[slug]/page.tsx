@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PRODUCTS, getProduct } from "@/data/products";
+import { PRODUCTS, getProduct, productAlt, productTitle } from "@/data/products";
+import { collectionFor } from "@/data/collections";
 import { SITE } from "@/data/site";
+import { JsonLd, breadcrumbSchema, productSchema } from "@/lib/schema";
 import { ProductDetailClient } from "@/components/product/ProductDetailClient";
 
 export function generateStaticParams() {
@@ -17,8 +19,8 @@ export async function generateMetadata({
   const product = getProduct(slug);
   if (!product) return {};
   return {
-    title: product.name,
-    description: `${product.blurb} Built to order in Dubai from ${SITE.standardPriceAED} AED.`,
+    title: productTitle(product),
+    description: `${product.blurb} ${SITE.standardPriceAED} AED, made in Dubai.`,
     alternates: { canonical: `/product/${product.slug}` },
     openGraph: {
       type: "website",
@@ -29,7 +31,7 @@ export async function generateMetadata({
       description: product.blurb,
       // The product photo, not the generic brand card — this is what a
       // recipient sees in the WhatsApp preview when the order link is sent.
-      images: [{ url: product.images[0], alt: product.name }],
+      images: [{ url: product.images[0], alt: productAlt(product) }],
     },
     twitter: {
       card: "summary_large_image",
@@ -48,5 +50,23 @@ export default async function ProductPage({
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
-  return <ProductDetailClient product={product} />;
+  const collection = collectionFor(product);
+  return (
+    <>
+      <JsonLd
+        data={[
+          productSchema(product),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Shop", path: "/catalog" },
+            ...(collection
+              ? [{ name: collection.airline, path: `/collections/${collection.slug}` }]
+              : []),
+            { name: product.name, path: `/product/${product.slug}` },
+          ]),
+        ]}
+      />
+      <ProductDetailClient product={product} />
+    </>
+  );
 }

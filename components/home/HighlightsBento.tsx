@@ -43,6 +43,7 @@ function FeedColumn({
           <Link
             key={`${src}-${i}`}
             href="/our-story#process"
+            aria-label="See how the frames are made"
             className="relative block aspect-[4/5] shrink-0 overflow-hidden rounded-xl bg-gray-900"
           >
             <Image
@@ -83,6 +84,7 @@ function MobileFeed() {
         <Link
           key={src}
           href="/our-story#process"
+          aria-label="See how the frames are made"
           className="relative block w-[46vw] aspect-[4/5] shrink-0 overflow-hidden rounded-xl bg-gray-900 snap-start"
         >
           <Image src={src} alt="" fill sizes="46vw" className="object-cover" />
@@ -127,6 +129,7 @@ export function HighlightsBento() {
               <Link
                 key={i}
                 href="/our-story#process"
+                aria-label="See how the frames are made"
                 className="relative block aspect-[4/5] overflow-hidden rounded-xl bg-gray-900"
               >
                 <Image src={src} alt="" fill sizes="22vw" className="object-cover" />

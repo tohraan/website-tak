@@ -5,22 +5,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Product } from "@/data/products";
-import { PRODUCTS, PHYSICAL_SPEC, VARIANTS, type VariantId } from "@/data/products";
+import { PRODUCTS, PHYSICAL_SPEC, VARIANTS, productAlt, relatedProducts, type VariantId } from "@/data/products";
 import { useCart } from "@/lib/cart-context";
 import { useCartFly } from "@/lib/cart-fly-context";
-import { SITE, WA_MESSAGES, waLink } from "@/data/site";
+import { collectionFor } from "@/data/collections";
+import { FRAME_SIZE, SITE, WA_MESSAGES, waLink } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 import { ProductImage } from "@/components/ProductImage";
 import { Icon, type IconName } from "@/components/Icon";
 
 const DETAILS = [
   {
+    title: "Size, materials & lead time",
+    body: `${FRAME_SIZE}. A 20cm die-cast aircraft on a printed plaque, behind glass, in a wooden shadow-box frame. Made to order and ready ${SITE.leadTime} after the ${SITE.depositAED} AED deposit.`,
+  },
+  {
     title: "Customization",
     body: "Change the plaque's background, text, and placement for +50 AED. Designed one order at a time — walk us through what you want on WhatsApp.",
   },
   {
     title: "Shipping & collection",
-    body: "Courier cost passed through at no markup, quoted on WhatsApp based on your location. Self-collection from our Dubai base is free.",
+    body: "Courier cost passed through at no markup, quoted on WhatsApp based on your location. Self-collection from BurJuman, Dubai is free.",
   },
 ];
 
@@ -37,9 +42,8 @@ const TRUST_POINTS = [
   { icon: "shield" as const, text: "Photos sent for approval before it ships" },
 ];
 
-// "Shipping & collection" (index 1) opens by default — Customization
-// stays collapsed.
-const DEFAULT_OPEN_DETAIL = 1;
+// Size and lead time open by default: the two things people ask first.
+const DEFAULT_OPEN_DETAIL = 0;
 
 /**
  * Composed as a product page, not a product record: the piece gets a full
@@ -58,7 +62,8 @@ export function ProductDetailClient({ product }: { product: Product }) {
   const [isZoomed, setIsZoomed] = useState(false);
 
   const variant = VARIANTS.find((v) => v.id === variantId)!;
-  const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 4);
+  const related = relatedProducts(product);
+  const collection = collectionFor(product);
   const customizedExampleImage = product.images[1];
 
   function handleAddToCart() {
@@ -79,7 +84,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
   const productUrl = `${origin}/product/${product.slug}`;
 
   return (
-    <main>
+    <div>
       {/* ---- The piece, full screen, on its own livery colour ---- */}
       <section
         className="scene ground-tint min-h-[100svh] flex flex-col items-center pt-32 md:pt-36 pb-16"
@@ -115,7 +120,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
             >
               <Image
                 src={product.images[activeImage]}
-                alt={product.name}
+                alt={productAlt(product)}
                 fill
                 priority
                 sizes="(min-width: 1024px) 55vw, 92vw"
@@ -147,12 +152,25 @@ export function ProductDetailClient({ product }: { product: Product }) {
           </div>
         )}
 
-        <Link
-          href="/catalog"
-          className="font-body text-sm text-gray-500 hover:text-black transition-colors mt-10"
+        <nav
+          aria-label="Breadcrumb"
+          className="font-body text-sm text-gray-600 mt-10 flex flex-wrap justify-center gap-x-2"
         >
-          ‹ All {PRODUCTS.length} designs
-        </Link>
+          <Link href="/catalog" className="hover:text-black transition-colors">
+            ‹ All {PRODUCTS.length} designs
+          </Link>
+          {collection && (
+            <>
+              <span aria-hidden="true">/</span>
+              <Link
+                href={`/collections/${collection.slug}`}
+                className="hover:text-black transition-colors"
+              >
+                All {product.airline} frames
+              </Link>
+            </>
+          )}
+        </nav>
       </section>
 
       {/* ---- Everything you need to buy it, in one column ---- */}
@@ -289,6 +307,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               <div key={detail.title} className="border-b border-gray-200">
                 <button
                   onClick={() => setOpenDetail(isOpen ? null : i)}
+                  aria-expanded={isOpen}
                   className="w-full flex items-center justify-between py-5 text-left"
                 >
                   <span className="font-headline text-black">{detail.title}</span>
@@ -300,23 +319,43 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     <Icon name="add" size={18} />
                   </motion.span>
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pb-5 text-gray-600 font-body">{detail.body}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Always rendered, only collapsed: the text has to be in the
+                    HTML for search engines and find-in-page. */}
+                <motion.div
+                  initial={false}
+                  animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                  transition={{ duration: 0.28 }}
+                  aria-hidden={!isOpen}
+                  className="overflow-hidden"
+                >
+                  <p className="pb-5 text-gray-600 font-body">{detail.body}</p>
+                </motion.div>
               </div>
             );
           })}
         </div>
+      </section>
+
+      {/* ---- Gift guidance and the questions that block an order ---- */}
+      <section className="bg-white px-margin-mobile md:px-margin-desktop pb-20 md:pb-28">
+        <Reveal className="max-w-[680px] mx-auto text-center">
+          <h2 className="font-headline font-semibold text-display-md text-black">
+            Buying it as a gift?
+          </h2>
+          <p className="font-body text-lg text-gray-600 mt-4">
+            Choose the aircraft they fly, flew or trained for. For{" "}
+            {SITE.customizationAddOnAED} AED more we can put their name, a date or a
+            route on the plaque.
+          </p>
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 mt-6">
+            <Link href="/pilot-gifts" className="link-quiet font-headline">
+              Pilot and aviation gifts
+            </Link>
+            <Link href="/delivery-and-ordering" className="link-quiet font-headline">
+              Delivery and ordering
+            </Link>
+          </div>
+        </Reveal>
       </section>
 
       {/* ---- More from the collection ---- */}
@@ -330,7 +369,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               <Link key={p.slug} href={`/product/${p.slug}`} className="group block">
                 <ProductImage
                   src={p.images[0]}
-                  alt={p.name}
+                  alt={productAlt(p)}
                   className="transition-transform duration-500 ease-apple group-hover:scale-[1.04]"
                   sizes="(min-width: 768px) 22vw, 46vw"
                 />
@@ -343,6 +382,6 @@ export function ProductDetailClient({ product }: { product: Product }) {
           </div>
         </Reveal>
       </section>
-    </main>
+    </div>
   );
 }

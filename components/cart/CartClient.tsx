@@ -47,7 +47,7 @@ export function CartClient() {
   const crossSell = PRODUCTS.filter((p) => !cartSlugs.has(p.slug)).slice(0, 3);
 
   return (
-    <main className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop pb-24 pt-40 md:pt-44">
+    <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop pb-24 pt-40 md:pt-44">
       <Reveal>
         <h1 className="font-headline font-semibold text-display-xl text-black">Your cart</h1>
       </Reveal>
@@ -298,6 +298,6 @@ export function CartClient() {
           />
         </Link>
       </Reveal>
-    </main>
+    </div>
   );
 }

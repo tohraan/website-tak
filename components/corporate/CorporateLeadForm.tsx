@@ -3,11 +3,12 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { Icon } from "@/components/Icon";
+import { WA_MESSAGES, waLink } from "@/data/site";
 
 const Stepper = dynamic(() => import("@/components/Stepper").then((m) => m.default), { ssr: false });
 const Step = dynamic(() => import("@/components/Stepper").then((m) => m.Step), { ssr: false });
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "success" | "whatsapp" | "error";
 
 const inputClasses =
   "field w-full";
@@ -56,6 +57,13 @@ export function CorporateLeadForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(fields),
       });
+      // Our side failed, not the visitor: hand the enquiry to WhatsApp rather
+      // than lose it. A link, because browsers block a window opened after a
+      // network request.
+      if (res.status >= 500) {
+        setStatus("whatsapp");
+        return;
+      }
       const json = await res.json();
       if (!res.ok) {
         setErrorMessage(json.error || "Something went wrong. Please try again.");
@@ -65,9 +73,28 @@ export function CorporateLeadForm() {
       setStatus("success");
       setFields(EMPTY_FORM);
     } catch {
-      setErrorMessage("Something went wrong. Please try again.");
-      setStatus("error");
+      setStatus("whatsapp");
     }
+  }
+
+  if (status === "whatsapp") {
+    return (
+      <div className="border border-gray-200 p-10 text-center" role="status">
+        <h3 className="font-headline text-xl text-black mb-2">One more tap.</h3>
+        <p className="font-body text-gray-600 max-w-sm mx-auto mb-6">
+          Your enquiry has not been sent yet. Open WhatsApp and it will be
+          filled in, ready for you to send.
+        </p>
+        <a
+          href={waLink(WA_MESSAGES.corporateEnquiry(fields))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-primary"
+        >
+          Send on WhatsApp
+        </a>
+      </div>
+    );
   }
 
   if (status === "success") {
@@ -102,9 +129,9 @@ export function CorporateLeadForm() {
 
       <Stepper key={attempt} onFinalStepCompleted={handleSubmit} backButtonText="Back" nextButtonText="Next">
         <Step>
-          <h4 className="font-headline text-xs uppercase tracking-widest text-gray-600 mb-4">
+          <h3 className="font-headline text-xs uppercase tracking-widest text-gray-600 mb-4">
             Who are we talking to?
-          </h4>
+          </h3>
           <div className="space-y-4">
             <input
               type="text"
@@ -124,9 +151,9 @@ export function CorporateLeadForm() {
         </Step>
 
         <Step>
-          <h4 className="font-headline text-xs uppercase tracking-widest text-gray-600 mb-4">
+          <h3 className="font-headline text-xs uppercase tracking-widest text-gray-600 mb-4">
             How do we reach you?
-          </h4>
+          </h3>
           <div className="space-y-4">
             <input
               type="email"
@@ -146,9 +173,9 @@ export function CorporateLeadForm() {
         </Step>
 
         <Step>
-          <h4 className="font-headline text-xs uppercase tracking-widest text-gray-600 mb-4">
+          <h3 className="font-headline text-xs uppercase tracking-widest text-gray-600 mb-4">
             What are you looking for?
-          </h4>
+          </h3>
           <textarea
             value={fields.details}
             onChange={(e) => setField("details", e.target.value)}

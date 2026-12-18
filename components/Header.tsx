@@ -36,6 +36,7 @@ import { Icon } from "@/components/Icon";
 
 const NAV_LINKS = [
   { label: "Shop", href: "/catalog" },
+  { label: "Pilot Gifts", href: "/pilot-gifts" },
   { label: "Our Story", href: "/our-story" },
   { label: "Corporate", href: "/corporate" },
 ];

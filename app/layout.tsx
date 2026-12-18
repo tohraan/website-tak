@@ -8,6 +8,7 @@ import { SITE, SITE_URL } from "@/data/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Preloader } from "@/components/Preloader";
+import { Analytics } from "@/components/Analytics";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,24 +24,12 @@ export const metadata: Metadata = {
   // Child routes set only their own name; the template appends the brand, so
   // the suffix is never repeated by hand.
   title: {
-    default: `${SITE.name} | Hand-Assembled Aviation Shadow-Box Frames`,
+    default: `${SITE.name} | Framed Aircraft Models & Aviation Gifts, Dubai`,
     template: `%s | ${SITE.name}`,
   },
   description:
-    "Hand-assembled aviation shadow-box frames, built to order in Dubai around the aircraft you actually flew — die-cast models mounted on a custom plaque in a solid wooden frame.",
+    `Framed die-cast aircraft models, hand-assembled to order in Dubai. Gifts for pilots, cabin crew and aviation enthusiasts from ${SITE.standardPriceAED} AED. Order on WhatsApp.`,
   applicationName: SITE.name,
-  keywords: [
-    "aviation shadow box",
-    "aircraft model frame",
-    "die-cast aircraft display",
-    "aviation gift Dubai",
-    "pilot gift",
-    "cabin crew gift",
-    "airline retirement gift",
-    "Emirates A380 model",
-    "custom aircraft plaque",
-    "The Aviator's Keep",
-  ],
   authors: [{ name: SITE.name, url: SITE_URL }],
   creator: SITE.name,
   publisher: SITE.name,
@@ -50,20 +39,27 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: "en_AE",
     url: SITE_URL,
-    title: `${SITE.name} | Hand-Assembled Aviation Shadow-Box Frames`,
+    title: `${SITE.name} | Framed Aircraft Models & Aviation Gifts, Dubai`,
     description:
-      "Die-cast aircraft mounted on a custom plaque in a solid wooden shadow-box frame. Hand-built to order in Dubai, ordered over WhatsApp.",
+      "Die-cast aircraft mounted on a custom plaque in a wooden shadow-box frame. Hand-built to order in Dubai, ordered over WhatsApp.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} | Hand-Assembled Aviation Shadow-Box Frames`,
+    title: `${SITE.name} | Framed Aircraft Models & Aviation Gifts, Dubai`,
     description:
-      "Die-cast aircraft mounted on a custom plaque in a solid wooden shadow-box frame. Hand-built to order in Dubai.",
+      "Die-cast aircraft mounted on a custom plaque in a wooden shadow-box frame. Hand-built to order in Dubai.",
   },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  // Off until the owner adds the codes in Vercel.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : {},
   },
   category: "shopping",
   formatDetection: { telephone: false, address: false, email: false },
@@ -76,12 +72,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
-        />
-      </head>
       <body
         className="min-h-full flex flex-col bg-background text-on-surface"
         suppressHydrationWarning
@@ -96,6 +86,7 @@ export default function RootLayout({
             </CartFlyProvider>
           </CartProvider>
         </PreloaderProvider>
+        <Analytics />
       </body>
     </html>
   );

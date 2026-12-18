@@ -27,7 +27,7 @@ const STEPS = [
 
 export function OurStoryClient() {
   return (
-    <main>
+    <div>
       {/* Opening statement — one sentence, its own screen. */}
       <section className="scene ground-mist min-h-[80svh] flex flex-col items-center justify-center text-center px-margin-mobile md:px-margin-desktop pt-32 pb-20">
         <Reveal>
@@ -152,6 +152,6 @@ export function OurStoryClient() {
           </a>
         </Reveal>
       </section>
-    </main>
+    </div>
   );
 }

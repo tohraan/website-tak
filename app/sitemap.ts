@@ -1,46 +1,33 @@
 import type { MetadataRoute } from "next";
+import { COLLECTIONS, collectionProducts } from "@/data/collections";
+import { LANDINGS } from "@/data/landing";
 import { PRODUCTS } from "@/data/products";
 import { SITE_URL } from "@/data/site";
 
-// Public, indexable pages only. `/cart` is excluded on purpose: it renders
-// per-visitor state from localStorage, so there is nothing stable for a crawler
-// to index. `/api/*` is excluded by robots.ts rather than here.
+// The day the words on these pages last changed. Edit it when they do, and not
+// before: search engines stop trusting a date that moves on every deploy.
+const PAGES_UPDATED = "2026-12-18";
+const PRODUCTS_UPDATED = "2026-12-18";
+
+// Public, indexable pages only. `/cart` is per-visitor state, and `/api/*` is
+// excluded by robots.ts.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
-  const pages: MetadataRoute.Sitemap = [
-    {
-      url: SITE_URL,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/catalog`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/corporate`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/our-story`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
+  const url = (path: string) => `${SITE_URL}${path}`;
+  return [
+    ...["", "/catalog", "/corporate", "/our-story"].map((path) => ({
+      url: url(path),
+      lastModified: PAGES_UPDATED,
+    })),
+    ...LANDINGS.map((l) => ({ url: url(l.path), lastModified: l.updated })),
+    ...COLLECTIONS.map((c) => ({
+      url: url(`/collections/${c.slug}`),
+      lastModified: c.updated,
+      images: collectionProducts(c).map((p) => url(p.images[0])),
+    })),
+    ...PRODUCTS.map((p) => ({
+      url: url(`/product/${p.slug}`),
+      lastModified: PRODUCTS_UPDATED,
+      images: p.images.map(url),
+    })),
   ];
-
-  const products: MetadataRoute.Sitemap = PRODUCTS.map((product) => ({
-    url: `${SITE_URL}/product/${product.slug}`,
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
-  return [...pages, ...products];
 }

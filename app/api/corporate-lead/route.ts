@@ -8,6 +8,11 @@ import { SITE } from "@/data/site";
 // more professional "From" address.
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "The Aviator's Keep <onboarding@resend.dev>";
 
+// Visitor text goes into HTML emails, one of them sent to an address the
+// visitor chose, so it must not be able to carry markup.
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
@@ -71,20 +76,20 @@ export async function POST(request: Request) {
         ${summaryRows
           .map(
             ([label, value]) =>
-              `<tr><td style="color:#555; vertical-align:top;">${label}</td><td><strong>${value}</strong></td></tr>`
+              `<tr><td style="color:#555; vertical-align:top;">${label}</td><td><strong>${escapeHtml(value)}</strong></td></tr>`
           )
           .join("")}
       </table>
-      <p style="white-space: pre-wrap;">${details}</p>
+      <p style="white-space: pre-wrap;">${escapeHtml(details)}</p>
     </div>
   `;
 
   const leadHtml = `
     <div style="font-family: Arial, sans-serif; color: #000;">
-      <p>Hi ${name},</p>
+      <p>Hi ${escapeHtml(name)},</p>
       <p>Thanks for reaching out to ${SITE.name} about a corporate order — we've got your request and will follow up personally within a day or two with real specifics.</p>
       <p style="color: #555;">What you sent us:</p>
-      <p style="white-space: pre-wrap; border-left: 3px solid #f5c518; padding-left: 12px;">${details}</p>
+      <p style="white-space: pre-wrap; border-left: 3px solid #f5c518; padding-left: 12px;">${escapeHtml(details)}</p>
       <p>If it's easier to talk it through directly in the meantime, message us on WhatsApp: ${waLinkPlain()}</p>
       <p>— ${SITE.name}</p>
     </div>

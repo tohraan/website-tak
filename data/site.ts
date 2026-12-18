@@ -17,7 +17,16 @@ export const SITE = {
   standardPriceAED: 300,
   customizationAddOnAED: 50,
   depositAED: 50,
+  // Outer size of every frame, in centimetres.
+  frameCm: { width: 27, height: 27, depth: 10 },
+  leadTime: "24 to 48 hours",
+  pickupArea: "BurJuman, Dubai",
 } as const;
+
+export const FRAME_SIZE = `${SITE.frameCm.width} x ${SITE.frameCm.height} x ${SITE.frameCm.depth} cm`;
+
+// The same WhatsApp number every order link uses, formatted to be read.
+export const VISIBLE_PHONE = "+971 58 571 8144";
 
 export function waLink(message: string) {
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -33,6 +42,9 @@ export const WA_MESSAGES = {
   footer: "Hi! I've got a question about ordering a frame.",
   corporate:
     "Hi! I'd like to talk about a bulk or corporate order for The Aviator's Keep frames.",
+  // Used when the corporate form cannot email: the enquiry still reaches us.
+  corporateEnquiry: (f: { name: string; company: string; email: string; phone: string; details: string }) =>
+    `Hi! I'd like to talk about a corporate order.\n\nName: ${f.name}\nCompany: ${f.company || "-"}\nEmail: ${f.email}\nPhone: ${f.phone || "-"}\n\n${f.details}`,
   cart: (lines: string[], total: number, urls: string[]) =>
     `Hi! I'd like to order the following from The Aviator's Keep:\n\n${lines.join(
       "\n"

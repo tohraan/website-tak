@@ -8,7 +8,7 @@
 // Designs that are just duplicate/near-duplicate photos of the same plaque
 // stay grouped as one product with a multi-image gallery.
 
-import { SITE } from "./site";
+import { FRAME_SIZE, SITE } from "./site";
 
 export type AirframeClass = "wide-body" | "narrow-body" | "heritage";
 
@@ -411,9 +411,35 @@ export function getProduct(slug: string) {
   return PRODUCTS.find((p) => p.slug === slug);
 }
 
+// Search-friendly name: "Emirates A380 — Crimson" → "Emirates A380 Model Frame — Crimson".
+export function productTitle(product: Product) {
+  const [model, design] = product.name.split(" — ");
+  return design ? `${model} Model Frame — ${design}` : `${model} Model Frame`;
+}
+
+// Says what the photo shows, for image search and screen readers.
+export function productAlt(product: Product) {
+  const [model, design] = product.name.split(" — ");
+  const frame = product.slug.endsWith("white-frame") ? "white" : "black";
+  const plaque = design ? `, ${design.replace(/, White Frame$/, "")} design` : "";
+  return `${model} die-cast model in a ${frame} shadow-box frame${plaque}`;
+}
+
+// Same airline first, then the rest of the catalogue starting after this
+// piece, so every product gets linked from somewhere other than /catalog.
+export function relatedProducts(product: Product, count = 4) {
+  // By slug: a product handed to a client component is a copy, not this object.
+  const i = PRODUCTS.findIndex((p) => p.slug === product.slug);
+  const rest = [...PRODUCTS.slice(i + 1), ...PRODUCTS.slice(0, i)];
+  return [
+    ...rest.filter((p) => p.airline === product.airline),
+    ...rest.filter((p) => p.airline !== product.airline),
+  ].slice(0, count);
+}
+
 // Physical spec — identical for every piece. docs/product_document.md Section 2.
 export const PHYSICAL_SPEC = [
-  { label: "Frame", value: "Wooden shadow-box frame" },
+  { label: "Frame", value: `Wooden shadow-box frame, ${FRAME_SIZE}` },
   { label: "Model", value: "20cm scale die-cast aircraft replica" },
   { label: "Plaque", value: "Custom-designed backdrop, printed per order" },
   { label: "Assembly", value: "Fully hand-assembled by the founder" },

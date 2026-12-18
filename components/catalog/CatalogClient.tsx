@@ -1,12 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { PRODUCTS, type AirframeClass } from "@/data/products";
+import { PRODUCTS, productAlt, type AirframeClass } from "@/data/products";
 import { SITE } from "@/data/site";
 import { ProductImage } from "@/components/ProductImage";
-import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
+import { RevealGroup, RevealItem } from "@/components/Reveal";
 
 const AIRLINES = Array.from(new Set(PRODUCTS.map((p) => p.airline)));
 const CLASSES: { id: AirframeClass; label: string }[] = [
@@ -16,13 +15,18 @@ const CLASSES: { id: AirframeClass; label: string }[] = [
 ];
 
 export function CatalogClient() {
-  const searchParams = useSearchParams();
-  const initialClass = searchParams.get("class") as AirframeClass | null;
-
   const [selectedAirline, setSelectedAirline] = useState<string | null>(null);
-  const [selectedClass, setSelectedClass] = useState<AirframeClass | null>(
-    initialClass && CLASSES.some((c) => c.id === initialClass) ? initialClass : null
-  );
+  const [selectedClass, setSelectedClass] = useState<AirframeClass | null>(null);
+
+  // Read `?class=` after mount rather than with `useSearchParams`. That hook
+  // makes the whole grid client-only, so the server sent an empty shop: no
+  // products for crawlers, and a large layout shift for everyone else.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("class");
+    const match = CLASSES.find((c) => c.id === wanted);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-off sync from the URL, which the server cannot see
+    if (match) setSelectedClass(match.id);
+  }, []);
 
   function resetFilters() {
     setSelectedAirline(null);
@@ -40,19 +44,21 @@ export function CatalogClient() {
   const hasFilters = selectedAirline !== null || selectedClass !== null;
 
   return (
-    <main className="ground-mist">
+    <div className="ground-mist">
       {/* Editorial masthead — the collection announces itself before it lists. */}
       <div className="px-margin-mobile md:px-margin-desktop pt-40 md:pt-48 pb-20 md:pb-28 text-center">
-        <Reveal>
+        {/* No reveal here: hiding this until JavaScript ran made it the slowest
+            thing on the page to appear. */}
+        <div>
           <p className="eyebrow font-headline">The collection</p>
           <h1 className="font-headline font-semibold text-display-2xl text-black mt-4 max-w-[14ch] mx-auto">
             Every livery we frame.
           </h1>
           <p className="font-body text-lg text-gray-600 mt-6 max-w-[52ch] mx-auto">
-            {PRODUCTS.length} designs across {AIRLINES.length} airlines. Take one as it is,
-            or put your own words on the plaque.
+            {PRODUCTS.length} framed aircraft models across {AIRLINES.length} liveries. Take one
+            as it is, or put your own words on the plaque.
           </p>
-        </Reveal>
+        </div>
       </div>
 
       <div className="bg-white pb-28 md:pb-40">
@@ -132,6 +138,7 @@ export function CatalogClient() {
 
         {/* The grid: objects on the page, not pictures in boxes. */}
         <div className="px-margin-mobile md:px-margin-desktop mt-10 md:mt-16">
+          <h2 className="sr-only">Frames</h2>
           {filtered.length > 0 ? (
             <RevealGroup
               className="max-w-wide mx-auto grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-16 md:gap-x-16 md:gap-y-28"
@@ -146,7 +153,7 @@ export function CatalogClient() {
                     >
                       <ProductImage
                         src={product.images[0]}
-                        alt={product.name}
+                        alt={productAlt(product)}
                         className="transition-transform duration-500 ease-apple group-hover:scale-[1.04]"
                         sizes="(min-width: 768px) 30vw, 46vw"
                       />
@@ -180,6 +187,6 @@ export function CatalogClient() {
           )}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

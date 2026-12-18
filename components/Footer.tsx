@@ -22,12 +22,21 @@ const NAVIGATION = [
   { label: "Shop the Collection", href: "/catalog" },
   { label: "Our Story", href: "/our-story" },
   { label: "Corporate & Bulk Orders", href: "/corporate" },
+  { label: "Delivery & Ordering", href: "/delivery-and-ordering" },
   { label: "Cart", href: "/cart" },
+];
+
+const GIFTS = [
+  { label: "Pilot & Aviation Gifts", href: "/pilot-gifts" },
+  { label: "Pilot Retirement Gifts", href: "/pilot-gifts/retirement" },
+  { label: "Graduation & Captain Upgrade", href: "/pilot-gifts/graduation" },
+  { label: "How to Choose a Pilot Gift", href: "/guides/how-to-choose-a-pilot-gift" },
+  { label: "Gifts for Cabin Crew", href: "/guides/gifts-for-cabin-crew" },
 ];
 
 function ColumnHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h5 className="text-xs font-semibold text-gray-900 mb-2">{children}</h5>
+    <h2 className="text-xs font-semibold text-gray-900 mb-2">{children}</h2>
   );
 }
 
@@ -54,7 +63,7 @@ export function Footer() {
         <div className="border-t border-gray-300" />
 
         {/* Directory */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-gutter gap-y-8 pt-6 pb-8">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-x-gutter gap-y-8 pt-6 pb-8">
           <div>
             <Image
               src="/logo/tak-mark-black.png"
@@ -72,6 +81,19 @@ export function Footer() {
             <ColumnHeading>Navigation</ColumnHeading>
             <ul className="flex flex-col gap-2">
               {NAVIGATION.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <ColumnHeading>Gifts &amp; Guides</ColumnHeading>
+            <ul className="flex flex-col gap-2">
+              {GIFTS.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={linkClass}>
                     {item.label}
@@ -126,7 +148,8 @@ export function Footer() {
         {/* Legal row */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pt-[17px] pb-[11px]">
           <span className="text-xs text-gray-600">
-            Copyright © {year} The Aviator&apos;s Keep. All rights reserved.
+            Copyright © {year}{" "}
+            The Aviator&apos;s Keep. All rights reserved.
           </span>
           <span className="text-xs text-gray-600">
             Hand-assembled in {SITE.location}
