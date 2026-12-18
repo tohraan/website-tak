@@ -403,6 +403,10 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+// Derived, not hand-counted — page copy and metadata read these so the numbers
+// cannot drift out of sync with the catalogue.
+export const AIRLINE_COUNT = new Set(PRODUCTS.map((p) => p.airline)).size;
+
 export function getProduct(slug: string) {
   return PRODUCTS.find((p) => p.slug === slug);
 }

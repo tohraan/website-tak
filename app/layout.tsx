@@ -4,6 +4,7 @@ import "./globals.css";
 import { CartProvider } from "@/lib/cart-context";
 import { CartFlyProvider } from "@/lib/cart-fly-context";
 import { PreloaderProvider } from "@/lib/preloader-context";
+import { SITE, SITE_URL } from "@/data/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Preloader } from "@/components/Preloader";
@@ -14,17 +15,58 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
-// Required for per-page Open Graph images (e.g. product photos in WhatsApp
-// link previews) to resolve to absolute URLs. Falls back to localhost for
-// local dev — set NEXT_PUBLIC_SITE_URL to the real domain before deploying,
-// otherwise those previews will point at localhost.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
-
+// `metadataBase` is what makes every relative Open Graph path — the share card
+// below, and each product photo in a WhatsApp link preview — resolve to an
+// absolute URL. It comes from SITE_URL, which falls back to localhost in dev.
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "The Aviator's Keep | Hand-Assembled Aviation Shadow-Box Frames",
+  metadataBase: new URL(SITE_URL),
+  // Child routes set only their own name; the template appends the brand, so
+  // the suffix is never repeated by hand.
+  title: {
+    default: `${SITE.name} | Hand-Assembled Aviation Shadow-Box Frames`,
+    template: `%s | ${SITE.name}`,
+  },
   description:
-    "Hand-assembled shadow frames, built around the aircraft you actually flew — or the one you can't stop thinking about. Dubai-based, hand-built to order.",
+    "Hand-assembled aviation shadow-box frames, built to order in Dubai around the aircraft you actually flew — die-cast models mounted on a custom plaque in a solid wooden frame.",
+  applicationName: SITE.name,
+  keywords: [
+    "aviation shadow box",
+    "aircraft model frame",
+    "die-cast aircraft display",
+    "aviation gift Dubai",
+    "pilot gift",
+    "cabin crew gift",
+    "airline retirement gift",
+    "Emirates A380 model",
+    "custom aircraft plaque",
+    "The Aviator's Keep",
+  ],
+  authors: [{ name: SITE.name, url: SITE_URL }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_AE",
+    url: SITE_URL,
+    title: `${SITE.name} | Hand-Assembled Aviation Shadow-Box Frames`,
+    description:
+      "Die-cast aircraft mounted on a custom plaque in a solid wooden shadow-box frame. Hand-built to order in Dubai, ordered over WhatsApp.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE.name} | Hand-Assembled Aviation Shadow-Box Frames`,
+    description:
+      "Die-cast aircraft mounted on a custom plaque in a solid wooden shadow-box frame. Hand-built to order in Dubai.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  category: "shopping",
+  formatDetection: { telephone: false, address: false, email: false },
 };
 
 export default function RootLayout({

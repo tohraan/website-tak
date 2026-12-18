@@ -1,6 +1,12 @@
 // Real business config — sourced from docs/PRD.md and docs/context_document.md.
 // Do not hardcode invented numbers here; every value must trace back to a confirmed doc.
 
+// The canonical origin, used for metadataBase, the sitemap, robots.txt and every
+// absolute Open Graph URL. Set NEXT_PUBLIC_SITE_URL in the deployment environment;
+// the localhost fallback is for `npm run dev` only. If it is ever unset in
+// production, every share-preview image silently points at localhost.
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
+
 export const SITE = {
   name: "The Aviator's Keep",
   shortName: "TAK",

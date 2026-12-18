@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PRODUCTS, getProduct } from "@/data/products";
+import { SITE } from "@/data/site";
 import { ProductDetailClient } from "@/components/product/ProductDetailClient";
 
 export function generateStaticParams() {
@@ -16,9 +17,22 @@ export async function generateMetadata({
   const product = getProduct(slug);
   if (!product) return {};
   return {
-    title: `${product.name} | The Aviator's Keep`,
-    description: product.blurb,
+    title: product.name,
+    description: `${product.blurb} Built to order in Dubai from ${SITE.standardPriceAED} AED.`,
+    alternates: { canonical: `/product/${product.slug}` },
     openGraph: {
+      type: "website",
+      siteName: SITE.name,
+      locale: "en_AE",
+      url: `/product/${product.slug}`,
+      title: product.name,
+      description: product.blurb,
+      // The product photo, not the generic brand card — this is what a
+      // recipient sees in the WhatsApp preview when the order link is sent.
+      images: [{ url: product.images[0], alt: product.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
       title: product.name,
       description: product.blurb,
       images: [product.images[0]],
